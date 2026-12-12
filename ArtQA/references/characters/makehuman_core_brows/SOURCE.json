@@ -1,0 +1,43 @@
+{
+  "source": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+  "sourceBytes": 280737770,
+  "officialListing": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "license": "CC0 1.0 per official system asset listing and file metadata",
+  "files": [
+    {
+      "archivePath": "eyebrows/eyebrow001/eyebrow001.obj",
+      "file": "eyebrow001.obj",
+      "bytes": 8227,
+      "sha256": "88b13146395133f3901715e11706cdfd293e5d6087ad7c5e01efe1485a26b513",
+      "zipCrc32": "07e9d5f6"
+    },
+    {
+      "archivePath": "eyebrows/eyebrow001/eyebrow001.png",
+      "file": "eyebrow001.png",
+      "bytes": 89619,
+      "sha256": "9940f7d0b1b223709a19b05156ba6f6e9e4dbdbced02d7574f4d51d72c58967b",
+      "zipCrc32": "d5ee806a"
+    },
+    {
+      "archivePath": "eyebrows/eyebrow001/eyebrow001.mhclo",
+      "file": "eyebrow001.mhclo",
+      "bytes": 9141,
+      "sha256": "54c8892c2ba577f4152d779ce1f20f7cd323beb8cbd9cb701796165c221b4f5b",
+      "zipCrc32": "593a400e"
+    },
+    {
+      "archivePath": "eyebrows/eyebrow001/eyebrow001.thumb",
+      "file": "eyebrow001.thumb",
+      "bytes": 137534,
+      "sha256": "98b68eccf50977ff00242a33eb1dc6e3eaf4cc262e1f6c4ceca5c1c564f6c745",
+      "zipCrc32": "9bd45523"
+    },
+    {
+      "archivePath": "eyebrows/eyebrow001/eyebrow001.mhmat",
+      "file": "eyebrow001.mhmat",
+      "bytes": 1098,
+      "sha256": "976e5f4f1d3922d7a11c6e2db233f8b4584b068d00619d5749687e81c92d61fc",
+      "zipCrc32": "63d073c4"
+    }
+  ]
+}

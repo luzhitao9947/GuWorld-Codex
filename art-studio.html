@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>蛊界 · 人物检查室</title>
+<style>
+body{margin:0;background:#292c30;color:#eee;font:14px system-ui,sans-serif;overflow:hidden}canvas{display:block}aside{position:fixed;top:18px;left:20px;max-width:420px;padding:16px;background:#111c;border:1px solid #61666b;border-radius:8px}h1{font-size:17px;margin:0 0 12px}button,select{background:#30363c;color:#eee;border:1px solid #6d747a;border-radius:4px;padding:7px 10px;margin:3px 2px}button:focus-visible,select:focus-visible{outline:2px solid #c5a779}p{line-height:1.65;margin:10px 0 0;color:#c5cbd1}#status{font-size:12px}footer{position:fixed;bottom:18px;left:20px;background:#111b;padding:9px 12px;color:#ccd0d4}
+</style></head>
+<body><aside><h1>人物检查室 · 三维候选资产</h1>
+<select id="character" aria-label="人物"><option value="player">古月墨 · 玩家</option><option value="fangyuan">古月方源 · 外观改编候选</option></select><br>
+<button data-view="front">正面</button><button data-view="threeQuarter">四分之三</button><button data-view="profile">侧面</button><button data-view="body">全身</button><br>
+<button data-pose="idle">静立</button><button data-pose="walk">行走</button><button data-pose="cast">施蛊</button><button id="export">导出 GLB</button>
+<label>回读检查 <input id="import" type="file" accept=".glb" aria-label="导入人物 GLB"></label>
+<p>鼠标拖动旋转，滚轮缩放。统一中性光照用于检查结构；游戏实景仍需另行验收。</p><p id="status">正在构建人物…</p></aside>
+<footer>候选模型，未获美术批准 · 不包含面部表情绑定 · 使用原型动作采样</footer>
+<script type="module" src="/src/tools/artStudio.ts"></script></body></html>

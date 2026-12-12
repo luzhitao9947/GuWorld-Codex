@@ -1,0 +1,905 @@
+{
+  "id": "07-skills",
+  "startedAt": "2026-12-12T18:22:33.111Z",
+  "assetSha256": {
+    "art-studio.html": "1c7de52e7ccae2252e8ff774d22d42953425f319e16b98b12f96f1dab66a7455",
+    "assets/OrbitControls-BJpjEzC0.js": "f9d1d89aa35aaf2a412e5c5845a912518c320f3dff44b90dc72d090b1f97f05a",
+    "assets/artStudio-u72vQKiO.js": "f3f3b00de8ffb8350551663e434518d8c9ddabf28543b32e7373c80e7d273ff5",
+    "assets/game-ChyV-O-E.css": "49ba671e31d19594c29bd558289850577bb015f77e728a01ea1a0862e2bec261",
+    "assets/game-D8ARQ_Ox.js": "fb06f03bba76d74542b14c0109b861cbfe21adef52c2fbfb0139731c3c709a9a",
+    "assets/guModels-yTMTodQw.js": "fceeb312222a8455f8d9aca9cd035d9257866390021792c58e16c14619a139e3",
+    "assets/humanPhysicsLab-B3KKH-vb.css": "e80e70d71997dcd62273c757eedefb5a38b2e7f9d4ef28fee9b3197718f071e6",
+    "assets/humanPhysicsLab-UiRCkyPj.js": "b2e5c76e971c17e89a8fcf07073c9a739fab0ed86957bf6b703b73b6d9fc59c0",
+    "assets/particles.worker-BNACcVwe.js": "1e40485642c49f0cbe8253c6f31c96440d368eea041d76a1abb09a2eb7457664",
+    "assets/three-vhe9GDId.js": "a1b410da57707b2a5c9be9e0eb926b2ab5954ccad16b023b5512386f4a647f8a",
+    "assets/worldGen.worker-m029Abn1.js": "76756c832102881fc8b08055f271b1e1032213bd060c9c73bd92e3815681f5db",
+    "index.html": "9f485484766501cbc4fe8acfb5f486bec1b70b07387f81881048507ef6b140c1",
+    "tex/cc0/bamboo_tunnel_1k.hdr": "904bcdf3460740ea7a81bc428c562fa840653649c2d6147deaf5302351c7253a",
+    "tex/cc0/bamboo_wall_02_ao.jpg": "6e33de61fc9009df215164fc08f84a88d107ff1be2f6370f56d6d68114d31a34",
+    "tex/cc0/bamboo_wall_02_diffuse.jpg": "a8475d8d68441e18418e6480fa6b5e70032f9509d0cdeb47b98373c37020bc80",
+    "tex/cc0/bamboo_wall_02_nor_gl.jpg": "0087470b853bdbd0fcc43062da3ec3bda20382cd924ff8e1bf0b88c529adad45",
+    "tex/cc0/bamboo_wall_02_rough.jpg": "ad78966b5e837f75e87bb057686b5b4273a874e68176830728c8bf2e0c02e276",
+    "tex/cc0/cobblestone_floor_08_ao.jpg": "5616a4d5129890186691732982b62fc51653eb204024f9447b8be9fa5d47f613",
+    "tex/cc0/cobblestone_floor_08_diffuse.jpg": "ec131f7a99a1e7f9df25d4725609c55a6dad1df487630685e9a66ecbf41ec33a",
+    "tex/cc0/cobblestone_floor_08_nor_gl.jpg": "26bfff70b266a4e86983814c7e56a9b48daf93cd34dcdc16a5db13e4fabcfbb6",
+    "tex/cc0/cobblestone_floor_08_rough.jpg": "f92bcaf897cd98bc3cf11e6409b3e42145e7d0f659eaaad8807dfb0c5d16afc6",
+    "tex/cc0/dark_planks_ao.jpg": "80df201b1389ccf37139bf94728a22861069b8e971af4b67b2875df8a6c75308",
+    "tex/cc0/dark_planks_diffuse.jpg": "df66caef5af1bbd98d2efa553053e8c5700f2ebd4824832d3fa8aac3ebb85290",
+    "tex/cc0/dark_planks_nor_gl.jpg": "635c53e734eb48b2bccab29d06ae06fdcf4546ce55c0c28f290ad26b819cd680",
+    "tex/cc0/dark_planks_rough.jpg": "99ebd9b9f4c3331dab45c2259d0f4fc29d52e74109dd13648138edd96b9f2aa1",
+    "tex/cc0/forest_ground_04_ao.jpg": "d948c7578a122fdb592d9fda5de01746a9f567e0f2981bc7f89d3358422d0ad1",
+    "tex/cc0/forest_ground_04_diffuse.jpg": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c",
+    "tex/cc0/forest_ground_04_nor_gl.jpg": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151",
+    "tex/cc0/forest_ground_04_rough.jpg": "89d4d50395eb92824a64132c4bc8a5a09009071e0b325ab66dc3104c7a3090ed",
+    "tex/cc0/grey_roof_tiles_02_ao.jpg": "a1128ea1f04430f6ae8f24c9d76078bef33b37a7d7956d4c50915eb213dbcb5a",
+    "tex/cc0/grey_roof_tiles_02_diffuse.jpg": "3f001b2f07b5b1f4f8475187ed8fde2699319b15dfcf72ea4741570679560fe7",
+    "tex/cc0/grey_roof_tiles_02_nor_gl.jpg": "94a3f9eebe085b0df60efb34dff132caf85bc77b66c8d50c44404cdcbc5c67e7",
+    "tex/cc0/grey_roof_tiles_02_rough.jpg": "0af82d86578118d8bf90a58a1b2107c24ee4763bec2a3e91bbf28772198185e9",
+    "tex/cc0/grey_stone_path_ao.jpg": "f79a681a76d4800be682d7dd7b8d6119de390e3db5fd7ff3b968417e208ae773",
+    "tex/cc0/grey_stone_path_diffuse.jpg": "9b98572f768a5ca2a050f060807c737e640da303eb1700383bf4d549def2835c",
+    "tex/cc0/grey_stone_path_nor_gl.jpg": "a48a14b446ab1e9968e4a21b5a5e48b3de634680f988c9af26d1759a500e2d1c",
+    "tex/cc0/grey_stone_path_rough.jpg": "dccd822a0a6739aed29af3312f833ea29895bfcb2bf1a03e877fed1c712fb39c",
+    "tex/cc0/japanese_zelkova_bark_ao.jpg": "e57f571daeb6f485ea4837179131be695ed5398ae227f9925c644221548f3b61",
+    "tex/cc0/japanese_zelkova_bark_diffuse.jpg": "ffa12bbfffb23c64ac4cc2c1fce00de729116cbfeea154ae35b134f928e74bce",
+    "tex/cc0/japanese_zelkova_bark_nor_gl.jpg": "c6167275cb7da6a3e5a4cb773783d138c8edaee3ab1ec1b5583f7dbbe4eab116",
+    "tex/cc0/japanese_zelkova_bark_rough.jpg": "5175dfb2174849a77a36b12f57f69b2e7163ee42721a1913e07708c0064964c3",
+    "tex/cc0/leafy_grass_ao.jpg": "0a53eeb9a89531b5d2ceb42f5d86f320396612844dc376c8f0d6d93d6e14cefa",
+    "tex/cc0/leafy_grass_diffuse.jpg": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a",
+    "tex/cc0/leafy_grass_nor_gl.jpg": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6",
+    "tex/cc0/leafy_grass_rough.jpg": "0c2a1d91aacb8e54a496051b59854e51e456fe858abeade778e308359ef16463",
+    "tex/cc0/monastery_stone_floor_ao.jpg": "c7b0d90cf7c33c683efc0dcebd55a3ecc2e700689aa96879ed86032f9f0598fc",
+    "tex/cc0/monastery_stone_floor_diffuse.jpg": "8e52ec982469ce9da312cefe3126c1dff05b7150234971bc6dff6e31c3c584ae",
+    "tex/cc0/monastery_stone_floor_nor_gl.jpg": "f2f1c3e8d52c1e3a49ef59695743872f2adaa57bc0d3f64b129ce988966162c1",
+    "tex/cc0/monastery_stone_floor_rough.jpg": "8d987222b727442c11c30cd4d8a32ed48f02e46683acd088d994baef5bf311a9",
+    "tex/cc0/moss_wood_ao.jpg": "69ba65c91ff79830bc4f382cbae53194ddf690e4814bb227a12a756a3ee00194",
+    "tex/cc0/moss_wood_diffuse.jpg": "758a9720d29ca030d505fac0f8fdd90db172882ff149d8ea730c11d57c98924c",
+    "tex/cc0/moss_wood_nor_gl.jpg": "008a7f7c7b76f9200bf623418b8d350cd81c42e107e9afed01d1102f176d8797",
+    "tex/cc0/moss_wood_rough.jpg": "5f42eec5345db9efa7b10c7c5915f008cb2f0464edba481e4fa62e9bb10f6371",
+    "tex/cc0/mossy_rock_ao.jpg": "00856838c04dfc778dd830d6e92d0f77effb8286c32d8068f2cf48a02a31cdaa",
+    "tex/cc0/mossy_rock_diffuse.jpg": "4dbf37f1b0465c9c8914213163923be159716f5b97fb6946437b6c5e143ef540",
+    "tex/cc0/mossy_rock_nor_gl.jpg": "232cdd6a9fdfd01bb8bb1f8f604c53dbca79fa0d3d7995edf85c9945757aa8df",
+    "tex/cc0/mossy_rock_rough.jpg": "0a18bdeb08444b730170b0477f13940ce6cd4d82d06137df661f96d1e2a6a66e",
+    "tex/cc0/mud_forest_ao.jpg": "97035a7d6f247293842de586994d30185224869c53a285b4af2bf1d98154ea6e",
+    "tex/cc0/mud_forest_diffuse.jpg": "6b874ef298dd06671624032311e0dd1456251a92e396883852bf5ec75cd099eb",
+    "tex/cc0/mud_forest_nor_gl.jpg": "7ccce706a05d804ecf961c4c6be2ab5f496e717e05b13bd87fa086c9e082c3cf",
+    "tex/cc0/mud_forest_rough.jpg": "311356ce27ac527a429184145a5939c015b6f1671886e6f6370591cb03331861",
+    "tex/cc0/old_wood_floor_ao.jpg": "a18c920f7f18da1903cc4e228d199bb0f642e2e07c54f89ab7c5c58305f83a34",
+    "tex/cc0/old_wood_floor_diffuse.jpg": "e6952149cd1bb02e485a183f526e9dbe8d90d2a22bfac564cc3874cfb8eddd03",
+    "tex/cc0/old_wood_floor_nor_gl.jpg": "617f2b20da0af0304ccf55194beb31a9f30ff1acf793a41a61a43d9d0f3bf886",
+    "tex/cc0/old_wood_floor_rough.jpg": "ab7c16727ac2672a029c2441796a6b3524b90b3ddbb5e5085ed32dd961a6f1ca",
+    "tex/cc0/patterned_clay_plaster_ao.jpg": "2aec4b7951c996e32d4bcdd0fe6e9761a91029407a9e19b3fa46fbd3f09ebf6f",
+    "tex/cc0/patterned_clay_plaster_diffuse.jpg": "228a74bbdee4272f86d1d4c9fa79c181600249bccf9fd25e200180c60050a64c",
+    "tex/cc0/patterned_clay_plaster_nor_gl.jpg": "7bf5c16c21f3ad930df83306e250a787bc312c8df7f719979b975e39752d90cf",
+    "tex/cc0/patterned_clay_plaster_rough.jpg": "73dbab45ecd03cc19661f1c950d5c3dc355d1ef64b720719e149e6ed6b5c529c",
+    "tex/cc0/rock_face_03_ao.jpg": "be3536db0cf69c950fff97a196310f486cef8b23d16e6eb48743a58fadef0917",
+    "tex/cc0/rock_face_03_diffuse.jpg": "ea48e0e47ad42c8bd312476178b1248ec66f0eb19156a26a1c222f2a40caaf2d",
+    "tex/cc0/rock_face_03_nor_gl.jpg": "c6423169583f31715cf0636954bad524e806848a5f2861fcea6794275f726ff0",
+    "tex/cc0/rock_face_03_rough.jpg": "9e3d9a2fd75244892e7acb6bab2eaed1279299510a7970672c0ee27ff1c19fea",
+    "tex/cc0/spooky_bamboo_morning_1k.hdr": "fd2630f5bf05c61aedea4a7030f302f62afe16301eceece88a05f36ec8511974",
+    "tex/cc0/stone_pathway_ao.jpg": "69abe8080d0e2cd1ab8e424db2bcbc96e1cda1dfbabca6f7adb471bf0f234036",
+    "tex/cc0/stone_pathway_diffuse.jpg": "d348dfd4a8c2c16b753618e2787fd4b165b398739f60efbf18a320d0816982b7",
+    "tex/cc0/stone_pathway_nor_gl.jpg": "02fc0aade372a4e69f2d4b4703ad85a939e2092a91d2982ef6d49dc6f4384f7d",
+    "tex/cc0/stone_pathway_rough.jpg": "3502fe618088acd207229cf6cf37fcdf46bb40753909693a3256716f5964d775",
+    "tex/cc0/stony_dirt_path_ao.jpg": "6a09b6862405fc8034bebeea85038fae41efd25211d8c244bf18a050f32b99d3",
+    "tex/cc0/stony_dirt_path_diffuse.jpg": "a662000ff3f7f64e23c25d2b8cd5947b9c8fd893510c5ed49c0daa2847004758",
+    "tex/cc0/stony_dirt_path_nor_gl.jpg": "2866303f71066f42bd218410bf6d38d9a21cda34c6e3543a8ac92900b7a09c75",
+    "tex/cc0/stony_dirt_path_rough.jpg": "05b4f087b3b6571e60e9f21872e36118530f702a20db45092d4f6dc576d34086",
+    "tex/cc0/wood_floor_worn_ao.jpg": "749042f43d34c0f41f6955d21d5623e6727b3cee7ae02c6852db45627bb44c20",
+    "tex/cc0/wood_floor_worn_diffuse.jpg": "db386853009b92b9edd7255b35c9f7b0d4b7de16837a7a9da8422148754bc758",
+    "tex/cc0/wood_floor_worn_nor_gl.jpg": "f428496e5d6c726d17d9ecea29c0acd8660348630acf791cea7bdd7f3c6e262b",
+    "tex/cc0/wood_floor_worn_rough.jpg": "9d7492db1197f1386466dfd7dd43f692446166c1433ddeebf66c10e8b226a6d0",
+    "tex/cc0/worn_mossy_plasterwall_ao.jpg": "30f327c8c3885567c816d20ee88a6476baed0e62eed03afce6d85e751df42a57",
+    "tex/cc0/worn_mossy_plasterwall_diffuse.jpg": "415cbcbe8f70269569aa4f2f1efc13ca1bd5f2fabc791dff428ef0fa243e1e9e",
+    "tex/cc0/worn_mossy_plasterwall_nor_gl.jpg": "0fdf1e22066c4f6fc2c820ae9b11aa5f9ea6ea131ccf3abb65f37251ab9f6a5d",
+    "tex/cc0/worn_mossy_plasterwall_rough.jpg": "b33938d0ac7889b7b8580b8e3920958c0aa13a1154d6ad783676a540afd628e9",
+    "tex/characters/eyebrow001.png": "9940f7d0b1b223709a19b05156ba6f6e9e4dbdbced02d7574f4d51d72c58967b",
+    "tex/characters/young_asian_male_diffuse.png": "f50016a5507fc687dc8df06599c8ea48de950cd185de33a71cafc1319ddab4d5"
+  },
+  "results": [
+    {
+      "ok": true,
+      "time": "2026-12-12T18:19:02.134Z",
+      "platform": "linux",
+      "executable": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/chromium-local.sh",
+      "angle": "swiftshader",
+      "noSandbox": true,
+      "noSandboxOverride": "1",
+      "viewport": {
+        "width": 1920,
+        "height": 1080,
+        "deviceScaleFactor": 1
+      },
+      "gpu": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "vendor": "Google Inc. (Google)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "softwareRendering": true,
+      "artStatus": "NOT VERIFIED",
+      "scene": "game"
+    },
+    {
+      "ok": true,
+      "value": {
+        "cast": {
+          "ok": true,
+          "reason": ""
+        },
+        "target": {
+          "x": -36,
+          "z": -29,
+          "hp": 40
+        },
+        "fixedStepHz": 60,
+        "captureHz": 15,
+        "mode": "real-engine fixed-step visual diagnostics; intermediate GPU draws skipped"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.08333333333333333,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 40,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_00.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.15,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 40,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_01.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.21666666666666667,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 40,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_02.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.2833333333333333,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 40,
+        "projectiles": 1,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_03.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.35,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 40,
+        "projectiles": 1,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_04.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.41666666666666663,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 40,
+        "projectiles": 1,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_05.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.4833333333333333,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_06.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.5499999999999999,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_07.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.6166666666666666,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_08.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.6833333333333332,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_09.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.7499999999999999,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_10.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.8166666666666665,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_11.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.8833333333333332,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_12.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.9499999999999998,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_13.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 1.0166666666666666,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_14.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 1.0833333333333333,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_15.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 1.15,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_16.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 1.2166666666666666,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_17.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 1.2833333333333332,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_18.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 1.3499999999999999,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_19.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 1.4166666666666665,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_20.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 1.4833333333333332,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_21.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 1.5499999999999998,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_22.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 1.6166666666666665,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_moon_23.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "cast": {
+          "ok": true,
+          "reason": ""
+        },
+        "mode": "sparse lifecycle keyframes, not a full uninterrupted 30-second video"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.016666666666666666,
+        "steps": 1,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_00.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.08333333333333333,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_01.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.15,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_02.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.21666666666666667,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_03.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.2833333333333333,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_04.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.35,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [
+          "defense"
+        ],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_05.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.41666666666666663,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [
+          "defense"
+        ],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_06.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.4833333333333333,
+        "steps": 4,
+        "renderedIntermediateFrames": false,
+        "playerHp": 100,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [
+          "defense"
+        ],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_07.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "hit": true
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 0.6166666666666666,
+        "steps": 8,
+        "renderedIntermediateFrames": false,
+        "playerHp": 89.86,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [
+          "defense"
+        ],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_08.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 1.1166666666666667,
+        "steps": 30,
+        "renderedIntermediateFrames": false,
+        "playerHp": 89.86,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [
+          "defense"
+        ],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_09.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 5.116666666666667,
+        "steps": 240,
+        "renderedIntermediateFrames": false,
+        "playerHp": 89.86,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [
+          "defense"
+        ],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_10.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 10.116666666666667,
+        "steps": 300,
+        "renderedIntermediateFrames": false,
+        "playerHp": 89.86,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [
+          "defense"
+        ],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_11.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 15.116666666666667,
+        "steps": 300,
+        "renderedIntermediateFrames": false,
+        "playerHp": 89.86,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [
+          "defense"
+        ],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_12.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 20.116666666666667,
+        "steps": 300,
+        "renderedIntermediateFrames": false,
+        "playerHp": 89.86,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [
+          "defense"
+        ],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_13.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 25.116666666666667,
+        "steps": 300,
+        "renderedIntermediateFrames": false,
+        "playerHp": 89.86,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [
+          "defense"
+        ],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_14.png"
+    },
+    {
+      "ok": true,
+      "value": {
+        "simulationTime": 31.116666666666667,
+        "steps": 360,
+        "renderedIntermediateFrames": false,
+        "playerHp": 89.86,
+        "targetHp": 18,
+        "projectiles": 0,
+        "effects": [],
+        "gpuPerformance": "NOT_MEASURED"
+      },
+      "newErrors": []
+    },
+    {
+      "ok": true,
+      "file": "/workspace/scratch/839376dc3665/GuWorld-Codex/.scratch/dev_release_jade_15.png"
+    },
+    {
+      "ok": true,
+      "count": 0,
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-12T18:28:08.138Z"
+}

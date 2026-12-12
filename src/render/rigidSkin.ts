@@ -24,6 +24,13 @@ export interface SkinBatchResult {
   mergedCount: number;
 }
 
+// Keep shader-only textures accessible for export/disposal without serializing them through userData.
+const surfaceHairNormals = new WeakMap<THREE.Material, THREE.Texture>();
+
+export function getSurfaceHairNormal(material: THREE.Material): THREE.Texture | undefined {
+  return surfaceHairNormals.get(material);
+}
+
 /**
  * Bake the eligible meshes under `root` into rigid-skinned batches.
  *
@@ -32,6 +39,9 @@ export interface SkinBatchResult {
  */
 export function bakeRigidSkinned(root: THREE.Object3D, groups: SkinBatchGroup[], exclude: ReadonlySet<THREE.Object3D>): SkinBatchResult {
   root.updateMatrixWorld(true);
+  // The output mesh is parented to root. Baking root's transform into its vertices would apply the
+  // character's height/build (and any translation/rotation) twice, including to the portrait.
+  const inverseRoot = root.matrixWorld.clone().invert();
 
   interface Part {
     geo: THREE.BufferGeometry;
@@ -84,7 +94,7 @@ export function bakeRigidSkinned(root: THREE.Object3D, groups: SkinBatchGroup[],
       for (let i = 0; i < count; i++) seq[i] = i;
       geo.setIndex(new THREE.BufferAttribute(seq, 1));
     }
-    geo.applyMatrix4(mesh.matrixWorld);
+    geo.applyMatrix4(inverseRoot.clone().multiply(mesh.matrixWorld));
 
     const count = geo.getAttribute('position').count;
     const color = new Float32Array(count * 3);
@@ -149,6 +159,8 @@ export function bakeRigidSkinned(root: THREE.Object3D, groups: SkinBatchGroup[],
  * normal-map strength (`aSurf`), letting cloth, skin, hair, boots and jade share one material.
  */
 export function applySurfaceAttribute(mat: THREE.MeshStandardMaterial, hairNormal?: THREE.Texture): void {
+  if (hairNormal) surfaceHairNormals.set(mat, hairNormal);
+  else surfaceHairNormals.delete(mat);
   // Strength of the viewer-side fill (in the shader below); the rig drives it from how dark the figure's
   // surroundings are
   const fill: THREE.IUniform<number> = { value: 0 };
@@ -167,9 +179,9 @@ export function applySurfaceAttribute(mat: THREE.MeshStandardMaterial, hairNorma
         '#include <normal_fragment_maps>',
         `#ifdef USE_NORMALMAP_TANGENTSPACE
           vec3 mapN = texture2D( normalMap, vNormalMapUv ).xyz * 2.0 - 1.0;
-          mapN.xy *= normalScale * vSurf.z;
           // Hair: fine strands laid down the part's own length, in place of the weave
           if ( vHair > 0.5 ) mapN = texture2D( uHairNormal, vHairUv ).xyz * 2.0 - 1.0;
+          mapN.xy *= normalScale * vSurf.z;
           normal = normalize( tbn * mapN );
         #elif defined( USE_BUMPMAP )
           normal = perturbNormalArb( -vViewPosition, normal, dHdxy_fwd(), faceDirection );

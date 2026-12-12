@@ -79,3 +79,13 @@ node scripts/dev_browser.mjs stop
 ## 当前状态（2026-12-11）
 
 `tsc` 0 错；32/32 测试通过；E2E 14 帧 0 console error、0 exception、0 audit error；冷启动加载 3.2 秒（修复首帧卡顿前为 6.6 秒）；本机 1080p 实测 89–191 FPS，五个剖析场景的基线为 105–153 FPS（本机读数有约 ±10% 漂移）。自评与已知待办见 `PROGRESS.md`，未执行项见 `TEST_REPORT.md` 第 5 节。
+
+## 2026-12-13 人物与桌面美术返工候选
+
+本轮状态仍为 **PARTIAL**；具体已修复项和未通过项见 [R2 记录](docs/art-recovery/RECOVERY_REPORT_ZH.md)。
+
+- [交给 Codex 的完整执行提示词](docs/art-recovery/CODEX_EXECUTION_PROMPT_ZH.md)
+- [桌面方案升级](docs/art-recovery/DESKTOP_UPGRADE_PLAN_ZH.md) · [9955HX / RTX 5060 CPU 与内存计划](docs/art-recovery/CPU_MEMORY_PLAN_ZH.md)
+- [真实三维资产的导入和限制](docs/art-recovery/ASSET_IMPORT_ZH.md) · [独立视觉复核](docs/art-recovery/INDEPENDENT_REVIEW_ZH.md)
+
+`npm run desktop:art` 在 Electron 中打开人物检查室；执行前先安装依赖并构建。可检查同一人物工厂的五个面部视角、全身姿态，并导出/回读带皮肤、眉毛、骨架和三段原型动作的 GLB。导出成功不等于写实人物已完成。当前这轮在 Linux 软件 WebGL 中验证，新 Windows 构建与目标显卡实测仍需执行。

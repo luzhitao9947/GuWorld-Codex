@@ -182,6 +182,8 @@ export class SkyRig {
 
   // Dedicated background particle physics worker + double-buffered transferables
   private particleWorker: Worker | null = null;
+  /** Live Worker instances, not a CPU utilisation or physical-core measurement. */
+  get particleWorkerCount(): number { return this.particleWorker ? 1 : 0; }
   private workerBusy = false;
   private workerReady = false;
   private spareRain = new Float32Array(RAIN_COUNT * 3);
@@ -364,6 +366,9 @@ export class SkyRig {
   /** Start the dedicated background CPU particle worker with real brazier/torch world coordinates. */
   startParticleWorker(emberSources: number[]): void {
     if (this.particleWorker) this.particleWorker.terminate();
+    this.particleWorker = null;
+    this.workerReady = false;
+    this.workerBusy = false;
     const w = new Worker(new URL('./particles.worker.ts', import.meta.url), { type: 'module' });
     w.onmessage = (ev: MessageEvent<{ kind: string; rainBuf?: Float32Array; leafBuf?: Float32Array; moteBuf?: Float32Array; emberBuf?: Float32Array }>) => {
       if (ev.data.kind === 'ready') {

@@ -1,0 +1,42 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> gu-world-ni-ming@0.9.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/scratch/839376dc3665/GuWorld-Codex
+
+ ✓ tests/workerPool.spec.ts (3 tests) 8ms
+ ✓ tests/rigidSkin.spec.ts (2 tests) 10ms
+ ✓ tests/vfx.spec.ts (3 tests) 45ms
+stdout | tests/humanPhysics.spec.ts > 人体刚体试验场 > 整条关节链在空中按标准重力下落，细化步长降低质心位置误差
+Free-fall COM error (m, 120/240 Hz): [ 0.0025558748504463935, 0.0012788096821341188 ]
+
+stdout | tests/humanPhysics.spec.ts > 人体刚体试验场 > 落地冲量闭合垂直动量，穿透、关节残差与能量增长受控
+Drop contact and constraints: {
+  peakForce: 21955.341110229492,
+  relativeImpulseError: 0.0000010046882722130613,
+  impulseErrorPerStep: 0.00003045009646740482,
+  penetration: 0.01042473316192627,
+  anchorError: 0.0020672192978515875,
+  limitError: 0.06111149457157783,
+  axisError: 0.007706353316624026,
+  energyGrowth: 0
+}
+
+ ✓ tests/acceptance.spec.ts (32 tests) 298ms
+stdout | tests/humanPhysics.spec.ts > 人体刚体试验场 > 零摩擦地面保留水平动量，摩擦地面耗散它并最终承担体重
+Rest support (N) and final forward momentum (kg m/s): 680.0428175926208 0.12608596260070407 34.999956872732824
+
+stdout | tests/humanPhysics.spec.ts > Rapier 刚体与单关节解析对照 > 小角度有限尺寸单摆的周期与刚体解析值相差小于 2%
+Pendulum periods (analytic/measured s): 1.1621019160962511 1.1625653320210174
+
+ ✓ tests/humanPhysics.spec.ts (8 tests) 1306ms
+   ✓ 人体刚体试验场 > 整条关节链在空中按标准重力下落，细化步长降低质心位置误差  344ms
+   ✓ 人体刚体试验场 > 30 s 后模型仍有限且静止，地面持续承担体重  583ms
+
+ Test Files  5 passed (5)
+      Tests  48 passed (48)
+   Start at  03:28:29
+   Duration  2.00s (transform 1.22s, setup 0ms, collect 1.92s, tests 1.67s, environment 1ms, prepare 554ms)
+

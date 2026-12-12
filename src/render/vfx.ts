@@ -2,7 +2,7 @@
 // Bespoke Gu-specific real-time 3D combat VFX:
 //   - Silver-jade crescent Moon Blades synced 1:1 with `CombatSystem.projectiles`, with tapered wakes
 //   - Iconic 《蛊真人》 Pale Boar Spectral Beast Phantom (白豕兽力虚影) surging behind the user
-//   - Hexagonal Jade-Crystal shield burst (玉皮蛊), ground-hugging Earth-Ear sonar ring, coiling 3D thorny
+//   - Restrained jade activation glints (the character material owns 玉皮蛊), ground-hugging Earth-Ear sonar ring, coiling 3D thorny
 //     vines (青藤缠绕蛊), vitality-leaf rising life motes, killer-move shockwaves & Qinggong dodge dust
 
 import * as THREE from 'three';
@@ -99,15 +99,15 @@ function moonBladeMaterial(edge: boolean, mist: boolean): THREE.ShaderMaterial {
         float span = max(0.0, sin(3.14159265 * along));
         if (uMist > 0.5) {
           float veil = 4.0 * across * (1.0 - across);
-          gl_FragColor = vec4(vec3(0.17, 0.42, 0.37) * uStrength, 0.27 * veil * span);
+          gl_FragColor = vec4(vec3(0.18, 0.32, 0.46) * uStrength, 0.16 * veil * span);
           return;
         }
         float edge = 1.0 - smoothstep(0.045, 0.23, across);
         float spine = smoothstep(0.68, 0.96, across);
         float vein = 1.0 - smoothstep(0.012, 0.085, abs(across - 0.41 - 0.04 * sin(10.0 * along)));
         float glancing = 1.0 - clamp(abs(dot(normalize(vNormal), normalize(vToEye))), 0.0, 1.0);
-        vec3 jade = mix(vec3(0.19, 0.38, 0.34), vec3(0.35, 0.59, 0.53), 0.50 * vein + 0.30 * (1.0 - across));
-        vec3 silver = vec3(1.68, 1.95, 1.80);
+        vec3 jade = mix(vec3(0.16, 0.30, 0.43), vec3(0.38, 0.61, 0.76), 0.50 * vein + 0.30 * (1.0 - across));
+        vec3 silver = vec3(1.24, 1.48, 1.65);
         vec3 colour = mix(jade + 0.18 * glancing, silver, clamp(edge + 0.32 * spine, 0.0, 1.0));
         gl_FragColor = vec4(colour * uStrength, (0.68 + 0.27 * edge) * (0.67 + 0.33 * span));
       }
@@ -142,8 +142,8 @@ export class VfxRig {
   private readonly bladeMaterial = [moonBladeMaterial(false, false), moonBladeMaterial(true, false)];
   private readonly bladeMist = [moonBladeMaterial(false, true), moonBladeMaterial(true, true)];
   /** Each wake is two crossed ribbons, so it reads from behind the blade as from its side */
-  private readonly wakeNorm = [makeWakeGeometry(1.1, 3.0), makeWakeGeometry(0.5, 3.0).rotateX(-Math.PI * 0.5)];
-  private readonly wakeEdge = [makeWakeGeometry(1.4, 3.8), makeWakeGeometry(0.64, 3.8).rotateX(-Math.PI * 0.5)];
+  private readonly wakeNorm = [makeWakeGeometry(0.72, 2.0), makeWakeGeometry(0.24, 2.0).rotateX(-Math.PI * 0.5)];
+  private readonly wakeEdge = [makeWakeGeometry(0.94, 2.65), makeWakeGeometry(0.32, 2.65).rotateX(-Math.PI * 0.5)];
   private readonly glowTex: THREE.Texture;
   private readonly wakeTex: THREE.Texture;
 
@@ -189,26 +189,19 @@ export class VfxRig {
         this.group.add(mesh);
       }
       const y = heightAt(p.x, p.z) + 1.18;
-      // The blade leads its own collision circle by most of a metre: it leaves the hand, not the chest
-      mesh.position.set(p.x + p.dirX * 0.75, y, p.z + p.dirZ * 0.75);
+      // Combat already spawns the projectile 0.7 m in front of the caster. Keep the visible blade on it.
+      mesh.position.set(p.x, y, p.z);
+      mesh.userData.ownerId = p.ownerId;
+      mesh.userData.dirX = p.dirX;
+      mesh.userData.dirZ = p.dirZ;
       // Local +X is the way it flies. The moon rolls gently about that line as it goes, and sways a little.
       mesh.rotation.y = Math.atan2(p.dirX, p.dirZ) - Math.PI * 0.5;
-      mesh.rotation.x = Math.sin(p.life * 15) * 0.42;
-      mesh.rotation.z = Math.sin(p.life * 9 + 1.1) * 0.07;
-      if (Math.random() < dt * 42) {
-        this.spawnSpark(
-          p.x + (Math.random() - 0.5) * 0.5,
-          y + (Math.random() - 0.5) * 0.2,
-          p.z + (Math.random() - 0.5) * 0.5,
-          p.edge ? 0xe0f4ef : 0xa8d9d0,
-          p.edge ? 0.115 : 0.086,
-          0.28,
-        );
-      }
+      mesh.rotation.x = Math.sin(p.life * 8) * 0.08;
+      mesh.rotation.z = Math.sin(p.life * 6 + 1.1) * 0.025;
     }
     for (const [id, mesh] of this.projectiles.entries()) {
       if (!seen.has(id)) {
-        this.group.remove(mesh);
+        this.releaseEffect(mesh);
         this.projectiles.delete(id);
       }
     }
@@ -226,7 +219,7 @@ export class VfxRig {
     core.renderOrder = 2;
     // A small volume of spill light stays close to the blade.
     const bloom = new THREE.Sprite(
-      new THREE.SpriteMaterial({ map: this.glowTex, color: edge ? 0xd2ece7 : 0xa4d9d0, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false }),
+      new THREE.SpriteMaterial({ map: this.glowTex, color: edge ? 0xd7ecf5 : 0xb6d9ec, transparent: true, opacity: 0.075, blending: THREE.AdditiveBlending, depthWrite: false }),
     );
     bloom.scale.setScalar(0.85);
     // The moon flies nose-up, its face turned back toward whoever loosed it: from a camera over the shoulder it
@@ -241,9 +234,9 @@ export class VfxRig {
           geo,
           new THREE.MeshBasicMaterial({
             map: this.wakeTex,
-            color: edge ? 0xc8f2e8 : 0xb7e6dd,
+            color: edge ? 0xd3e9f5 : 0xb9d4ec,
             transparent: true,
-            opacity: index === 0 ? 0.57 : 0.25,
+            opacity: index === 0 ? 0.38 : 0.12,
             side: THREE.DoubleSide,
             blending: THREE.AdditiveBlending,
             depthWrite: false,
@@ -252,7 +245,7 @@ export class VfxRig {
     );
     for (const wake of wakes) wake.position.x = 0.12;
 
-    const light = new THREE.PointLight(edge ? 0xc6ece6 : 0xa1d0c8, edge ? 4.2 : 2.8, 12, 1.6);
+    const light = new THREE.PointLight(edge ? 0xc6dfee : 0xa1c8e0, edge ? 2.0 : 1.3, 5, 2);
     registerEmitter(light);
     g.add(moon, light, ...wakes);
     return g;
@@ -266,9 +259,24 @@ export class VfxRig {
       switch (ev.type) {
         case 'hit': {
           const y = heightAt(ev.x, ev.z) + 1.15;
-          const col = ev.kind === 'moon' ? 0xbce5dd : ev.heavy ? 0xffc472 : 0xffe6bc;
-          this.spawnHitBurst(ev.x, y, ev.z, col, ev.heavy ? 24 : 13);
-          this.spawnRing(ev.x, y, ev.z, col, 0.2, ev.heavy ? 2.4 : 1.35, 0.28);
+          const col = ev.kind === 'moon' ? 0xc3dff2 : ev.heavy ? 0xffc472 : 0xffe6bc;
+          if (ev.kind === 'moon') {
+            // The collision event is authoritative; use the nearest still-rendered source projectile's heading.
+            let incoming: THREE.Group | undefined;
+            let nearest = Infinity;
+            for (const projectile of this.projectiles.values()) {
+              const distance = Math.hypot(projectile.position.x - ev.x, projectile.position.z - ev.z);
+              if (projectile.userData.ownerId === ev.source && distance < nearest) {
+                incoming = projectile;
+                nearest = distance;
+              }
+            }
+            this.spawnMoonArc(ev.x, y, ev.z, incoming?.userData.dirX ?? 0, incoming?.userData.dirZ ?? 1, true);
+            this.spawnHitBurst(ev.x, y, ev.z, col, ev.heavy ? 10 : 6);
+          } else {
+            this.spawnHitBurst(ev.x, y, ev.z, col, ev.heavy ? 24 : 13);
+            this.spawnRing(ev.x, y, ev.z, col, 0.2, ev.heavy ? 2.4 : 1.35, 0.28);
+          }
           shake = Math.max(shake, ev.heavy ? 0.36 : 0.15);
           if (ev.heavy) {
             hitstop = Math.max(hitstop, 0.058);
@@ -278,7 +286,7 @@ export class VfxRig {
         }
         case 'moonBlade': {
           const y = heightAt(ev.x, ev.z) + 1.18;
-          this.spawnRing(ev.x, y, ev.z, ev.edge ? 0xd6f0e9 : 0xabd8d0, 0.25, 1.85, 0.3);
+          this.spawnMoonArc(ev.x + ev.dirX * 0.7, y, ev.z + ev.dirZ * 0.7, ev.dirX, ev.dirZ, false);
           fovKick = Math.max(fovKick, ev.edge ? 3.2 : 1.8);
           break;
         }
@@ -289,8 +297,8 @@ export class VfxRig {
             this.spawnRing(ev.x, y + 0.2, ev.z, 0xf6e6c4, 0.5, 3.6, 0.65);
             shake = Math.max(shake, 0.24);
           } else if (ev.guId === 'jade_skin_gu' || ev.guId === 'white_jade_gu' || ev.guId === 'copper_skin_gu') {
-            const c = ev.guId === 'copper_skin_gu' ? 0xd99248 : 0x86f5c8;
-            this.spawnJadeHexBurst(ev.x, y, ev.z, c);
+            const c = ev.guId === 'copper_skin_gu' ? 0xb58c5d : 0x9abcae;
+            this.spawnJadeGlints(ev.x, y, ev.z, c);
           } else if (ev.guId === 'vitality_leaf_gu') {
             this.spawnRisingMotes(ev.x, y - 0.3, ev.z, 0x82f89c, 26, 1.25);
           } else if (ev.guId === 'swift_step_gu') {
@@ -381,27 +389,58 @@ export class VfxRig {
     });
   }
 
-  /** Translucent expanding hexagonal jade-crystal barrier shell. */
-  private spawnJadeHexBurst(x: number, y: number, z: number, color: number): void {
+  /** A short, open cutting arc in the incoming blade's plane, never a horizontal shockwave. */
+  private spawnMoonArc(x: number, y: number, z: number, dirX: number, dirZ: number, impact: boolean): void {
     const mat = new THREE.MeshBasicMaterial({
-      color,
+      color: impact ? 0xd9e9f2 : 0xaacbdf,
       transparent: true,
-      opacity: 0.72,
-      wireframe: true,
+      opacity: 0.65,
+      side: THREE.DoubleSide,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
-    const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 1), mat);
-    shell.position.set(x, y, z);
-    this.group.add(shell);
+    const arc = new THREE.Mesh(new THREE.RingGeometry(0.48, 0.54, 36, 1, -Math.PI * 0.64, Math.PI * 1.28), mat);
+    arc.position.set(x, y, z);
+    arc.rotation.order = 'YXZ';
+    arc.rotation.y = Math.atan2(dirX, dirZ);
+    arc.rotation.z = 0.32;
+    this.group.add(arc);
     this.transients.push({
-      obj: shell,
+      obj: arc,
       age: 0,
-      life: 0.62,
+      life: impact ? 0.22 : 0.16,
       update: (t) => {
-        shell.scale.setScalar(0.65 + t * 1.25);
-        shell.rotation.y += 0.08;
-        mat.opacity = (1 - t) * 0.72;
+        arc.scale.setScalar((impact ? 0.85 : 0.55) + t * 0.3);
+        mat.opacity = 0.65 * (1 - t) * (1 - t);
+      },
+    });
+  }
+
+  /** A brief activation accent. The actual defence state is shown by the character's skin material. */
+  private spawnJadeGlints(x: number, y: number, z: number, color: number): void {
+    const grp = new THREE.Group();
+    grp.position.set(x, y, z);
+    const mats: THREE.SpriteMaterial[] = [];
+    for (let i = 0; i < 7; i++) {
+      const mat = new THREE.SpriteMaterial({ map: this.glowTex, color, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false });
+      const glint = new THREE.Sprite(mat);
+      const angle = i * 2.399963;
+      glint.position.set(Math.cos(angle) * 0.27, -0.28 + i * 0.11, Math.sin(angle) * 0.20);
+      glint.scale.setScalar(0.06 + (i % 3) * 0.012);
+      grp.add(glint);
+      mats.push(mat);
+    }
+    this.group.add(grp);
+    this.transients.push({
+      obj: grp,
+      age: 0,
+      life: 0.34,
+      update: (t) => {
+        mats.forEach((mat, i) => {
+          const phase = THREE.MathUtils.clamp((t - i * 0.035) / 0.78, 0, 1);
+          mat.opacity = Math.sin(phase * Math.PI) * 0.48;
+        });
       },
     });
   }
@@ -567,6 +606,24 @@ export class VfxRig {
     });
   }
 
+  /** Instances own their materials; blade/wake meshes and texture-library maps are shared. */
+  private releaseEffect(obj: THREE.Object3D): void {
+    this.group.remove(obj);
+    const sharedGeometry = [this.bladeGeoNorm, this.bladeGeoEdge, ...this.wakeNorm, ...this.wakeEdge];
+    const sharedMaterial: THREE.Material[] = [...this.bladeMaterial, ...this.bladeMist];
+    const geometries = new Set<THREE.BufferGeometry>();
+    const materials = new Set<THREE.Material>();
+    obj.traverse((node) => {
+      if (node instanceof THREE.Mesh && !sharedGeometry.includes(node.geometry)) geometries.add(node.geometry);
+      if (node instanceof THREE.Mesh || node instanceof THREE.Sprite) {
+        const owned = Array.isArray(node.material) ? node.material : [node.material];
+        for (const mat of owned) if (!sharedMaterial.includes(mat)) materials.add(mat);
+      }
+    });
+    for (const geometry of geometries) geometry.dispose();
+    for (const material of materials) material.dispose();
+  }
+
   update(dt: number): void {
     for (let i = this.transients.length - 1; i >= 0; i--) {
       const fx = this.transients[i];
@@ -574,7 +631,7 @@ export class VfxRig {
       const t = Math.min(1, fx.age / fx.life);
       fx.update(t, dt);
       if (fx.age >= fx.life) {
-        this.group.remove(fx.obj);
+        this.releaseEffect(fx.obj);
         this.transients.splice(i, 1);
       }
     }

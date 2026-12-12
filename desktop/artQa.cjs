@@ -1,8 +1,18 @@
 const { createHash } = require('node:crypto');
-const { mkdir, readFile, writeFile } = require('node:fs/promises');
+const { mkdir, readFile, readdir, writeFile } = require('node:fs/promises');
 const { cpus } = require('node:os');
 const path = require('node:path');
 const { setTimeout: sleep } = require('node:timers/promises');
+
+async function hashAssets(root, directory = root, result = {}) {
+  for (const entry of (await readdir(directory, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
+    const file = path.join(directory, entry.name);
+    if (entry.isDirectory()) await hashAssets(root, file, result);
+    else if (entry.isFile()) result[path.relative(root, file).split(path.sep).join('/')] =
+      createHash('sha256').update(await readFile(file)).digest('hex');
+  }
+  return result;
+}
 
 exports.capture = async function capture(window, app, assets) {
   const output = process.env.GUWORLD_ART_QA_DIR;
@@ -13,6 +23,9 @@ exports.capture = async function capture(window, app, assets) {
   const report = { time: new Date().toISOString(), electron: process.versions.electron,
     engine: 'Three.js/WebGL2', cpu: cpus()[0].model, packaged: app.isPackaged,
     indexSha256: createHash('sha256').update(await readFile(path.join(assets, 'index.html'))).digest('hex'),
+    assetSha256: await hashAssets(assets),
+    captureScriptSha256: createHash('sha256').update(await readFile(__filename)).digest('hex'),
+    artStatus: 'NOT VERIFIED',
     motionStepHz: 60, sequenceCapture: 'fixed 4 steps between adjacent frames unless stated', scenes: [], errors: [] };
   wc.on('console-message', (event) => { if (event.level === 'error') report.errors.push(event.message); });
   const waitTitle = async () => {
@@ -134,7 +147,10 @@ exports.capture = async function capture(window, app, assets) {
     jadeHit: Boolean(jade?.samples.some((sample) => sample.hp < jade.samples[0].hp && sample.effects?.includes('defense'))),
     jadeExpired: Boolean(jade?.samples.at(-1) && !jade.samples.at(-1).effects?.includes('defense')),
   };
+  if (JSON.stringify(report.assetSha256) !== JSON.stringify(await hashAssets(assets))) report.errors.push('Rendered assets changed during capture.');
+  const passed = !report.errors.length && report.checks.capturedIds === 17 && Object.values(report.checks).every(Boolean);
+  report.captureStatus = passed ? 'TECHNICALLY VERIFIED' : 'FAIL';
   await writeFile(path.join(output, 'capture.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify({ output, errors: report.errors, checks: report.checks }));
-  app.exit(report.errors.length || report.checks.capturedIds !== 17 || !Object.values(report.checks).every(Boolean) ? 1 : 0);
+  app.exit(passed ? 0 : 1);
 };

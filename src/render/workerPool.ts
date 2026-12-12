@@ -1,6 +1,13 @@
 // src/render/workerPool.ts
-// Real multi-core CPU Web Worker pool sized to the host's hardwareConcurrency (uses up to 8 dedicated
-// Ryzen 9 cores in parallel with zero-copy Transferable buffers for terrain baking and flora generation).
+// CPU Web Worker pool sized from the host's reported hardwareConcurrency. These are Worker instances,
+// not pinned physical cores. Result buffers are transferred; the main-thread merge still copies them.
+
+let activeWorldWorkers = 0;
+
+/** Created, not yet terminated world/map Worker instances; this is not a measure of CPU utilisation. */
+export function getActiveWorldWorkerCount(): number {
+  return activeWorldWorkers;
+}
 
 export interface TerrainStripeResult {
   kind: 'terrainStripe';
@@ -35,6 +42,7 @@ export interface ChartFieldResult {
 }
 
 export class WorldWorkerPool {
+  /** Configured pool size. Use activeCount after construction or disposal to report the live instance count. */
   readonly size: number;
   private readonly workers: Worker[] = [];
   private readonly resolvers = new Map<number, (data: unknown) => void>();
@@ -44,17 +52,31 @@ export class WorldWorkerPool {
   constructor(maxWorkers = 8) {
     const hw = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 4 : 4;
     this.size = Math.max(2, Math.min(maxWorkers, Math.floor(hw / 2) || hw));
-    for (let i = 0; i < this.size; i++) {
-      const w = new Worker(new URL('./worldGen.worker.ts', import.meta.url), { type: 'module' });
-      w.onmessage = (ev: MessageEvent<{ jobId: number }>) => {
-        const cb = this.resolvers.get(ev.data.jobId);
-        if (cb) {
-          this.resolvers.delete(ev.data.jobId);
-          cb(ev.data);
-        }
-      };
-      this.workers.push(w);
+    try {
+      for (let i = 0; i < this.size; i++) {
+        const w = new Worker(new URL('./worldGen.worker.ts', import.meta.url), { type: 'module' });
+        this.workers.push(w);
+        activeWorldWorkers++;
+        w.onmessage = (ev: MessageEvent<{ jobId: number }>) => {
+          const cb = this.resolvers.get(ev.data.jobId);
+          if (cb) {
+            this.resolvers.delete(ev.data.jobId);
+            cb(ev.data);
+          }
+        };
+      }
+    } catch (error) {
+      this.dispose();
+      throw error;
     }
+  }
+
+  get activeCount(): number {
+    return this.workers.length;
+  }
+
+  get pendingJobs(): number {
+    return this.resolvers.size;
   }
 
   dispatch<T>(payload: Record<string, unknown>): Promise<T> {
@@ -69,6 +91,7 @@ export class WorldWorkerPool {
 
   dispose(): void {
     for (const w of this.workers) w.terminate();
+    activeWorldWorkers -= this.workers.length;
     this.workers.length = 0;
     this.resolvers.clear();
   }

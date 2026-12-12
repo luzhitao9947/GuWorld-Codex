@@ -10,13 +10,14 @@ const gameUrl = `${scheme}://${host}/`;
 const assets = path.resolve(__dirname, '../dist');
 const verify = app.commandLine.hasSwitch('guworld-smoke');
 const artQa = app.commandLine.hasSwitch('guworld-artqa');
+const artStudio = app.commandLine.hasSwitch('guworld-art-studio');
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.wasm': 'application/wasm',
 };
 const policy = [
   "default-src 'none'", "script-src 'self' 'wasm-unsafe-eval'", "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:", "font-src 'self'", "connect-src 'self'", "worker-src 'self' blob:",
+  "img-src 'self' data: blob:", "font-src 'self'", "connect-src 'self' blob:", "worker-src 'self' blob:",
   "media-src 'self' blob:", "base-uri 'none'", "form-action 'none'", "frame-ancestors 'none'",
 ].join('; ');
 
@@ -73,7 +74,7 @@ app.whenReady().then(async () => {
   });
 
   const smoke = verify ? require('./verify.cjs').run(window, app, gameUrl) : null;
-  await window.loadURL(gameUrl);
+  await window.loadURL(artStudio && !verify && !artQa ? `${gameUrl}art-studio.html` : gameUrl);
   if (smoke) await smoke;
   if (artQa) await require('./artQa.cjs').capture(window, app, assets);
 }).catch((error) => {

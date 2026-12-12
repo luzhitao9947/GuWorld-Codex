@@ -42,7 +42,7 @@ void main() {
   // Silk body + razor-bright outer blade edge, feathered on both sides of the ribbon
   float body = pow(max(sin(vSide * 3.14159), 0.0), 0.85);
   float rim = exp(-pow((vSide - 0.86) / 0.085, 2.0));
-  float width = smoothstep(0.0, 0.07, vSide) * smoothstep(1.0, 0.93, vSide);
+  float width = smoothstep(0.0, 0.07, vSide) * (1.0 - smoothstep(0.93, 1.0, vSide));
   // Ink-brush streaks stretched along the sweep + dry-brush breakup toward the tail
   float streak = 0.74 + 0.26 * vnoise(vec2(vFade * 3.4 + uSeed, vSide * 11.0));
   float dry = smoothstep(0.05, 0.5, age + 0.32 * vnoise(vec2(vSide * 6.0 + uSeed, vFade * 4.0)));

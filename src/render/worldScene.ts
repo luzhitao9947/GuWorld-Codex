@@ -31,7 +31,7 @@ import { TextureLibrary } from './textures';
 import { buildVegetation, type VegetationRig } from './vegetation';
 import { VfxRig } from './vfx';
 import { WaterRig, type WaterSkyState } from './water';
-import { WorldWorkerPool } from './workerPool';
+import { WorldWorkerPool, getActiveWorldWorkerCount } from './workerPool';
 
 /**
  * Atmosphere — composited in place on the HDR scene buffer from its resolved depth, in one draw:
@@ -263,17 +263,20 @@ const CINEMA_GRADE_SHADER = {
         col += uSunTint * shaft * uSunGlare;
       }
 
-      // Southern-China mountain filmic split-tone (deep cool jade shadows, warm muted highlights)
-      float luma = dot(col, vec3(0.299, 0.587, 0.114));
-      col = mix(vec3(luma), col, 0.98);
-      col = (col - 0.5) * uContrast + 0.5;
-      col += mix(vec3(-0.009, 0.007, 0.009), vec3(0.016, 0.009, -0.007), smoothstep(0.16, 0.86, luma));
+      // This buffer is linear HDR; display-space contrast around 0.5 used to subtract
+      // 0.035 from every channel and erase shaded hair, timber and faces before ACES.
+      // Contrast around scene middle gray without clipping or changing hue.
+      float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+      col = mix(vec3(luma), col, 0.96);
+      float contrastLuma = 0.18 * pow(max(luma, 1e-6) / 0.18, uContrast);
+      col *= contrastLuma / max(luma, 1e-6);
+      col *= mix(vec3(0.985, 1.002, 1.012), vec3(1.018, 1.005, 0.988), smoothstep(0.08, 0.8, luma));
 
       // Subtle cinema vignette & micro-grain
       vec2 dv = (vUv - 0.5) * 1.42;
       float vig = 1.0 - dot(dv, dv) * uVignette;
-      float grain = (filmHash(vUv * 1024.0 + fract(uTime)) - 0.5) * 0.012;
-      col = max(vec3(0.0), col * vig + grain);
+      float grain = (filmHash(vUv * 1024.0 + fract(uTime)) - 0.5) * 0.008;
+      col = max(vec3(0.0), col * vig * (1.0 + grain));
       gl_FragColor = vec4(col, tex.a);
     }
   `,
@@ -366,7 +369,6 @@ export class WorldScene {
   private fovKick = 0;
   private lightningFlash = 0;
   private ready = false;
-  private workerCount = 1;
   private animTime = 0;
 
   private frameAcc = 0;
@@ -475,8 +477,7 @@ export class WorldScene {
   /** Multi-core parallel world build across up to 8 dedicated CPU worker threads. */
   async buildWorld(engine: GameEngine, onProgress?: (stage: string) => void): Promise<void> {
     const pool = new WorldWorkerPool(8);
-    this.workerCount = pool.size + 1; // N build workers + 1 dedicated live particle physics worker
-    this.metrics.workerThreads = this.workerCount;
+    this.metrics.workerThreads = getActiveWorldWorkerCount() + this.sky.particleWorkerCount;
 
     try {
       onProgress?.(`多核并行构建（${pool.size} 线程）：青茅山 10.8 万顶点 PBR 地形与 8,000+ 植被…`);
@@ -530,6 +531,7 @@ export class WorldScene {
       onProgress?.('青茅山落成');
     } finally {
       pool.dispose();
+      this.metrics.workerThreads = getActiveWorldWorkerCount() + this.sky.particleWorkerCount;
     }
   }
 
@@ -823,7 +825,7 @@ export class WorldScene {
         frameMs: Math.round(frameMs * 10) / 10,
         drawCalls: this.renderer.info.render.calls,
         triangles: this.renderer.info.render.triangles,
-        workerThreads: this.workerCount,
+        workerThreads: getActiveWorldWorkerCount() + this.sky.particleWorkerCount,
         gtao: this.gtaoPass.enabled,
         msaa: 4,
         dpr: Math.round(this.dpr * 100) / 100,

@@ -11,7 +11,10 @@
     "preview": "vite preview --host 127.0.0.1 --port 4173",
     "test": "vitest run",
     "verify:e2e": "node scripts/verify_e2e.mjs",
+    "verify:art": "node scripts/verify_art_gate.mjs",
+    "test:art-gate": "node --test tests/art_gate.node.mjs",
     "desktop": "electron .",
+    "desktop:art": "electron . --guworld-art-studio",
     "build:windows": "npm run build && electron-builder --win dir --x64",
     "verify:windows": "node scripts/verify_desktop.mjs",
     "test:watch": "vitest"
@@ -35,6 +38,7 @@
     "@types/three": "^0.172.0",
     "electron": "45.7.0",
     "electron-builder": "26.18.0",
+    "gltf-validator": "^2.0.0-dev.3.10",
     "typescript": "^5.7.3",
     "vite": "^6.0.11",
     "vitest": "^3.0.4"

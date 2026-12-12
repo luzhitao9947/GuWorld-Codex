@@ -34,3 +34,9 @@ $exe = (Resolve-Path -LiteralPath 'release/artqa-r1/win-unpacked/GuWorld.exe').P
 node scripts/capture_art_qa.mjs candidate $exe
 node scripts/verify_desktop.mjs $exe
 ```
+
+## R2 补充：2026-12-13
+
+R1 以上记录保留其历史构建与设备含义。R2 的新画面来自 Linux Chromium / SwiftShader、1920×1080、DPR 1；没有在原报告的 RTX 5060 Laptop 上重新运行。旧 Windows 成绩不能继承到新构建。
+
+[R2 详细记录](docs/art-recovery/RECOVERY_REPORT_ZH.md) 汇总本轮工程修复、真实 GLB 回读、原图和测试；[独立视觉复核](docs/art-recovery/INDEPENDENT_REVIEW_ZH.md) 记录仍可见的缺陷。总体保持 **PARTIAL / NOT ART APPROVED**，完整 A01–A17 新构建门禁、实际 Windows 启动、连续运动和真实 GPU 帧时间均未完成本轮正式验收。

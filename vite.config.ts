@@ -10,6 +10,7 @@ export default defineConfig({
     sourcemap: false,
     chunkSizeWarningLimit: 1200,
     rollupOptions: {
+      input: { game: 'index.html', artStudio: 'art-studio.html' },
       output: {
         manualChunks: {
           three: ['three'],

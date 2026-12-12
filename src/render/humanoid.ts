@@ -147,7 +147,7 @@ function strandShade(t: number, strands: number, spread: number): number {
 }
 
 /** One pitch of strands everywhere, whatever the size of the part they lie on. */
-const STRAND_PITCH = 0.0028;
+const STRAND_PITCH = 0.00085;
 const STRANDS_PER_TILE = 26;
 const TILE_ALONG = 0.075;
 
@@ -332,7 +332,7 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
   const skinMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(app.skin), roughness: 0.6, metalness: 0.02 });
   // Hair is dark and satin rather than glossy: a shinier black mirrors the sky and reads as grey. The data
   // colour is a near-black dye, lifted here so that sunlit hair still shows form.
-  const hairMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(app.hair).multiplyScalar(2.6), roughness: 0.5, metalness: 0 });
+  const hairMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(app.hair).multiplyScalar(1.55), roughness: 0.59, metalness: 0 });
   // Flags the parts that take the strand normal map in the skin shader
   hairMat.userData.hair = true;
   // The cord that binds the topknot and the ponytail: one warm note against the hair
@@ -555,8 +555,9 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
   const fitted = closeUp ? makeFittedPortrait(app, label) : null;
   const headMesh = fitted?.head ?? makePortrait(app, label, closeUp);
   head.add(headMesh);
-  if (fitted) head.add(...fitted.eyes);
+  if (fitted) head.add(...fitted.eyes, fitted.brows);
   else head.add(makeEar(-1, skinMat), makeEar(1, skinMat));
+  if (fitted?.hairline) head.add(fitted.hairline);
 
   if (app.elderly && !app.feminine) {
     const beard = new THREE.Mesh(hairLock(0.070, 0.006, 0.143, 0.53, 24), hairMat);
@@ -574,7 +575,7 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
   const hairChains: ClothChain[] = [];
   if (app.hairStyle !== 'bald') {
     if (fitted?.scalp) {
-      const hair = new THREE.Mesh(hairPart(fitted.scalp, 102, 0.58, 0.19, 0.12), hairMat);
+      const hair = new THREE.Mesh(hairPart(fitted.scalp, 102, 0.58, 0.19, 0.04), hairMat);
       hair.castShadow = true;
       head.add(hair);
     } else {
@@ -870,10 +871,12 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
       {
         material: bodyMat,
         test: () => true,
-        surface: (m) => [m.roughness, m.metalness, m.normalMap && m.normalScale ? m.normalScale.x / 0.38 : 0],
+        surface: (m) => [m.roughness, m.metalness, m.userData.hair ? 0.20 / 0.38 : m.normalMap && m.normalScale ? m.normalScale.x / 0.38 : 0],
       },
     ],
-    new Set<THREE.Object3D>([nameplate, auraMesh, trail.mesh, armL.palmGlow, armR.palmGlow]),
+    new Set<THREE.Object3D>([nameplate, auraMesh, trail.mesh, armL.palmGlow, armR.palmGlow,
+      ...(fitted ? [fitted.brows] : []),
+      ...(fitted?.hairline ? [fitted.hairline] : [])]),
   );
   flashMats.push(bodyMat, headSkinMat);
 

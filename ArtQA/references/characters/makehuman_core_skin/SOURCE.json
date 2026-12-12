@@ -1,0 +1,29 @@
+{
+  "source": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+  "sourceBytes": 280737770,
+  "officialListing": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "license": "CC0 1.0 per official system asset listing and material metadata",
+  "files": [
+    {
+      "archivePath": "skins/young_asian_male/young_asian_male.mhmat",
+      "file": "young_asian_male.mhmat",
+      "bytes": 1452,
+      "sha256": "9fdfc9863cd15d1359311435f2da7de3906f81d6eea549fba6bf14cd82ceb6a0",
+      "zipCrc32": "12535e90"
+    },
+    {
+      "archivePath": "skins/young_asian_male/young_asian_male.thumb",
+      "file": "young_asian_male.thumb",
+      "bytes": 79327,
+      "sha256": "21245c121a4efc96d18cb64a2fc7d95bfcc768f7b333d59b7a471708551ed13d",
+      "zipCrc32": "45da93c9"
+    },
+    {
+      "archivePath": "skins/young_asian_male/young_lightskinned_male_diffuse3.png",
+      "file": "young_lightskinned_male_diffuse3.png",
+      "bytes": 3593099,
+      "sha256": "f50016a5507fc687dc8df06599c8ea48de950cd185de33a71cafc1319ddab4d5",
+      "zipCrc32": "f1aa4548"
+    }
+  ]
+}
