@@ -1,0 +1,90 @@
+{
+  "name": "青茅山原著关系 / 游戏设计拓扑",
+  "units": "arbitrary layout units; not world scale",
+  "canon_relations": [
+    "古月寨在山腰",
+    "熊家寨在前山",
+    "白家寨在后山瀑布",
+    "山脚多处凡人村落",
+    "古月寨依赖地下灵泉"
+  ],
+  "nodes": [
+    {
+      "id": "xiong",
+      "label": "熊家寨",
+      "x": 155,
+      "y": 265,
+      "evidence": "chapter65 community index"
+    },
+    {
+      "id": "guyue",
+      "label": "古月寨",
+      "x": 420,
+      "y": 250,
+      "evidence": "chapter65 community index"
+    },
+    {
+      "id": "bai",
+      "label": "白家寨 / 瀑布",
+      "x": 690,
+      "y": 145,
+      "evidence": "chapter65 community index"
+    },
+    {
+      "id": "spring",
+      "label": "地下灵泉",
+      "x": 420,
+      "y": 355,
+      "evidence": "chapter4 community index"
+    },
+    {
+      "id": "village",
+      "label": "凡人村落",
+      "x": 430,
+      "y": 495,
+      "evidence": "chapter65 community index"
+    },
+    {
+      "id": "bamboo",
+      "label": "竹林探索区",
+      "x": 620,
+      "y": 325,
+      "evidence": "chapter13; exact placement adapted"
+    },
+    {
+      "id": "cave",
+      "label": "传承山洞",
+      "x": 740,
+      "y": 405,
+      "evidence": "chapter60; exact placement adapted"
+    }
+  ],
+  "edges": [
+    [
+      "xiong",
+      "guyue"
+    ],
+    [
+      "guyue",
+      "bai"
+    ],
+    [
+      "guyue",
+      "village"
+    ],
+    [
+      "guyue",
+      "spring"
+    ],
+    [
+      "guyue",
+      "bamboo"
+    ],
+    [
+      "bamboo",
+      "cave"
+    ]
+  ],
+  "source": "https://sagaofgu.com/locations/gu-yue-village/",
+  "note": "所有坐标、路径、比例均为设计假设，不代表官方地图。"
+}

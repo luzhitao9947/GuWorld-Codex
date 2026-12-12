@@ -1,0 +1,112 @@
+asset_id,category,path,source,license,status,bytes,md5,notes
+cc0_bamboo_tunnel_1k,hdri_ibl,public/tex/cc0/bamboo_tunnel_1k.hdr,https://polyhaven.com/,CC0-1.0,DOWNLOADED_VERIFIED,1983620,96c312b4ce9ccbf74683d10f25677f85,Verified backup map (not bound in default scene)
+cc0_bamboo_wall_02_ao,pbr_texture,public/tex/cc0/bamboo_wall_02_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,811814,25827308c26495b90ce233b240d4694e,Bound in Three.js PBR/IBL pipeline
+cc0_bamboo_wall_02_diffuse,pbr_texture,public/tex/cc0/bamboo_wall_02_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,786034,7f61f960a9cb4715ed503f52e95c835d,Bound in Three.js PBR/IBL pipeline
+cc0_bamboo_wall_02_nor_gl,pbr_texture,public/tex/cc0/bamboo_wall_02_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,909180,6972fc94d0fb9a051e6d9e7ab9d0121a,Bound in Three.js PBR/IBL pipeline
+cc0_bamboo_wall_02_rough,pbr_texture,public/tex/cc0/bamboo_wall_02_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,726049,b8808cadc42eeadefbe03bdf1d8a2239,Bound in Three.js PBR/IBL pipeline
+cc0_cobblestone_floor_08_ao,pbr_texture,public/tex/cc0/cobblestone_floor_08_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,239355,d9ab1bcc664d591aaa3ef09d6464370a,Bound in Three.js PBR/IBL pipeline
+cc0_cobblestone_floor_08_diffuse,pbr_texture,public/tex/cc0/cobblestone_floor_08_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,585727,bb640125356d18e3ad8515b9d5bfccef,Bound in Three.js PBR/IBL pipeline
+cc0_cobblestone_floor_08_nor_gl,pbr_texture,public/tex/cc0/cobblestone_floor_08_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1002410,7a90780c7c49a1307e928d4d32c4773c,Bound in Three.js PBR/IBL pipeline
+cc0_cobblestone_floor_08_rough,pbr_texture,public/tex/cc0/cobblestone_floor_08_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,408718,1471921512da4a43e94ec08c32c273f7,Bound in Three.js PBR/IBL pipeline
+cc0_dark_planks_ao,pbr_texture,public/tex/cc0/dark_planks_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,313844,39e8873559e403082a556a2732d993e1,Bound in Three.js PBR/IBL pipeline
+cc0_dark_planks_diffuse,pbr_texture,public/tex/cc0/dark_planks_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,379047,8fcc9957942c4a187269030c2cdf1342,Bound in Three.js PBR/IBL pipeline
+cc0_dark_planks_nor_gl,pbr_texture,public/tex/cc0/dark_planks_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,409238,38bbe50031892895c0c30b0b09c8f291,Bound in Three.js PBR/IBL pipeline
+cc0_dark_planks_rough,pbr_texture,public/tex/cc0/dark_planks_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,122596,f731e0e0ac9544c74fa000497c19b674,Bound in Three.js PBR/IBL pipeline
+cc0_forest_ground_04_ao,pbr_texture,public/tex/cc0/forest_ground_04_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,831864,289bfcedb4676de2632c678a35eeea63,Bound in Three.js PBR/IBL pipeline
+cc0_forest_ground_04_diffuse,pbr_texture,public/tex/cc0/forest_ground_04_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1113899,6ad9df4d731a238299806f739a26af83,Bound in Three.js PBR/IBL pipeline
+cc0_forest_ground_04_nor_gl,pbr_texture,public/tex/cc0/forest_ground_04_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1326812,a010a0802c2d9a930c6f00d3b1f196d2,Bound in Three.js PBR/IBL pipeline
+cc0_forest_ground_04_rough,pbr_texture,public/tex/cc0/forest_ground_04_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,627507,b5c7ba5c16f00261e9a765d52cf7e0ac,Bound in Three.js PBR/IBL pipeline
+cc0_grey_roof_tiles_02_ao,pbr_texture,public/tex/cc0/grey_roof_tiles_02_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,307191,4e7054a9b69553ac50ebf5c9ddd22c0d,Bound in Three.js PBR/IBL pipeline
+cc0_grey_roof_tiles_02_diffuse,pbr_texture,public/tex/cc0/grey_roof_tiles_02_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,402212,1c0ba5a73f832ae3e47921f083a38163,Bound in Three.js PBR/IBL pipeline
+cc0_grey_roof_tiles_02_nor_gl,pbr_texture,public/tex/cc0/grey_roof_tiles_02_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,570336,7aaab6831321d2afad5b1d86fbf6420f,Bound in Three.js PBR/IBL pipeline
+cc0_grey_roof_tiles_02_rough,pbr_texture,public/tex/cc0/grey_roof_tiles_02_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,346538,7527fc78bd6f9ade635b7d86c7ebcec0,Bound in Three.js PBR/IBL pipeline
+cc0_grey_stone_path_ao,pbr_texture,public/tex/cc0/grey_stone_path_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,625177,073c78240b35a753b71c038648712bdf,Bound in Three.js PBR/IBL pipeline
+cc0_grey_stone_path_diffuse,pbr_texture,public/tex/cc0/grey_stone_path_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,839527,587730d9d8cee8d49819cee606cfeff0,Bound in Three.js PBR/IBL pipeline
+cc0_grey_stone_path_nor_gl,pbr_texture,public/tex/cc0/grey_stone_path_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,914614,8a25acc911e56867569b5f473857e187,Bound in Three.js PBR/IBL pipeline
+cc0_grey_stone_path_rough,pbr_texture,public/tex/cc0/grey_stone_path_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,648416,11781eb8a841729b219f55943f484090,Bound in Three.js PBR/IBL pipeline
+cc0_japanese_zelkova_bark_ao,pbr_texture,public/tex/cc0/japanese_zelkova_bark_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,607784,b38bafd68f2c572459b2fb45fb34809c,Bound in Three.js PBR/IBL pipeline
+cc0_japanese_zelkova_bark_diffuse,pbr_texture,public/tex/cc0/japanese_zelkova_bark_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1011629,25c394ed2385374b902da4fa1b92fe4a,Bound in Three.js PBR/IBL pipeline
+cc0_japanese_zelkova_bark_nor_gl,pbr_texture,public/tex/cc0/japanese_zelkova_bark_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1086049,065be9c99779b1f881a12207915df173,Bound in Three.js PBR/IBL pipeline
+cc0_japanese_zelkova_bark_rough,pbr_texture,public/tex/cc0/japanese_zelkova_bark_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,470176,6809bea6f04e61ff814ea169fc52f21e,Bound in Three.js PBR/IBL pipeline
+cc0_leafy_grass_ao,pbr_texture,public/tex/cc0/leafy_grass_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1056302,c9d0077eefe28c5b18cf2fe78e945abb,Bound in Three.js PBR/IBL pipeline
+cc0_leafy_grass_diffuse,pbr_texture,public/tex/cc0/leafy_grass_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1195394,0dbc071e91d6905edfcfbe8eb785a1ab,Bound in Three.js PBR/IBL pipeline
+cc0_leafy_grass_nor_gl,pbr_texture,public/tex/cc0/leafy_grass_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1466049,8279e096e204ea326d57a318869f99df,Bound in Three.js PBR/IBL pipeline
+cc0_leafy_grass_rough,pbr_texture,public/tex/cc0/leafy_grass_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,511385,05f6bb1383e12b327727d313c5899cf2,Bound in Three.js PBR/IBL pipeline
+cc0_monastery_stone_floor_ao,pbr_texture,public/tex/cc0/monastery_stone_floor_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,590385,77a1643082fa1a997959624c4413a43f,Bound in Three.js PBR/IBL pipeline
+cc0_monastery_stone_floor_diffuse,pbr_texture,public/tex/cc0/monastery_stone_floor_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,766525,8e748f767d8e478438ef748833365754,Bound in Three.js PBR/IBL pipeline
+cc0_monastery_stone_floor_nor_gl,pbr_texture,public/tex/cc0/monastery_stone_floor_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1063115,257ccdbbe1c2a23f74cece55b81861ac,Bound in Three.js PBR/IBL pipeline
+cc0_monastery_stone_floor_rough,pbr_texture,public/tex/cc0/monastery_stone_floor_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,477972,ea3793f350c70ebd6216ae5b4565d4eb,Bound in Three.js PBR/IBL pipeline
+cc0_moss_wood_ao,pbr_texture,public/tex/cc0/moss_wood_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,380765,06239763283fdba9907b413d7dd9da9d,Bound in Three.js PBR/IBL pipeline
+cc0_moss_wood_diffuse,pbr_texture,public/tex/cc0/moss_wood_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,915794,3de94c0b72a86b272335c3726dfc705b,Bound in Three.js PBR/IBL pipeline
+cc0_moss_wood_nor_gl,pbr_texture,public/tex/cc0/moss_wood_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1098945,194a920f2dacf9d2a09342a32bd0dd0b,Bound in Three.js PBR/IBL pipeline
+cc0_moss_wood_rough,pbr_texture,public/tex/cc0/moss_wood_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,315356,7cfc20627bce9b5b88bfe9d9aaba058e,Bound in Three.js PBR/IBL pipeline
+cc0_mossy_rock_ao,pbr_texture,public/tex/cc0/mossy_rock_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,533103,3f9fe340bcb5d2b6848b04959e2c68fb,Bound in Three.js PBR/IBL pipeline
+cc0_mossy_rock_diffuse,pbr_texture,public/tex/cc0/mossy_rock_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1124438,a57fbbf55269eb64f8d40708fe3af26c,Bound in Three.js PBR/IBL pipeline
+cc0_mossy_rock_nor_gl,pbr_texture,public/tex/cc0/mossy_rock_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,995727,59370f9b3d068271c2bccfb414dc325b,Bound in Three.js PBR/IBL pipeline
+cc0_mossy_rock_rough,pbr_texture,public/tex/cc0/mossy_rock_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,780918,7eadb38815ad2569104d827ad8ac1572,Bound in Three.js PBR/IBL pipeline
+cc0_mud_forest_ao,pbr_texture,public/tex/cc0/mud_forest_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,883387,82ebc4c779fd8537e2f7689731ffb1a3,Bound in Three.js PBR/IBL pipeline
+cc0_mud_forest_diffuse,pbr_texture,public/tex/cc0/mud_forest_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,952076,d3ea8fc962bbf54d66fc5723cd0096c1,Bound in Three.js PBR/IBL pipeline
+cc0_mud_forest_nor_gl,pbr_texture,public/tex/cc0/mud_forest_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1480930,6e2f0d15fdf402ca5221f63d0bfbeb60,Bound in Three.js PBR/IBL pipeline
+cc0_mud_forest_rough,pbr_texture,public/tex/cc0/mud_forest_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,251645,7e8295bca2f2e7fe13c09b9ab0d6f67d,Bound in Three.js PBR/IBL pipeline
+cc0_old_wood_floor_ao,pbr_texture,public/tex/cc0/old_wood_floor_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,490005,77f116b951ea062b35e322d81115169e,Bound in Three.js PBR/IBL pipeline
+cc0_old_wood_floor_diffuse,pbr_texture,public/tex/cc0/old_wood_floor_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,755937,ffaa68add0544811b30459e58cc9b4fd,Bound in Three.js PBR/IBL pipeline
+cc0_old_wood_floor_nor_gl,pbr_texture,public/tex/cc0/old_wood_floor_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,714487,2ec0f5e82232d1e9348fc48923f427a4,Bound in Three.js PBR/IBL pipeline
+cc0_old_wood_floor_rough,pbr_texture,public/tex/cc0/old_wood_floor_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,519577,e52625ea19fa46a31747abbef00d1627,Bound in Three.js PBR/IBL pipeline
+cc0_patterned_clay_plaster_ao,pbr_texture,public/tex/cc0/patterned_clay_plaster_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,555572,3f9de8cd05b429c2367e4b82c26e3a1d,Bound in Three.js PBR/IBL pipeline
+cc0_patterned_clay_plaster_diffuse,pbr_texture,public/tex/cc0/patterned_clay_plaster_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,647943,767f5f813174ed65c438cc3839e9f804,Bound in Three.js PBR/IBL pipeline
+cc0_patterned_clay_plaster_nor_gl,pbr_texture,public/tex/cc0/patterned_clay_plaster_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,773074,bf49b31c8dda54429c92e390cb045254,Bound in Three.js PBR/IBL pipeline
+cc0_patterned_clay_plaster_rough,pbr_texture,public/tex/cc0/patterned_clay_plaster_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,453245,05b1acef5bda78c9a58b0721b3148735,Bound in Three.js PBR/IBL pipeline
+cc0_rock_face_03_ao,pbr_texture,public/tex/cc0/rock_face_03_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,689257,07e0ca4b418800f288cc1d0740c3b254,Bound in Three.js PBR/IBL pipeline
+cc0_rock_face_03_diffuse,pbr_texture,public/tex/cc0/rock_face_03_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,927082,e4c34abb1aad5befe12754fad507147a,Bound in Three.js PBR/IBL pipeline
+cc0_rock_face_03_nor_gl,pbr_texture,public/tex/cc0/rock_face_03_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1146788,cbd30858439ece391480c5e67e09de89,Bound in Three.js PBR/IBL pipeline
+cc0_rock_face_03_rough,pbr_texture,public/tex/cc0/rock_face_03_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,638904,bbb2c7dafde3f81808fa7404d4527a56,Bound in Three.js PBR/IBL pipeline
+cc0_spooky_bamboo_morning_1k,hdri_ibl,public/tex/cc0/spooky_bamboo_morning_1k.hdr,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,1969117,8f5876d1728a1c072c4952ef4bfa492e,Bound in Three.js PBR/IBL pipeline
+cc0_stone_pathway_ao,pbr_texture,public/tex/cc0/stone_pathway_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,651443,3bad88de9b1824ea90c1b425e45f08c8,Bound in Three.js PBR/IBL pipeline
+cc0_stone_pathway_diffuse,pbr_texture,public/tex/cc0/stone_pathway_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,694047,9191791a4fbcccbba548ca6d8f470cd1,Bound in Three.js PBR/IBL pipeline
+cc0_stone_pathway_nor_gl,pbr_texture,public/tex/cc0/stone_pathway_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,873229,a5b3c3b9da63bd68de9dfd0988456519,Bound in Three.js PBR/IBL pipeline
+cc0_stone_pathway_rough,pbr_texture,public/tex/cc0/stone_pathway_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,513172,2b465b4e70fec297ae23f4922886d792,Bound in Three.js PBR/IBL pipeline
+cc0_stony_dirt_path_ao,pbr_texture,public/tex/cc0/stony_dirt_path_ao.jpg,https://polyhaven.com/,CC0-1.0,DOWNLOADED_VERIFIED,912436,6a38be371f9045d16dccdbdffd42af26,Verified backup map (not bound in default scene)
+cc0_stony_dirt_path_diffuse,pbr_texture,public/tex/cc0/stony_dirt_path_diffuse.jpg,https://polyhaven.com/,CC0-1.0,DOWNLOADED_VERIFIED,1234067,8fd2cfd0f6498288510429bd5a0bf0a1,Verified backup map (not bound in default scene)
+cc0_stony_dirt_path_nor_gl,pbr_texture,public/tex/cc0/stony_dirt_path_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,DOWNLOADED_VERIFIED,1416394,4a7c5fc32e1a057bd54507212554114b,Verified backup map (not bound in default scene)
+cc0_stony_dirt_path_rough,pbr_texture,public/tex/cc0/stony_dirt_path_rough.jpg,https://polyhaven.com/,CC0-1.0,DOWNLOADED_VERIFIED,448566,436e85de8695d4b5593361583eb2fe0a,Verified backup map (not bound in default scene)
+cc0_wood_floor_worn_ao,pbr_texture,public/tex/cc0/wood_floor_worn_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,729315,75f4eac32dd3dee1f214aa69fe15cb0a,Bound in Three.js PBR/IBL pipeline
+cc0_wood_floor_worn_diffuse,pbr_texture,public/tex/cc0/wood_floor_worn_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,629271,160b2c683907f592dee214a23d8dfa1e,Bound in Three.js PBR/IBL pipeline
+cc0_wood_floor_worn_nor_gl,pbr_texture,public/tex/cc0/wood_floor_worn_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,636603,b273afec89ec38d3b8e9f9790635f3eb,Bound in Three.js PBR/IBL pipeline
+cc0_wood_floor_worn_rough,pbr_texture,public/tex/cc0/wood_floor_worn_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,290570,cca134929e27d4de4637226e7135f89b,Bound in Three.js PBR/IBL pipeline
+cc0_worn_mossy_plasterwall_ao,pbr_texture,public/tex/cc0/worn_mossy_plasterwall_ao.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,507544,271a72e8fa3a93dd513e495f172a0425,Bound in Three.js PBR/IBL pipeline
+cc0_worn_mossy_plasterwall_diffuse,pbr_texture,public/tex/cc0/worn_mossy_plasterwall_diffuse.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,964249,f396a70667b8b383a7ebc207a6344481,Bound in Three.js PBR/IBL pipeline
+cc0_worn_mossy_plasterwall_nor_gl,pbr_texture,public/tex/cc0/worn_mossy_plasterwall_nor_gl.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,870753,d9c20e0db2c6ef279e4afb3010d8d999,Bound in Three.js PBR/IBL pipeline
+cc0_worn_mossy_plasterwall_rough,pbr_texture,public/tex/cc0/worn_mossy_plasterwall_rough.jpg,https://polyhaven.com/,CC0-1.0,IMPORTED_VERIFIED,635042,e4dc2a169c2cf3b11516623e101a3669,Bound in Three.js PBR/IBL pipeline
+ref_gu_sheet,art_direction,reference/artpack_v01/GuWorld_ArtPack_v01/04_Gu/Gu_Concept_Sheet.png,User ArtPack v01,REFERENCE_ONLY,REFERENCE_ONLY,2319861,-,Macro Gu silhouette direction only; 3D models rebuilt procedurally
+ref_map_layout,art_direction,reference/artpack_v01/GuWorld_ArtPack_v01/02_Map/qingmao_layout.json,User ArtPack v01,REFERENCE_ONLY,REFERENCE_ONLY,1751,-,Qingmao Mountain site topology reference
+ref_char_fangyuan,art_direction,reference/user_chars/古月方源.png,User Concept Art,REFERENCE_ONLY,REFERENCE_ONLY,2067692,-,Character palette & hair silhouette direction (not shipped)
+ref_char_fangzheng,art_direction,reference/user_chars/古月方正.png,User Concept Art,REFERENCE_ONLY,REFERENCE_ONLY,1874908,-,Character palette direction (not shipped)
+ref_char_bainingbing,art_direction,reference/user_chars/白凝冰.png,User Concept Art,REFERENCE_ONLY,REFERENCE_ONLY,2456632,-,Character palette direction (not shipped)
+proc_textures,procedural_texture,src/render/textures.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,35037,-,Bamboo culm/leaves/broadleaf/grass/moon-orchid/water normal/cloth weave/brocade/lantern/lattice/signs/fur/hide/straw/hair strands/thunder veins
+proc_humanoid,procedural_3d_rig,src/render/humanoid.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,53309,-,Articulated humanoid Hanfu rig; painted face at true proportions; collar and lapels; ponytail with strand normals; stride-locked animation
+proc_beasts,procedural_3d_rig,src/render/beasts.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,16462,-,Wild Boar; Guardian Boar; Thunder-Crown Wolf; Alpha Wolf; Straw Puppet (thunder wolves read at night)
+proc_gu_models,procedural_3d_model,src/render/guModels.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,18462,-,17 bespoke 3D Gu models matching lore & macro art direction
+proc_architecture,procedural_3d_arch,src/render/architecture.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,83738,-,Gu Yue / Xiong / Bai stilt villages; 5-storey tower; gate; bridge; caves; lanterns (static parts merged)
+proc_audio,procedural_audio,src/render/audio.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,5132,-,WebAudio bamboo wind; rain; combat & Gu foley synthesis
+proc_rigid_skin,procedural_3d_rig,src/render/rigidSkin.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,8702,-,Rigid skin bake of character parts into body and face skinned meshes; hair strand normal mapping
+proc_rock,procedural_3d_model,src/render/rock.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,15211,-,Procedural boulders and karst shell geometry with materials
+proc_grass_field,procedural_3d_model,src/render/grassField.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,5546,-,Dense meadow placed around the camera where the terrain grows grass
+proc_vegetation,procedural_3d_model,src/render/vegetation.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,23948,-,Instanced wind-animated bamboo; trees; ferns; grass; stream rocks
+proc_terrain_mesh,procedural_3d_model,src/render/terrainMesh.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,13963,-,PBR terrain with triplanar slopes built on worker threads
+proc_sky,procedural_3d_model,src/render/sky.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,23103,-,Day-night atmosphere; weather; particle worker bridge
+proc_water,procedural_3d_model,src/render/water.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,29248,-,Waterfall curtain; plunge whitewater and spray; stream; spirit spring pool
+proc_world_scene,procedural_render_pipeline,src/render/worldScene.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,45696,-,HDR MSAA composer; atmosphere overlay; layered GTAO; bloom guard; cinema grade; light pool; adaptive pixel ratio
+proc_light_pool,procedural_render_pipeline,src/render/lightPool.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,4124,-,Fixed-count pooled point lights
+proc_merge_static,procedural_render_pipeline,src/render/mergeStatic.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,3638,-,Static batching of architecture meshes
+proc_motion_trail,procedural_render_pipeline,src/render/motionTrail.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,7849,-,Hand-following qi trail of the moon blade
+proc_vfx,procedural_vfx,src/render/vfx.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,18894,-,Gu activation effects; hits; pools
+proc_worker_pool,worker_threads,src/render/workerPool.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,2239,-,Pool of CPU worker threads (up to 8)
+proc_worldgen_worker,worker_threads,src/render/worldGen.worker.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,13453,-,Terrain stripes; flora batches; chart terrain field
+proc_particles_worker,worker_threads,src/render/particles.worker.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,6381,-,Live ember and particle physics
+proc_ink_map,procedural_ui_chart,src/ui/inkMap.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,33583,-,Qingmao Mountain chart painted from the height field; name placement; printed off the main thread
+tool_verify_e2e,dev_tool,scripts/verify_e2e.mjs,Original Code,ORIGINAL,IMPORTED_VERIFIED,15071,-,Headless Chrome end-to-end screenshots and runtime audit
+tool_profile_scene,dev_tool,scripts/profile_scene.mjs,Original Code,ORIGINAL,IMPORTED_VERIFIED,9530,-,Per-scene rendering cost profile
+tool_dev_browser,dev_tool,scripts/dev_browser.mjs,Original Code,ORIGINAL,IMPORTED_VERIFIED,9772,-,Long-lived headless Chrome with frozen-clock stepping for visual work
+test_acceptance,test_suite,tests/acceptance.spec.ts,Original Code,ORIGINAL,IMPORTED_VERIFIED,35661,-,32 acceptance tests
+mpfb2_base_original,reference_mesh,ArtQA/references/characters/mpfb2/base.obj,https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/3dobjs/base.obj,CC0-1.0,DOWNLOADED_VERIFIED,1749303,89848fdd9706aa0c9d33b12361a9e407,Original source pinned and SHA256 recorded in ArtQA/references/README.md
+guworld_fitted_portrait,character_geometry,src/render/assets/mpfb-portrait.json,MPFB2 base mesh with GuWorld original fit,CC0-1.0,IMPORTED_PARTIAL,250126,9508c45a48f41e8d9f739be08b2ff693,Head neck and eye surfaces fitted to GuWorld pivot and rendered in the desktop game

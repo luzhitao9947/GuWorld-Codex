@@ -1,0 +1,42 @@
+{
+  "name": "gu-world-ni-ming",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "description": "PROJECT GU WORLD《蛊界：逆命》— 超写实东方蛊修开放世界动作RPG垂直切片原型（面向UE5终局架构）",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "vitest run",
+    "verify:e2e": "node scripts/verify_e2e.mjs",
+    "desktop": "electron .",
+    "build:windows": "npm run build && electron-builder --win dir --x64",
+    "verify:windows": "node scripts/verify_desktop.mjs",
+    "test:watch": "vitest"
+  },
+  "build": {
+    "appId": "game.guworld.niming",
+    "productName": "蛊界：逆命",
+    "executableName": "GuWorld",
+    "directories": { "output": "release" },
+    "electronDist": "node_modules/electron/dist",
+    "files": ["dist/**/*", "desktop/**/*", "!node_modules/**/*"],
+    "npmRebuild": false,
+    "win": { "signAndEditExecutable": false }
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-deterministic-compat": "0.21.0",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/three": "^0.172.0",
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11",
+    "vitest": "^3.0.4"
+  }
+}

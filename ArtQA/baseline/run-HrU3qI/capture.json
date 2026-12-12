@@ -1,0 +1,4052 @@
+{
+  "time": "2026-12-12T09:50:17.173Z",
+  "electron": "45.7.0",
+  "engine": "Three.js/WebGL2",
+  "cpu": "AMD Ryzen 9 9955HX 16-Core Processor           ",
+  "packaged": false,
+  "indexSha256": "3b6a701253dae13e5320e8c9850492a186d79a50b97da85f6a3a1a94818290e7",
+  "motionStepHz": 60,
+  "sequenceCapture": "fixed 4 steps between adjacent frames unless stated",
+  "scenes": [
+    {
+      "id": "A01",
+      "area": "古月寨前广场",
+      "title": "人物正面全身",
+      "setup": {
+        "x": -16,
+        "z": -15,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -16,
+          23.696820452149,
+          -11.75
+        ],
+        "rotation": [
+          -0.08372309878972158,
+          0,
+          0,
+          0.9964890580076865
+        ],
+        "fov": 39,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 16.6,
+          "drawCalls": 0,
+          "triangles": 0,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1,
+          "lights": 0
+        }
+      },
+      "file": "A01.png"
+    },
+    {
+      "id": "A02",
+      "area": "古月寨前广场",
+      "title": "人物侧面全身",
+      "setup": {
+        "x": -16,
+        "z": -15,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -12.75,
+          23.696820452149,
+          -15
+        ],
+        "rotation": [
+          -0.05920117089616335,
+          0.7046241702954301,
+          0.05920117089616335,
+          0.7046241702954301
+        ],
+        "fov": 39,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 16.6,
+          "drawCalls": 0,
+          "triangles": 0,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1,
+          "lights": 0
+        }
+      },
+      "file": "A02.png"
+    },
+    {
+      "id": "A03",
+      "area": "古月寨前广场",
+      "title": "人物背面全身",
+      "setup": {
+        "x": -16,
+        "z": -15,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -16,
+          23.696820452149,
+          -18.25
+        ],
+        "rotation": [
+          0,
+          0.9964890580076866,
+          0.08372309878972158,
+          0
+        ],
+        "fov": 39,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 16.6,
+          "drawCalls": 0,
+          "triangles": 0,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1,
+          "lights": 0
+        }
+      },
+      "file": "A03.png"
+    },
+    {
+      "id": "A04",
+      "area": "古月寨前广场",
+      "title": "面部正面近景",
+      "setup": {
+        "x": -16,
+        "z": -15,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -16,
+          23.896820452149,
+          -14.24
+        ],
+        "rotation": [
+          -0.01972532117590376,
+          0,
+          0,
+          0.9998054369248586
+        ],
+        "fov": 35,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 16.6,
+          "drawCalls": 0,
+          "triangles": 0,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1,
+          "lights": 0
+        }
+      },
+      "file": "A04.png"
+    },
+    {
+      "id": "A04",
+      "area": "古月寨前广场",
+      "title": "面部侧面近景",
+      "setup": {
+        "x": -16,
+        "z": -15,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -15.25,
+          23.896820452149,
+          -14.81
+        ],
+        "rotation": [
+          -0.015291435621961788,
+          0.6140607181234294,
+          0.011900660601569827,
+          0.7890209000600705
+        ],
+        "fov": 35,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 16.6,
+          "drawCalls": 0,
+          "triangles": 0,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1,
+          "lights": 0
+        }
+      },
+      "file": "A04-profile.png"
+    },
+    {
+      "id": "A05",
+      "area": "古月寨前广场",
+      "title": "皮肤与头发近景",
+      "setup": {
+        "x": -16,
+        "z": -15,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -15.55,
+          24.066820452149003,
+          -14.32
+        ],
+        "rotation": [
+          -0.08131288443171054,
+          0.28711527497284284,
+          0.024468674136511166,
+          0.954124896273368
+        ],
+        "fov": 37,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 16.6,
+          "drawCalls": 0,
+          "triangles": 0,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1,
+          "lights": 0
+        }
+      },
+      "file": "A05.png"
+    },
+    {
+      "id": "A06",
+      "area": "古月寨前广场",
+      "title": "服装装备近景",
+      "setup": {
+        "x": -16,
+        "z": -15,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -15.45,
+          23.686820452149,
+          -12.97
+        ],
+        "rotation": [
+          -0.06785919436345046,
+          0.1315970101247552,
+          0.009029968245301317,
+          0.9889367099769619
+        ],
+        "fov": 37,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 16.6,
+          "drawCalls": 0,
+          "triangles": 0,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1,
+          "lights": 0
+        }
+      },
+      "file": "A06.png"
+    },
+    {
+      "id": "A07",
+      "area": "古月寨前广场",
+      "title": "第三人称游戏机位",
+      "setup": {
+        "x": -16,
+        "z": -15,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -16,
+          25.3354653954525,
+          -8.895851743222938
+        ],
+        "rotation": [
+          -0.11547147224726378,
+          0,
+          0,
+          0.9933107968289933
+        ],
+        "fov": 37,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 54,
+          "frameMs": 2.1,
+          "drawCalls": 630,
+          "triangles": 2648878,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1.5,
+          "lights": 6
+        }
+      },
+      "file": "A07.png"
+    },
+    {
+      "id": "A08",
+      "area": "古月学堂空地",
+      "title": "行走、冲刺、停步",
+      "setup": {
+        "x": -38,
+        "z": -23,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -16,
+          25.3354653954525,
+          -8.895851743222938
+        ],
+        "rotation": [
+          -0.11547147224726378,
+          0,
+          0,
+          0.9933107968289933
+        ],
+        "fov": 37,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 54,
+          "frameMs": 2.1,
+          "drawCalls": 630,
+          "triangles": 2648878,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1.5,
+          "lights": 6
+        }
+      },
+      "file": "A08",
+      "count": 29,
+      "stepCount": 4,
+      "samples": [
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        }
+      ],
+      "end": {
+        "x": -38.97746599065431,
+        "z": -31.85018509620636,
+        "hour": 15.025416666666667,
+        "weather": "clear",
+        "camera": [
+          -38.36861567541725,
+          25.13172540074864,
+          -26.33752477119064
+        ],
+        "rotation": [
+          -0.10933978318267705,
+          0.05464168299516428,
+          0.006019759223384877,
+          0.9924831790977184
+        ],
+        "fov": 52.20855774199183,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 1.7,
+          "drawCalls": 396,
+          "triangles": 2353212,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1.32,
+          "lights": 6
+        }
+      }
+    },
+    {
+      "id": "A09",
+      "area": "古月学堂空地",
+      "title": "转向、停步、后撤闪避",
+      "setup": {
+        "x": -38,
+        "z": -23,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -38.36861567541725,
+          25.13172540074864,
+          -26.33752477119064
+        ],
+        "rotation": [
+          -0.10933978318267705,
+          0.05464168299516428,
+          0.006019759223384877,
+          0.9924831790977184
+        ],
+        "fov": 52.20855774199183,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 1.7,
+          "drawCalls": 396,
+          "triangles": 2353212,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1.32,
+          "lights": 6
+        }
+      },
+      "file": "A09",
+      "count": 21,
+      "stepCount": 4,
+      "samples": [
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "dodge",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "dodge",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "dodge",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "dodge",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        }
+      ],
+      "end": {
+        "x": -36.51458130083927,
+        "z": -23.26104462330706,
+        "hour": 15.025416666666667,
+        "weather": "clear",
+        "camera": [
+          -35.98185234780119,
+          24.964892800554356,
+          -18.46395690205799
+        ],
+        "rotation": [
+          -0.10790000238284003,
+          0.05465035758668466,
+          0.005940491334815957,
+          0.992640739877289
+        ],
+        "fov": 52.17821664246677,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 2,
+          "drawCalls": 432,
+          "triangles": 2413330,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1.32,
+          "lights": 6
+        }
+      }
+    },
+    {
+      "id": "A10",
+      "area": "古月学堂空地",
+      "title": "普通攻击全程",
+      "setup": {
+        "x": -38,
+        "z": -23,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -35.98185234780119,
+          24.964892800554356,
+          -18.46395690205799
+        ],
+        "rotation": [
+          -0.10790000238284003,
+          0.05465035758668466,
+          0.005940491334815957,
+          0.992640739877289
+        ],
+        "fov": 52.17821664246677,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 2,
+          "drawCalls": 432,
+          "triangles": 2413330,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1.32,
+          "lights": 6
+        }
+      },
+      "file": "A10",
+      "count": 15,
+      "stepCount": 4,
+      "samples": [
+        {
+          "state": "windup",
+          "hp": 80,
+          "action": "melee",
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "windup",
+          "hp": 80,
+          "action": "melee",
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "windup",
+          "hp": 80,
+          "action": "melee",
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "active",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "recovery",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "recovery",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "recovery",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "recovery",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 80,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        }
+      ],
+      "end": {
+        "x": -38,
+        "z": -23,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -35.04716173777384,
+          24.61123164148826,
+          -20.132160366366584
+        ],
+        "rotation": [
+          -0.07904283639016448,
+          0.3879817402784664,
+          0.03341877521559157,
+          0.9176631106724189
+        ],
+        "fov": 52.018783895920016,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 2.7,
+          "drawCalls": 385,
+          "triangles": 2413796,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1.32,
+          "lights": 6
+        }
+      }
+    },
+    {
+      "id": "A11",
+      "area": "古月寨",
+      "title": "山寨全景",
+      "setup": {
+        "x": -16,
+        "z": -4,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -10.636694406240435,
+          31.4888603269457,
+          7.6944172183778825
+        ],
+        "rotation": [
+          -0.2573450766285708,
+          0.2058128616397209,
+          0.05619778595484481,
+          0.9424735467759705
+        ],
+        "fov": 52.018783895920016,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 2.5,
+          "drawCalls": 740,
+          "triangles": 2675770,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1.14,
+          "lights": 6
+        }
+      },
+      "file": "A11.png"
+    },
+    {
+      "id": "A12",
+      "area": "古月学堂",
+      "title": "建筑支撑与学堂街道",
+      "setup": {
+        "x": -39,
+        "z": -29,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          -40.61060841609111,
+          25.20303621071181,
+          -23.398942140984115
+        ],
+        "rotation": [
+          -0.10894187981534885,
+          -0.13869602679092732,
+          -0.015352296148291436,
+          0.9842049512056336
+        ],
+        "fov": 52.018783895920016,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 2.5,
+          "drawCalls": 740,
+          "triangles": 2675770,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1.14,
+          "lights": 6
+        }
+      },
+      "file": "A12.png"
+    },
+    {
+      "id": "A13",
+      "area": "青茅山溪桥",
+      "title": "竹林地表与溪桥",
+      "setup": {
+        "x": 76,
+        "z": -12,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          70.93309734391288,
+          18.369844033462734,
+          -7.979153581256783
+        ],
+        "rotation": [
+          -0.08188050916427557,
+          -0.43316347063660204,
+          -0.039552794727068005,
+          0.8967165473851427
+        ],
+        "fov": 52.018783895920016,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 5.6,
+          "drawCalls": 366,
+          "triangles": 2111832,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1.14,
+          "lights": 6
+        }
+      },
+      "file": "A13.png"
+    },
+    {
+      "id": "A14",
+      "area": "蛊虫图鉴",
+      "title": "月光蛊实体",
+      "setup": {
+        "x": 76,
+        "z": -12,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          70.93309734391288,
+          18.369844033462734,
+          -7.979153581256783
+        ],
+        "rotation": [
+          -0.08188050916427557,
+          -0.43316347063660204,
+          -0.039552794727068005,
+          0.8967165473851427
+        ],
+        "fov": 52.018783895920016,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 1.8,
+          "drawCalls": 366,
+          "triangles": 2111832,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 1.14,
+          "lights": 6
+        }
+      },
+      "file": "A14.png"
+    },
+    {
+      "id": "A14",
+      "area": "蛊虫图鉴",
+      "title": "玉皮蛊实体",
+      "setup": {
+        "x": 76,
+        "z": -12,
+        "hour": 15,
+        "weather": "clear",
+        "camera": [
+          70.93309734391288,
+          18.369844033462734,
+          -7.979153581256783
+        ],
+        "rotation": [
+          -0.08188050916427557,
+          -0.43316347063660204,
+          -0.039552794727068005,
+          0.8967165473851427
+        ],
+        "fov": 52.018783895920016,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 0.9,
+          "drawCalls": 147,
+          "triangles": 748774,
+          "workerThreads": 9,
+          "gtao": false,
+          "msaa": 4,
+          "dpr": 1,
+          "lights": 6
+        }
+      },
+      "file": "A14-jade.png"
+    },
+    {
+      "id": "A15",
+      "area": "古月学堂",
+      "title": "月光蛊准备、释放、飞行、命中、消散",
+      "setup": {
+        "x": -38,
+        "z": -23,
+        "hour": 16,
+        "weather": "clear",
+        "camera": [
+          70.93309734391288,
+          18.369844033462734,
+          -7.979153581256783
+        ],
+        "rotation": [
+          -0.08188050916427557,
+          -0.43316347063660204,
+          -0.039552794727068005,
+          0.8967165473851427
+        ],
+        "fov": 52.018783895920016,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 0.9,
+          "drawCalls": 147,
+          "triangles": 748774,
+          "workerThreads": 9,
+          "gtao": false,
+          "msaa": 4,
+          "dpr": 1,
+          "lights": 6
+        }
+      },
+      "file": "A15",
+      "count": 24,
+      "stepCount": 4,
+      "samples": [
+        {
+          "state": "windup",
+          "hp": 100,
+          "action": "gu:moonBlade",
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "windup",
+          "hp": 100,
+          "action": "gu:moonBlade",
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "windup",
+          "hp": 100,
+          "action": "gu:moonBlade",
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "active",
+          "hp": 100,
+          "action": null,
+          "projectiles": 1,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "active",
+          "hp": 100,
+          "action": null,
+          "projectiles": 1,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "recovery",
+          "hp": 100,
+          "action": null,
+          "projectiles": 1,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "recovery",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "recovery",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "recovery",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 22
+        }
+      ],
+      "end": {
+        "x": -38,
+        "z": -23,
+        "hour": 16.025416666666665,
+        "weather": "clear",
+        "camera": [
+          -38.50597242381427,
+          24.125987849078395,
+          -21.52281550398704
+        ],
+        "rotation": [
+          -0.07181015682220172,
+          -0.16381651058717045,
+          -0.011957386622937794,
+          0.9838010333097661
+        ],
+        "fov": 52.018783895920016,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 2.4,
+          "drawCalls": 660,
+          "triangles": 2757728,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 0.96,
+          "lights": 6
+        }
+      }
+    },
+    {
+      "id": "A16",
+      "area": "古月学堂",
+      "title": "玉皮蛊生效、受击与失效",
+      "setup": {
+        "x": -38,
+        "z": -23,
+        "hour": 16,
+        "weather": "clear",
+        "camera": [
+          -38.50597242381427,
+          24.125987849078395,
+          -21.52281550398704
+        ],
+        "rotation": [
+          -0.07181015682220172,
+          -0.16381651058717045,
+          -0.011957386622937794,
+          0.9838010333097661
+        ],
+        "fov": 52.018783895920016,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 2.4,
+          "drawCalls": 660,
+          "triangles": 2757728,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 0.96,
+          "lights": 6
+        }
+      },
+      "file": "A16",
+      "count": 234,
+      "stepCount": 8,
+      "samples": [
+        {
+          "state": "windup",
+          "hp": 100,
+          "action": "gu:defense",
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "windup",
+          "hp": 100,
+          "action": "gu:defense",
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "active",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "recovery",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "recovery",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 100,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [
+            "defense"
+          ],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        }
+      ],
+      "end": {
+        "x": -38,
+        "z": -23,
+        "hour": 16.762499999999946,
+        "weather": "clear",
+        "camera": [
+          -32.75137435780979,
+          24.977083379093784,
+          -21.876924858103738
+        ],
+        "rotation": [
+          -0.07708965705870426,
+          0.6256951835839523,
+          0.06233942808636054,
+          0.7737418934762943
+        ],
+        "fov": 52.018783895920016,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 2.1,
+          "drawCalls": 455,
+          "triangles": 2733684,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 0.96,
+          "lights": 6
+        }
+      }
+    },
+    {
+      "id": "A17",
+      "area": "空窍卷宗",
+      "title": "空窍真元和蛊虫状态",
+      "setup": {
+        "x": -38,
+        "z": -23,
+        "hour": 16.762499999999946,
+        "weather": "clear",
+        "camera": [
+          -32.75137435780979,
+          24.977083379093784,
+          -21.876924858103738
+        ],
+        "rotation": [
+          -0.07708965705870426,
+          0.6256951835839523,
+          0.06233942808636054,
+          0.7737418934762943
+        ],
+        "fov": 52.018783895920016,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 2.1,
+          "drawCalls": 455,
+          "triangles": 2733684,
+          "workerThreads": 9,
+          "gtao": true,
+          "msaa": 4,
+          "dpr": 0.96,
+          "lights": 6
+        }
+      },
+      "file": "A17",
+      "count": 13,
+      "stepCount": 4,
+      "samples": [
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        },
+        {
+          "state": "idle",
+          "hp": 89.86,
+          "action": null,
+          "projectiles": 0,
+          "effects": [],
+          "damageToPuppet": 0
+        }
+      ],
+      "end": {
+        "x": -38,
+        "z": -23,
+        "hour": 16.762499999999946,
+        "weather": "clear",
+        "camera": [
+          -32.75137435780979,
+          24.977083379093784,
+          -21.876924858103738
+        ],
+        "rotation": [
+          -0.07708965705870426,
+          0.6256951835839523,
+          0.06233942808636054,
+          0.7737418934762943
+        ],
+        "fov": 52.018783895920016,
+        "dpr": 1.5,
+        "graphics": {
+          "fps": 60,
+          "frameMs": 2.2,
+          "drawCalls": 152,
+          "triangles": 810560,
+          "workerThreads": 9,
+          "gtao": false,
+          "msaa": 4,
+          "dpr": 1,
+          "lights": 6
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D19) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "resolution": {
+    "width": 2139,
+    "height": 1296
+  },
+  "checks": {
+    "capturedIds": 17,
+    "moonShot": true,
+    "moonHit": true,
+    "jadeActive": true,
+    "jadeHit": true,
+    "jadeExpired": true
+  }
+}

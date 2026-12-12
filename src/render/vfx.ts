@@ -1,0 +1,582 @@
+// src/render/vfx.ts
+// Bespoke Gu-specific real-time 3D combat VFX:
+//   - Silver-jade crescent Moon Blades synced 1:1 with `CombatSystem.projectiles`, with tapered wakes
+//   - Iconic 《蛊真人》 Pale Boar Spectral Beast Phantom (白豕兽力虚影) surging behind the user
+//   - Hexagonal Jade-Crystal shield burst (玉皮蛊), ground-hugging Earth-Ear sonar ring, coiling 3D thorny
+//     vines (青藤缠绕蛊), vitality-leaf rising life motes, killer-move shockwaves & Qinggong dodge dust
+
+import * as THREE from 'three';
+import type { CombatEvent, Projectile } from '../engine/combat';
+import { heightAt } from '../engine/terrain';
+import { registerEmitter } from './lightPool';
+import { softSprite, type TextureLibrary } from './textures';
+
+interface TransientFx {
+  obj: THREE.Object3D;
+  age: number;
+  life: number;
+  update: (t: number, dt: number) => void;
+}
+
+/** How far the Moon Blade pitches its nose up as it flies (radians). */
+const MOON_TILT = 1.02;
+
+/** Two lens-shaped faces meet at sharp rims and shared tips. The concave edge leads along +X. */
+function makeBladeGeometry(edge: boolean): THREE.BufferGeometry {
+  const outerR = edge ? 0.84 : 0.68;
+  const innerR = edge ? 0.36 : 0.27;
+  const steps = 48;
+  const maxA = Math.PI * 0.56;
+  const centre = outerR * (1 + Math.cos(maxA)) * 0.5;
+  const bands = [0, 0.09, 0.30, 0.58, 0.86, 1];
+  const positions: number[] = [];
+  const uv: number[] = [];
+  const indices: number[] = [];
+  for (const face of [1, -1]) {
+    const rows: number[][] = [];
+    for (let i = 0; i <= steps; i++) {
+      const along = i / steps;
+      const angle = (2 * along - 1) * maxA;
+      const tip = i === 0 || i === steps;
+      const taper = tip ? 0 : Math.pow(Math.max(0, Math.sin(Math.PI * along)), 0.85);
+      const row = (tip ? [0.5] : bands).map((across) => {
+        const index = positions.length / 3;
+        const radius = outerR - (outerR - innerR) * taper * (1 - across);
+        const thickness = (edge ? 0.031 : 0.025) * taper * 4 * across * (1 - across);
+        positions.push(centre - Math.cos(angle) * radius, face * thickness, Math.sin(angle) * radius);
+        uv.push(across, along);
+        return index;
+      });
+      rows.push(tip ? bands.map(() => row[0]) : row);
+    }
+    const triangle = (a: number, b: number, c: number): void => {
+      if (a !== b && b !== c && a !== c) indices.push(a, face > 0 ? b : c, face > 0 ? c : b);
+    };
+    for (let i = 0; i < steps; i++) {
+      const row = rows[i];
+      const next = rows[i + 1];
+      for (let j = 0; j < bands.length - 1; j++) {
+        triangle(row[j], row[j + 1], next[j]);
+        triangle(row[j + 1], next[j + 1], next[j]);
+      }
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+function moonBladeMaterial(edge: boolean, mist: boolean): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    uniforms: { uStrength: { value: edge ? 1.16 : 1 }, uMist: { value: mist ? 1 : 0 } },
+    transparent: true,
+    depthWrite: false,
+    blending: mist ? THREE.AdditiveBlending : THREE.NormalBlending,
+    vertexShader: /* glsl */ `
+      varying vec2 vBlade;
+      varying vec3 vNormal;
+      varying vec3 vToEye;
+      void main() {
+        vBlade = uv;
+        vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
+        vNormal = normalMatrix * normal;
+        vToEye = -viewPosition.xyz;
+        gl_Position = projectionMatrix * viewPosition;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uStrength;
+      uniform float uMist;
+      varying vec2 vBlade;
+      varying vec3 vNormal;
+      varying vec3 vToEye;
+      void main() {
+        float across = vBlade.x;
+        float along = vBlade.y;
+        float span = max(0.0, sin(3.14159265 * along));
+        if (uMist > 0.5) {
+          float veil = 4.0 * across * (1.0 - across);
+          gl_FragColor = vec4(vec3(0.17, 0.42, 0.37) * uStrength, 0.27 * veil * span);
+          return;
+        }
+        float edge = 1.0 - smoothstep(0.045, 0.23, across);
+        float spine = smoothstep(0.68, 0.96, across);
+        float vein = 1.0 - smoothstep(0.012, 0.085, abs(across - 0.41 - 0.04 * sin(10.0 * along)));
+        float glancing = 1.0 - clamp(abs(dot(normalize(vNormal), normalize(vToEye))), 0.0, 1.0);
+        vec3 jade = mix(vec3(0.19, 0.38, 0.34), vec3(0.35, 0.59, 0.53), 0.50 * vein + 0.30 * (1.0 - across));
+        vec3 silver = vec3(1.68, 1.95, 1.80);
+        vec3 colour = mix(jade + 0.18 * glancing, silver, clamp(edge + 0.32 * spine, 0.0, 1.0));
+        gl_FragColor = vec4(colour * uStrength, (0.68 + 0.27 * edge) * (0.67 + 0.33 * span));
+      }
+    `,
+  });
+}
+
+/**
+ * A wake ribbon trailing behind the blade, in its own plane: `across` wide where it leaves the blade, drawn out
+ * to nothing `len` behind.
+ */
+function makeWakeGeometry(across: number, len: number): THREE.BufferGeometry {
+  const geo = new THREE.PlaneGeometry(len, across, 18, 2);
+  const pos = geo.getAttribute('position') as THREE.BufferAttribute;
+  const uv = geo.getAttribute('uv') as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) {
+    const u = uv.getX(i); // 0 at the blade, 1 at the tail
+    const curve = across * 0.14 * Math.sin(Math.PI * u);
+    pos.setX(i, -u * len);
+    pos.setY(i, pos.getY(i) * (0.015 + 0.985 * Math.pow(1 - u, 0.76)) + curve);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
+export class VfxRig {
+  readonly group = new THREE.Group();
+  private readonly projectiles = new Map<number, THREE.Group>();
+  private readonly transients: TransientFx[] = [];
+  private readonly bladeGeoNorm = makeBladeGeometry(false);
+  private readonly bladeGeoEdge = makeBladeGeometry(true);
+  private readonly bladeMaterial = [moonBladeMaterial(false, false), moonBladeMaterial(true, false)];
+  private readonly bladeMist = [moonBladeMaterial(false, true), moonBladeMaterial(true, true)];
+  /** Each wake is two crossed ribbons, so it reads from behind the blade as from its side */
+  private readonly wakeNorm = [makeWakeGeometry(1.1, 3.0), makeWakeGeometry(0.5, 3.0).rotateX(-Math.PI * 0.5)];
+  private readonly wakeEdge = [makeWakeGeometry(1.4, 3.8), makeWakeGeometry(0.64, 3.8).rotateX(-Math.PI * 0.5)];
+  private readonly glowTex: THREE.Texture;
+  private readonly wakeTex: THREE.Texture;
+
+  constructor(texLib: TextureLibrary) {
+    this.glowTex = softSprite(texLib, 'vfx_spark', 'rgba(255,255,255,1)', 'rgba(180,225,255,0)');
+    this.wakeTex = texLib.procedural(
+      'blade_wake',
+      (ctx, w, h) => {
+        // A soft sheet holds two hairline filaments as they draw together behind the blade.
+        const img = ctx.createImageData(w, h);
+        for (let y = 0; y < h; y++) {
+          const v = (y + 0.5) / h;
+          const lateral = Math.abs(v * 2 - 1);
+          const border = 1 - THREE.MathUtils.smoothstep(lateral, 0.53, 1);
+          for (let x = 0; x < w; x++) {
+            const u = (x + 0.5) / w;
+            const offset = 0.25 + 0.095 * Math.sin(u * 8);
+            const filament = Math.exp(-90 * (lateral - offset) ** 2);
+            const entering = THREE.MathUtils.smoothstep(u, 0, 0.15);
+            const fade = (0.34 + 0.66 * filament) * border * entering * Math.pow(1 - u, 1.58);
+            const i = (y * w + x) * 4;
+            img.data[i] = 173 + 65 * (1 - u);
+            img.data[i + 1] = 207 + 40 * (1 - u);
+            img.data[i + 2] = 205 + 36 * (1 - u);
+            img.data[i + 3] = Math.round(255 * fade);
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+      },
+      128,
+    );
+    this.wakeTex.wrapS = this.wakeTex.wrapT = THREE.ClampToEdgeWrapping;
+  }
+
+  syncProjectiles(live: readonly Projectile[], dt: number): void {
+    const seen = new Set<number>();
+    for (const p of live) {
+      seen.add(p.id);
+      let mesh = this.projectiles.get(p.id);
+      if (!mesh) {
+        mesh = this.createMoonBladeMesh(p.edge);
+        this.projectiles.set(p.id, mesh);
+        this.group.add(mesh);
+      }
+      const y = heightAt(p.x, p.z) + 1.18;
+      // The blade leads its own collision circle by most of a metre: it leaves the hand, not the chest
+      mesh.position.set(p.x + p.dirX * 0.75, y, p.z + p.dirZ * 0.75);
+      // Local +X is the way it flies. The moon rolls gently about that line as it goes, and sways a little.
+      mesh.rotation.y = Math.atan2(p.dirX, p.dirZ) - Math.PI * 0.5;
+      mesh.rotation.x = Math.sin(p.life * 15) * 0.42;
+      mesh.rotation.z = Math.sin(p.life * 9 + 1.1) * 0.07;
+      if (Math.random() < dt * 42) {
+        this.spawnSpark(
+          p.x + (Math.random() - 0.5) * 0.5,
+          y + (Math.random() - 0.5) * 0.2,
+          p.z + (Math.random() - 0.5) * 0.5,
+          p.edge ? 0xe0f4ef : 0xa8d9d0,
+          p.edge ? 0.115 : 0.086,
+          0.28,
+        );
+      }
+    }
+    for (const [id, mesh] of this.projectiles.entries()) {
+      if (!seen.has(id)) {
+        this.group.remove(mesh);
+        this.projectiles.delete(id);
+      }
+    }
+  }
+
+  private createMoonBladeMesh(edge: boolean): THREE.Group {
+    const g = new THREE.Group();
+    // Yaw, then roll about the line of flight, then sway: the roll has to happen before the yaw is applied
+    g.rotation.order = 'YXZ';
+    const geometry = edge ? this.bladeGeoEdge : this.bladeGeoNorm;
+    const style = edge ? 1 : 0;
+    const core = new THREE.Mesh(geometry, this.bladeMaterial[style]);
+    const halo = new THREE.Mesh(geometry, this.bladeMist[style]);
+    halo.scale.set(1.12, 2, 1.10);
+    core.renderOrder = 2;
+    // A small volume of spill light stays close to the blade.
+    const bloom = new THREE.Sprite(
+      new THREE.SpriteMaterial({ map: this.glowTex, color: edge ? 0xd2ece7 : 0xa4d9d0, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false }),
+    );
+    bloom.scale.setScalar(0.85);
+    // The moon flies nose-up, its face turned back toward whoever loosed it: from a camera over the shoulder it
+    // reads as a whole crescent, not a line
+    const moon = new THREE.Group();
+    moon.rotation.z = MOON_TILT;
+    moon.add(core, halo, bloom);
+
+    const wakes = (edge ? this.wakeEdge : this.wakeNorm).map(
+      (geo, index) =>
+        new THREE.Mesh(
+          geo,
+          new THREE.MeshBasicMaterial({
+            map: this.wakeTex,
+            color: edge ? 0xc8f2e8 : 0xb7e6dd,
+            transparent: true,
+            opacity: index === 0 ? 0.57 : 0.25,
+            side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          }),
+        ),
+    );
+    for (const wake of wakes) wake.position.x = 0.12;
+
+    const light = new THREE.PointLight(edge ? 0xc6ece6 : 0xa1d0c8, edge ? 4.2 : 2.8, 12, 1.6);
+    registerEmitter(light);
+    g.add(moon, light, ...wakes);
+    return g;
+  }
+
+  handleEvents(events: readonly CombatEvent[]): { shake: number; hitstop: number; fovKick: number } {
+    let shake = 0;
+    let hitstop = 0;
+    let fovKick = 0;
+    for (const ev of events) {
+      switch (ev.type) {
+        case 'hit': {
+          const y = heightAt(ev.x, ev.z) + 1.15;
+          const col = ev.kind === 'moon' ? 0xbce5dd : ev.heavy ? 0xffc472 : 0xffe6bc;
+          this.spawnHitBurst(ev.x, y, ev.z, col, ev.heavy ? 24 : 13);
+          this.spawnRing(ev.x, y, ev.z, col, 0.2, ev.heavy ? 2.4 : 1.35, 0.28);
+          shake = Math.max(shake, ev.heavy ? 0.36 : 0.15);
+          if (ev.heavy) {
+            hitstop = Math.max(hitstop, 0.058);
+            fovKick = Math.max(fovKick, 3.5);
+          }
+          break;
+        }
+        case 'moonBlade': {
+          const y = heightAt(ev.x, ev.z) + 1.18;
+          this.spawnRing(ev.x, y, ev.z, ev.edge ? 0xd6f0e9 : 0xabd8d0, 0.25, 1.85, 0.3);
+          fovKick = Math.max(fovKick, ev.edge ? 3.2 : 1.8);
+          break;
+        }
+        case 'guActivate': {
+          const y = heightAt(ev.x, ev.z) + 1.0;
+          if (ev.guId === 'white_boar_gu') {
+            this.spawnBoarPhantom(ev.x, y + 0.5, ev.z);
+            this.spawnRing(ev.x, y + 0.2, ev.z, 0xf6e6c4, 0.5, 3.6, 0.65);
+            shake = Math.max(shake, 0.24);
+          } else if (ev.guId === 'jade_skin_gu' || ev.guId === 'white_jade_gu' || ev.guId === 'copper_skin_gu') {
+            const c = ev.guId === 'copper_skin_gu' ? 0xd99248 : 0x86f5c8;
+            this.spawnJadeHexBurst(ev.x, y, ev.z, c);
+          } else if (ev.guId === 'vitality_leaf_gu') {
+            this.spawnRisingMotes(ev.x, y - 0.3, ev.z, 0x82f89c, 26, 1.25);
+          } else if (ev.guId === 'swift_step_gu') {
+            this.spawnRing(ev.x, y - 0.6, ev.z, 0x8cf4e8, 0.4, 2.8, 0.44);
+          } else if (ev.guId === 'stealth_scales_gu') {
+            this.spawnRisingMotes(ev.x, y, ev.z, 0x7a92a0, 18, 0.8);
+          } else {
+            this.spawnRing(ev.x, y, ev.z, 0xcce6da, 0.3, 2.0, 0.42);
+          }
+          break;
+        }
+        case 'earthSense': {
+          const y = heightAt(ev.x, ev.z) + 0.32;
+          this.spawnRing(ev.x, y, ev.z, 0x8aeaa8, 0.8, Math.min(36, ev.radius * 0.78), 1.45);
+          this.spawnRing(ev.x, y + 0.1, ev.z, 0xc8f8d2, 0.4, Math.min(26, ev.radius * 0.55), 1.15);
+          break;
+        }
+        case 'bind': {
+          this.spawnVines(ev.x, ev.z, ev.radius);
+          break;
+        }
+        case 'killerStart': {
+          const y = heightAt(ev.x, ev.z) + 0.35;
+          this.spawnRing(ev.x, y, ev.z, 0xf4ce78, 3.0, 0.3, 0.68);
+          break;
+        }
+        case 'killerFire': {
+          const y = heightAt(ev.x, ev.z) + 1.1;
+          this.spawnRing(ev.x, y, ev.z, 0x9ceaff, 0.4, 5.6, 0.58);
+          shake = Math.max(shake, 0.44);
+          fovKick = Math.max(fovKick, 5.0);
+          break;
+        }
+        case 'stoneStart': {
+          const y = heightAt(ev.x, ev.z) + 0.8;
+          this.spawnRisingMotes(ev.x, y, ev.z, 0x8ef5c8, 18, 1.35);
+          break;
+        }
+        case 'dodge': {
+          const y = heightAt(ev.x, ev.z) + 0.25;
+          this.spawnRing(ev.x, y, ev.z, 0xd4e2da, 0.25, 1.55, 0.28);
+          this.spawnHitBurst(ev.x, y + 0.1, ev.z, 0xc6d4cc, 7);
+          fovKick = Math.max(fovKick, 2.6);
+          break;
+        }
+        default:
+          break;
+      }
+    }
+    return { shake, hitstop, fovKick };
+  }
+
+  /** Iconic translucent pale-ivory spectral White Boar beast-force phantom rising behind the Gu Master. */
+  private spawnBoarPhantom(x: number, y: number, z: number): void {
+    const grp = new THREE.Group();
+    grp.position.set(x, y, z);
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0xfff0d0,
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      wireframe: false,
+    });
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.75, 14, 10), mat);
+    body.scale.set(0.9, 0.95, 1.45);
+    const head = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.85, 8), mat);
+    head.rotation.x = Math.PI * 0.5;
+    head.position.set(0, 0.08, 1.0);
+    grp.add(body, head);
+    for (const sx of [-1, 1]) {
+      const tusk = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.04, 6, 10, Math.PI * 0.78), mat);
+      tusk.position.set(sx * 0.24, -0.02, 1.15);
+      tusk.rotation.y = sx * 0.45;
+      grp.add(tusk);
+    }
+    this.group.add(grp);
+    this.transients.push({
+      obj: grp,
+      age: 0,
+      life: 0.95,
+      update: (t) => {
+        const s = 0.7 + t * 0.95;
+        grp.scale.setScalar(s);
+        grp.position.y = y + t * 1.1;
+        mat.opacity = Math.sin(t * Math.PI) * 0.58;
+      },
+    });
+  }
+
+  /** Translucent expanding hexagonal jade-crystal barrier shell. */
+  private spawnJadeHexBurst(x: number, y: number, z: number, color: number): void {
+    const mat = new THREE.MeshBasicMaterial({
+      color,
+      transparent: true,
+      opacity: 0.72,
+      wireframe: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 1), mat);
+    shell.position.set(x, y, z);
+    this.group.add(shell);
+    this.transients.push({
+      obj: shell,
+      age: 0,
+      life: 0.62,
+      update: (t) => {
+        shell.scale.setScalar(0.65 + t * 1.25);
+        shell.rotation.y += 0.08;
+        mat.opacity = (1 - t) * 0.72;
+      },
+    });
+  }
+
+  private spawnSpark(x: number, y: number, z: number, color: number, size: number, life: number): void {
+    const sp = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: this.glowTex,
+        color,
+        transparent: true,
+        opacity: 0.8,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      }),
+    );
+    sp.position.set(x, y, z);
+    sp.scale.setScalar(size);
+    this.group.add(sp);
+    this.transients.push({
+      obj: sp,
+      age: 0,
+      life,
+      update: (t) => {
+        sp.material.opacity = (1 - t) * 0.78;
+        sp.scale.setScalar(size * (1 - t * 0.5));
+      },
+    });
+  }
+
+  private spawnHitBurst(x: number, y: number, z: number, color: number, count: number): void {
+    const grp = new THREE.Group();
+    grp.position.set(x, y, z);
+    const vels: THREE.Vector3[] = [];
+    const mats: THREE.SpriteMaterial[] = [];
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.SpriteMaterial({
+        map: this.glowTex,
+        color,
+        transparent: true,
+        opacity: 0.96,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const sp = new THREE.Sprite(m);
+      sp.scale.setScalar(0.18 + Math.random() * 0.24);
+      grp.add(sp);
+      mats.push(m);
+      const a = Math.random() * Math.PI * 2;
+      const spd = 2.6 + Math.random() * 5.6;
+      vels.push(new THREE.Vector3(Math.cos(a) * spd, 1.4 + Math.random() * 3.6, Math.sin(a) * spd));
+    }
+    this.group.add(grp);
+    this.transients.push({
+      obj: grp,
+      age: 0,
+      life: 0.44,
+      update: (t, dt) => {
+        grp.children.forEach((ch, idx) => {
+          const v = vels[idx];
+          ch.position.addScaledVector(v, dt);
+          v.y -= 9.8 * dt;
+          mats[idx].opacity = (1 - t) * 0.96;
+        });
+      },
+    });
+  }
+
+  private spawnRing(x: number, y: number, z: number, color: number, r0: number, r1: number, life: number): void {
+    const mat = new THREE.MeshBasicMaterial({
+      color,
+      transparent: true,
+      opacity: 0.85,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.76, 1.0, 32), mat);
+    ring.rotation.x = -Math.PI * 0.5;
+    ring.position.set(x, y, z);
+    ring.scale.setScalar(r0);
+    this.group.add(ring);
+    this.transients.push({
+      obj: ring,
+      age: 0,
+      life,
+      update: (t) => {
+        const s = THREE.MathUtils.lerp(r0, r1, 1 - Math.pow(1 - t, 2));
+        ring.scale.setScalar(s);
+        mat.opacity = (1 - t) * 0.82;
+      },
+    });
+  }
+
+  private spawnRisingMotes(x: number, y: number, z: number, color: number, count: number, life: number): void {
+    const grp = new THREE.Group();
+    grp.position.set(x, y, z);
+    const mats: THREE.SpriteMaterial[] = [];
+    const speeds: number[] = [];
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.SpriteMaterial({
+        map: this.glowTex,
+        color,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      const sp = new THREE.Sprite(m);
+      const a = (i / count) * Math.PI * 2;
+      const r = 0.25 + Math.random() * 0.72;
+      sp.position.set(Math.cos(a) * r, Math.random() * 0.4, Math.sin(a) * r);
+      sp.scale.setScalar(0.22 + Math.random() * 0.16);
+      grp.add(sp);
+      mats.push(m);
+      speeds.push(1.25 + Math.random() * 1.45);
+    }
+    this.group.add(grp);
+    this.transients.push({
+      obj: grp,
+      age: 0,
+      life,
+      update: (t, dt) => {
+        grp.rotation.y += dt * 1.6;
+        grp.children.forEach((ch, idx) => {
+          ch.position.y += speeds[idx] * dt;
+          mats[idx].opacity = Math.sin(t * Math.PI) * 0.88;
+        });
+      },
+    });
+  }
+
+  private spawnVines(x: number, z: number, radius: number): void {
+    const grp = new THREE.Group();
+    grp.position.set(x, heightAt(x, z), z);
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0x36803b,
+      emissive: 0x164618,
+      emissiveIntensity: 0.48,
+      roughness: 0.58,
+      transparent: true,
+      opacity: 0.95,
+    });
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const pts: THREE.Vector3[] = [];
+      for (let k = 0; k <= 12; k++) {
+        const u = k / 12;
+        const r = Math.min(1.6, radius * 0.45) * (1 - u * 0.5);
+        pts.push(new THREE.Vector3(Math.cos(a + u * 2.4) * r, u * 1.78, Math.sin(a + u * 2.4) * r));
+      }
+      grp.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.045, 6, false), mat));
+    }
+    this.group.add(grp);
+    this.transients.push({
+      obj: grp,
+      age: 0,
+      life: 2.6,
+      update: (t) => {
+        const grow = Math.min(1, t * 5);
+        grp.scale.set(grow, grow, grow);
+        if (t > 0.75) mat.opacity = (1 - (t - 0.75) / 0.25) * 0.95;
+      },
+    });
+  }
+
+  update(dt: number): void {
+    for (let i = this.transients.length - 1; i >= 0; i--) {
+      const fx = this.transients[i];
+      fx.age += dt;
+      const t = Math.min(1, fx.age / fx.life);
+      fx.update(t, dt);
+      if (fx.age >= fx.life) {
+        this.group.remove(fx.obj);
+        this.transients.splice(i, 1);
+      }
+    }
+  }
+}
