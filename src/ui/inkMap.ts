@@ -7,7 +7,7 @@
 
 import { bambooDensity, heightAt, LANDMARKS, SITES, STREAM_POINTS, TRAILS, WORLD } from '../engine/terrain';
 import type { Landmark } from '../engine/terrain';
-import { WorldWorkerPool } from '../render/workerPool';
+import { WORLD_BATCH_COUNT, WorldWorkerPool } from '../render/workerPool';
 import type { ChartFieldResult } from '../render/workerPool';
 
 /** Size of the sheet in its own units: every measure in this file is one of these. */
@@ -125,7 +125,7 @@ function sampleField(s: Sheet, rowStart: number, rowEnd: number, cell: number): 
 async function sampleFieldInWorkers(s: Sheet, pool: WorldWorkerPool): Promise<Field> {
   const { cols, rows } = fieldSize(s, RELIEF_CELL);
   const step = RELIEF_CELL / s.scale;
-  const stripes = Math.max(1, Math.min(pool.size, rows));
+  const stripes = Math.max(1, Math.min(WORLD_BATCH_COUNT, rows));
   const per = Math.ceil(rows / stripes);
   const parts = await Promise.all(
     Array.from({ length: stripes }, (_, k) => {

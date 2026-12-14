@@ -28,6 +28,8 @@ const HOSTILE: Record<Team, readonly Team[]> = {
 
 export interface ActiveEffect {
   kind: EffectKind;
+  /** Defence material for the current application. Older saves may not have a source. */
+  sourceGuId?: string;
   remaining: number;
   duration: number;
   value: number;
@@ -81,7 +83,8 @@ export interface Projectile {
 
 export type CombatEvent =
   | { type: 'swing'; x: number; z: number; source: string }
-  | { type: 'hit'; x: number; z: number; amount: number; target: string; source: string; kind: DamageKind; heavy: boolean }
+  | { type: 'hit'; x: number; z: number; amount: number; target: string; source: string; kind: DamageKind; heavy: boolean;
+      dirX?: number; dirZ?: number; guardGuId?: string; targetTeam?: Team }
   | { type: 'dodged'; x: number; z: number; target: string }
   | { type: 'death'; x: number; z: number; target: string; source: string }
   | { type: 'moonBlade'; x: number; z: number; dirX: number; dirZ: number; source: string; edge: boolean }
@@ -146,6 +149,8 @@ export interface Combatant {
   targetId: string | null;
   brain: NpcBrain | null;
   lastAction: PendingAction['type'] | 'none';
+  /** Keep the resolved cast label during the active and recovery phases after pending is consumed. */
+  lastActionLabel?: string;
 }
 
 export interface CombatantInit {
@@ -587,7 +592,11 @@ export class CombatSystem {
     if (attacker) attacker.lastCombatAt = this.time;
     const heavy = amount >= c.maxHp * 0.12;
     if (heavy) c.hitstop = 0.06;
-    this.emit({ type: 'hit', x: c.x, z: c.z, amount, target: c.id, source: attackerId ?? '', kind, heavy });
+    const guardGuId = preview.mitigated > 0 ? effectOf(c, 'defense')?.sourceGuId : undefined;
+    this.emit({
+      type: 'hit', x: c.x, z: c.z, amount, target: c.id, source: attackerId ?? '', kind, heavy,
+      dirX: kx, dirZ: kz, guardGuId, targetTeam: c.team,
+    });
 
     // Interruptions: a hit during a windup or a stone channel breaks the action.
     if (c.state === 'channel') {
@@ -691,16 +700,17 @@ export class CombatSystem {
     this.emit({ type: 'moonBlade', x: c.x, z: c.z, dirX, dirZ, source: c.id, edge: defId === 'moonglow_gu' });
   }
 
-  private addEffect(c: Combatant, kind: EffectKind, duration: number, value: number, value2 = 0): void {
+  private addEffect(c: Combatant, kind: EffectKind, duration: number, value: number, value2 = 0, sourceGuId?: string): void {
     const existing = effectOf(c, kind);
     if (existing) {
       existing.remaining = duration;
       existing.duration = duration;
       existing.value = value;
       existing.value2 = value2;
+      existing.sourceGuId = sourceGuId;
       return;
     }
-    c.effects.push({ kind, remaining: duration, duration, value, value2 });
+    c.effects.push({ kind, remaining: duration, duration, value, value2, sourceGuId });
   }
 
   private bindAround(c: Combatant, cx: number, cz: number, radius: number, seconds: number): number {
@@ -736,7 +746,7 @@ export class CombatSystem {
         break;
       case 'defense':
         if (eff.strengthBonus > 0) this.addEffect(c, 'strength', eff.durationSeconds, eff.strengthBonus);
-        this.addEffect(c, 'defense', eff.durationSeconds, eff.physicalReduction, eff.moonReduction);
+        this.addEffect(c, 'defense', eff.durationSeconds, eff.physicalReduction, eff.moonReduction, def.id);
         break;
       case 'strength':
         this.addEffect(c, 'strength', eff.durationSeconds, eff.bonus);
@@ -834,6 +844,7 @@ export class CombatSystem {
     if (!p) return 0.05;
     c.pending = null;
     c.lastAction = p.type;
+    c.lastActionLabel = p.label;
     switch (p.type) {
       case 'melee':
         this.resolveMelee(c);

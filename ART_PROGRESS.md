@@ -1,5 +1,11 @@
 # 美术返工进度
 
+## 2026-12-14 · R3g Windows 实机复验
+
+[本轮报告与未关闭项](docs/art-recovery/R3_DESKTOP_ZH.md) · [资产身份](ArtQA/recovery-r3g/build-id.json) · [原始场景](ArtQA/candidate/run-E0ujj7/capture.json) · [棚拍与 GLB 回读](ArtQA/candidate/run-FVgRF7/studio.json)
+
+修复下颌和颈部裁切、表情合批、眼睑和耳轮遮盖。重做衣袖、手掌、走跑支撑和闪避，校正广场台面。实测发现受击手臂交叉与倒地鞋底下穿，复拍后保留衣摆穿插、接触误差和表情不足。月刃加入首帧预热，玉皮改用局部皮肤材质。当前仍有 2 项 P0、4 项 P1，继续冻结玩法扩张。
+
 依据 [美术质量规范 V3.0](./ART_QUALITY_SPEC.md) 冻结新增玩法。首个黄金场景使用古月学堂实战空地、寨内建筑和邻近竹林，以既有草傀和原著 NPC 跑通角色、月光蛊与玉皮蛊的验证。视觉发布判定按 [缺陷台账](./ART_DEFECTS.json) 和 [验收报告](./ART_ACCEPTANCE_REPORT.md) 执行。
 
 ## 2026-12-12 基线与第一轮人物返工

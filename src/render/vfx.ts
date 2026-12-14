@@ -7,7 +7,7 @@
 
 import * as THREE from 'three';
 import type { CombatEvent, Projectile } from '../engine/combat';
-import { heightAt } from '../engine/terrain';
+import { walkSurfaceAt as heightAt } from '../engine/terrain';
 import { registerEmitter } from './lightPool';
 import { softSprite, type TextureLibrary } from './textures';
 
@@ -191,9 +191,6 @@ export class VfxRig {
       const y = heightAt(p.x, p.z) + 1.18;
       // Combat already spawns the projectile 0.7 m in front of the caster. Keep the visible blade on it.
       mesh.position.set(p.x, y, p.z);
-      mesh.userData.ownerId = p.ownerId;
-      mesh.userData.dirX = p.dirX;
-      mesh.userData.dirZ = p.dirZ;
       // Local +X is the way it flies. The moon rolls gently about that line as it goes, and sways a little.
       mesh.rotation.y = Math.atan2(p.dirX, p.dirZ) - Math.PI * 0.5;
       mesh.rotation.x = Math.sin(p.life * 8) * 0.08;
@@ -207,7 +204,18 @@ export class VfxRig {
     }
   }
 
-  private createMoonBladeMesh(edge: boolean): THREE.Group {
+  /** Keep the actual blade materials alive for the loading frame. No gameplay projectile is spawned. */
+  async warmMoonBlade(draw: () => Promise<void>): Promise<void> {
+    const blade = this.createMoonBladeMesh(false, false);
+    this.group.add(blade);
+    try {
+      await draw();
+    } finally {
+      this.releaseEffect(blade);
+    }
+  }
+
+  private createMoonBladeMesh(edge: boolean, illuminated = true): THREE.Group {
     const g = new THREE.Group();
     // Yaw, then roll about the line of flight, then sway: the roll has to happen before the yaw is applied
     g.rotation.order = 'YXZ';
@@ -245,9 +253,12 @@ export class VfxRig {
     );
     for (const wake of wakes) wake.position.x = 0.12;
 
-    const light = new THREE.PointLight(edge ? 0xc6dfee : 0xa1c8e0, edge ? 2.0 : 1.3, 5, 2);
-    registerEmitter(light);
-    g.add(moon, light, ...wakes);
+    g.add(moon, ...wakes);
+    if (illuminated) {
+      const light = new THREE.PointLight(edge ? 0xc6dfee : 0xa1c8e0, edge ? 2.0 : 1.3, 5, 2);
+      registerEmitter(light);
+      g.add(light);
+    }
     return g;
   }
 
@@ -260,19 +271,15 @@ export class VfxRig {
         case 'hit': {
           const y = heightAt(ev.x, ev.z) + 1.15;
           const col = ev.kind === 'moon' ? 0xc3dff2 : ev.heavy ? 0xffc472 : 0xffe6bc;
-          if (ev.kind === 'moon') {
-            // The collision event is authoritative; use the nearest still-rendered source projectile's heading.
-            let incoming: THREE.Group | undefined;
-            let nearest = Infinity;
-            for (const projectile of this.projectiles.values()) {
-              const distance = Math.hypot(projectile.position.x - ev.x, projectile.position.z - ev.z);
-              if (projectile.userData.ownerId === ev.source && distance < nearest) {
-                incoming = projectile;
-                nearest = distance;
-              }
-            }
-            this.spawnMoonArc(ev.x, y, ev.z, incoming?.userData.dirX ?? 0, incoming?.userData.dirZ ?? 1, true);
-            this.spawnHitBurst(ev.x, y, ev.z, col, ev.heavy ? 10 : 6);
+          const dx = ev.dirX ?? 0;
+          const dz = ev.dirZ ?? 0;
+          if (ev.guardGuId) {
+            this.spawnImpactFlecks(ev.x - dx * 0.19, y, ev.z - dz * 0.19, -dx, -dz,
+              ev.guardGuId === 'copper_skin_gu' ? 0xd4a272 : 0x9adcc3, false);
+          } else if (ev.kind === 'moon') {
+            this.spawnMoonArc(ev.x, y, ev.z, dx, dz, true);
+            const straw = ev.targetTeam === 'target';
+            this.spawnImpactFlecks(ev.x, y, ev.z, dx, dz, straw ? 0xe8c37c : col, straw);
           } else {
             this.spawnHitBurst(ev.x, y, ev.z, col, ev.heavy ? 24 : 13);
             this.spawnRing(ev.x, y, ev.z, col, 0.2, ev.heavy ? 2.4 : 1.35, 0.28);
@@ -292,7 +299,10 @@ export class VfxRig {
         }
         case 'guActivate': {
           const y = heightAt(ev.x, ev.z) + 1.0;
-          if (ev.guId === 'white_boar_gu') {
+          if (ev.guId === 'moonlight_gu' || ev.guId === 'moonglow_gu') {
+            // The windup is anchored to the actual casting hand in the humanoid rig.
+            break;
+          } else if (ev.guId === 'white_boar_gu') {
             this.spawnBoarPhantom(ev.x, y + 0.5, ev.z);
             this.spawnRing(ev.x, y + 0.2, ev.z, 0xf6e6c4, 0.5, 3.6, 0.65);
             shake = Math.max(shake, 0.24);
@@ -412,6 +422,45 @@ export class VfxRig {
       update: (t) => {
         arc.scale.setScalar((impact ? 0.85 : 0.55) + t * 0.3);
         mat.opacity = 0.65 * (1 - t) * (1 - t);
+      },
+    });
+  }
+
+  /** Tapered straw fibres travel through the target. Mineral glints rebound from the struck side. */
+  private spawnImpactFlecks(x: number, y: number, z: number, dx: number, dz: number, color: number, straw: boolean): void {
+    const count = straw ? 15 : 8;
+    const points = new THREE.BufferAttribute(new Float32Array(count * 9), 3).setUsage(THREE.DynamicDrawUsage);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', points);
+    const material = new THREE.MeshBasicMaterial({
+      color, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      blending: straw ? THREE.NormalBlending : THREE.AdditiveBlending,
+    });
+    material.forceSinglePass = true;
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x, y, z);
+    mesh.rotation.y = Math.atan2(dx, dz);
+    mesh.frustumCulled = false;
+    const lifetime = straw ? 0.43 : 0.23;
+    this.group.add(mesh);
+    this.transients.push({
+      obj: mesh, age: 0, life: lifetime,
+      update: (t) => {
+        const elapsed = t * lifetime;
+        for (let i = 0; i < count; i++) {
+          const angle = i * 2.399963;
+          const vx = Math.cos(angle) * (1.1 + (i % 3) * 0.25);
+          const vy = 0.48 + Math.sin(angle) * 1.35;
+          const vz = 0.6 + (i % 5) * 0.31;
+          const px = elapsed * vx, py = elapsed * (vy - 4.9 * elapsed), pz = elapsed * vz;
+          const width = (straw ? 0.011 : 0.016) * (1 - t);
+          const length = (straw ? 0.06 : 0.037) * (1 - t * 0.6);
+          points.setXYZ(3 * i, px + width * vy, py - width * vx, pz);
+          points.setXYZ(3 * i + 1, px - width * vy, py + width * vx, pz);
+          points.setXYZ(3 * i + 2, px - vx * length, py - (vy - 9.8 * elapsed) * length, pz - vz * length);
+        }
+        points.needsUpdate = true;
+        material.opacity = 1 - t * t;
       },
     });
   }

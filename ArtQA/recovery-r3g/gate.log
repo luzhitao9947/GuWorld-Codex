@@ -1,0 +1,48 @@
+{
+  "output": "E:\\蛊真人素材\\GuWorld\\GuWorld-Codex-R3\\ArtQA\\candidate\\run-E0ujj7\\gate.json",
+  "time": "2026-12-13T19:19:54.002Z",
+  "run": "E:\\蛊真人素材\\GuWorld\\GuWorld-Codex-R3\\ArtQA\\candidate\\run-E0ujj7",
+  "captureStatus": "TECHNICALLY VERIFIED",
+  "gate": "FAIL",
+  "artApproved": false,
+  "note": "This gate verifies evidence and open blockers. It does not judge images or approve art.",
+  "errors": [],
+  "blockers": [
+    {
+      "id": "CHAR-01",
+      "severity": "P0",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "CHAR-02",
+      "severity": "P1",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "ANIM-01",
+      "severity": "P0",
+      "status": "FAIL"
+    },
+    {
+      "id": "ENV-01",
+      "severity": "P1",
+      "status": "FAIL"
+    },
+    {
+      "id": "VFX-01",
+      "severity": "P1",
+      "status": "PARTIAL"
+    },
+    {
+      "id": "GOLD-01",
+      "severity": "P1",
+      "status": "FAIL"
+    }
+  ],
+  "artifact": {
+    "indexSha256": "c569613d87fdb3c715c53c6492f9f68193d47d6c32e5e8cedee95ab35ee07b57"
+  },
+  "evidence": "482 files hashed",
+  "specSha256": "23e46fbc16150df8b70fe666fae51129bd6434b0867f7ad649624dcd59cb7446",
+  "captureSha256": "5ba6f68a069372078bb95d292244afe8dcede3053b39759a320af8102950a2de"
+}

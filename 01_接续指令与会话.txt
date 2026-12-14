@@ -1,3 +1,7 @@
+最新交接（2026-12-14）
+请先读文末 R3g 对话和 docs/art-recovery/R3_DESKTOP_ZH.md。人物 PARTIAL，动作与黄金场景 FAIL，1080p 稳定 60 FPS 未通过。原对话的 E 盘绝对路径指向本机，仓库内请从根目录查找对应文件。
+
+历史接续记录
 请接续《蛊界：逆命》。先读最后一轮用户要求和交付记录，再结合项目规范、缺陷台账和源码，指出当前最优先的一项返工及验收方法。历史实机结果仅作已有证据。
 
 user
@@ -171,3 +175,257 @@ assistant
 
 user
 把图片效果艺术效果打包成一个压缩包，我给别人看看你的杰作
+
+
+R3g 对话（用户消息及最终交付答复）
+
+user
+
+接管 GuWorld-Codex 的桌面人物与美术返工。\
+\
+仓库：\
+https\://github.com/luzhitao9947/GuWorld-Codex\
+\
+本轮候选：\
+PR #1\
+分支 codex/desktop-art-recovery-20261213\
+提交 6896e19d4078b5de9585c668cb30bd53e49e9473\
+\
+先检查实际 HEAD、工作区与适用的 AGENTS.md，保留已有修改。\
+在独立工作区读取并执行：\
+\
+docs/art-recovery/CODEX_EXECUTION_PROMPT_ZH.md\
+docs/art-recovery/DESKTOP_UPGRADE_PLAN_ZH.md\
+docs/art-recovery/CPU_MEMORY_PLAN_ZH.md\
+docs/art-recovery/INDEPENDENT_REVIEW_ZH.md\
+docs/art-recovery/VFX_REVIEW_ZH.md\
+ART_QUALITY_SPEC.md\
+ART_DEFECTS.json\
+\
+产品是 Windows 桌面游戏。\
+当前真实技术栈是 TypeScript + Three.js + Vite + Electron。\
+目标硬件为 RTX 5060、Ryzen 9 9955HX、1920×1080；\
+16GB 暂按系统内存记录，GPU显存与功耗须实机读取。\
+1080p稳定60FPS是待验证目标。\
+\
+当前人物、美术与动作状态仍为 PARTIAL。\
+本次GLB是可继续制作的候选，不能当作已经完成的写实角色。\
+\
+第一阶段集中完成：\
+一名玩家蛊师、方源、一处古月学堂场景、月光蛊、玉皮蛊。\
+暂停扩张地图、剧情和境界。\
+\
+优先解决：\
+1\. 人物身份、面部比例、真实眼部结构、注视和眨眼。\
+2\. 发型的大轮廓、发束、鬓角和发际线。\
+3\. 连续衣体、肩袖与肘部权重、手部结构。\
+4\. 走跑接地、转停、施法、受击与衣发穿模。\
+5\. 月刃的游玩视角可读性、玉皮的局部材质响应。\
+\
+每项工作执行以下闭环：\
+读取原始画面 → 定位具体缺陷 → 修改资产或代码 →\
+构建与相关回归 → 同机位复拍 →\
+实际打开原图和动作序列 → 记录结果。\
+\
+人物至少检查五个面部角度、全身三面、中性灯光、\
+游戏日光与夜景，并验证实际第三人称游玩。\
+GLB重新导出后必须重新导入，检查材质、骨架和动作。\
+\
+多线程优化先测量。\
+固定逻辑任务、种子和场景后比较4/6/8个Worker，\
+分别记录CPU整帧、GPU、队列和内存。\
+线程数、固定步长HUD FPS不能充当性能成绩。\
+\
+构建成功、测试通过、截图生成、GLB格式无错误，\
+分别只证明对应的工程条件。\
+存在P0/P1、缺少实际动作证据或目标程序未运行时，\
+保持FAIL、PARTIAL或NOT VERIFIED。\
+\
+每完成一个人物、场景或技能，\
+同步交付实际模型、贴图、运行时代码、来源许可、\
+SHA256、原始画面和未关闭缺陷。\
+概念图仅作为设计参考。\
+\
+持续实施修改与复验。\
+实际缺少工具、资产或硬件时记录具体阻塞，\
+继续完成能够完成的工作，禁止虚构验收结果。
+
+
+user
+
+继续，agents.md规则已经更改注意查收
+
+
+user
+
+人物的模型做的太差了，根本不真实，不像正常人
+
+
+assistant
+
+我重新检查了人物模型，并实际返工到了 **R3g 桌面候选版**。
+
+你指出的人物不像正常人，确实有具体的建模问题。旧版存在下巴被错误拉长、眼睛瞪视、眉毛生硬、头发像塑料头盔、肩膀结构异常、衣袖拼接明显，以及人物双脚陷入地面等问题。
+
+这次已经修改了模型、贴图、骨骼、动作和实际游戏渲染代码，经过多次 Windows 桌面程序启动、截图、检查和返工。
+
+**但我看过最新原图后，仍然认为人物距离你要求的高水准写实角色有明显差距。当前美术验收不通过。**
+
+## 一、最新成果下载
+
+四个压缩包均已生成并完成完整性与文件哈希校验。
+
+| 交付内容 | 大小 | 下载 |
+|---|---:|---|
+| **人物与游戏美术原图** | 49.7 MB | [下载 38 张原始效果图 ZIP](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/release/交付-R3g/GuWorld-R3g-人物与实机原图.zip>) |
+| **Windows 桌面游戏** | 232.4 MB | [下载 R3g 桌面游戏 ZIP](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/release/交付-R3g/GuWorld-R3g-Windows-x64.zip>) |
+| **人物三维模型、贴图与工程源码** | 107.8 MB | [下载完整美术工程 ZIP](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/release/交付-R3g/GuWorld-R3g-模型贴图与工程.zip>) |
+| **修改前后原图、动作序列及性能记录** | 856.8 MB | [下载完整复验记录 ZIP](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/release/交付-R3g/GuWorld-R3g-复验原始记录.zip>) |
+
+[打开全部交付文件所在目录](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/release/交付-R3g>) · [SHA256 校验文件](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/release/交付-R3g/SHA256SUMS.txt>)
+
+**你要给别人看效果，直接发第一个压缩包即可。** 里面只有图片，包含人物正侧脸、全身三面、昼夜场景、第三人称游玩和蛊术效果。
+
+桌面游戏也可以直接从本机运行。
+
+[直接打开 GuWorld.exe](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/release/GuWorld-R3g/win-unpacked/GuWorld.exe>)
+
+支持 F11 全屏。此次正式复验使用独立 Windows 桌面程序。
+
+## 二、人物修改前后对比
+
+以下全部来自实际工程渲染，没有使用 AI 概念图替代游戏画面。
+
+### 旧版人物
+
+![旧版人物正面](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/baseline/run-Mvc3h0/player/front.png>)
+
+### R3g 玩家蛊师
+
+![新版玩家人物正面](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/candidate/run-FVgRF7/player/front.png>)
+
+### R3g 古月方源
+
+![新版古月方源](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/candidate/run-FVgRF7/fangyuan/threeQuarter.png>)
+
+### R3g 游戏内实际日光效果
+
+![游戏实机人物近景](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/candidate/run-E0ujj7/A04.png>)
+
+### R3g 全身模型
+
+![玩家全身模型](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/candidate/run-FVgRF7/player/body.png>)
+
+## 三、本次实际返工内容
+
+| 模块 | 实际完成的修改 | 当前状态 |
+|---|---|---|
+| 面部骨相 | 修正下颌、下巴、鼻部、嘴唇、脸颊和颈部比例 | PARTIAL |
+| 眼睛 | 独立眼球、虹膜、角膜反射、眨眼、注视变化 | PARTIAL |
+| 皮肤 | 接入真实 CC0 人体漫反射贴图，增加微表面法线与粗糙度 | PARTIAL |
+| 头发 | 增加曲面发片、发束、鬓角、碎发和后颈发丝，修复耳轮遮盖 | PARTIAL |
+| 服装 | 重建连续肩袖、交领、袍摆及肘部混合蒙皮 | PARTIAL |
+| 手部 | 使用人体源网格重新制作手掌、手指与关节权重 | PARTIAL |
+| 行走与奔跑 | 根据实际移动距离驱动步幅，增加脚踝接地计算 | PARTIAL |
+| 闪避与受击 | 修正手臂交叉穿胸、闪避鞋底穿地及倒地支撑 | 仍需返工 |
+| 月光蛊 | 调整月刃轮廓、拖尾、施法镜头与首次渲染预热 | PARTIAL |
+| 玉皮蛊 | 外露皮肤材质响应、受击方向反馈、状态消退 | PARTIAL |
+| 古月学堂 | 调整人物站位、建筑遮挡、广场台面高度与跟随镜头 | 仍需返工 |
+
+## 四、实际人物三维资产
+
+你可以直接拿这些模型去 Blender 中检查和继续制作。
+
+| 模型 | 骨架 | 动作 | 文件 |
+|---|---:|---:|---|
+| 玩家蛊师 | 40 关节 | 9 段 | [player.glb](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/candidate/run-FVgRF7/player/player.glb>) |
+| 古月方源 | 40 关节 | 9 段 | [fangyuan.glb](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/candidate/run-FVgRF7/fangyuan/fangyuan.glb>) |
+| 月光蛊 | 静态展示原型 | — | [moonlight_gu.glb](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/candidate/run-FVgRF7/gu/moonlight_gu.glb>) |
+| 玉皮蛊 | 静态展示原型 | — | [jade_skin_gu.glb](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/candidate/run-FVgRF7/gu/jade_skin_gu.glb>) |
+
+人物包含待机、行走、奔跑、转向停止、闪避、月刃施法、玉皮施法、受击、倒地九段动作。
+
+每个人物还有 9 张独立提取的贴图。
+
+- [玩家贴图目录](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/recovery-r3g/extracted/player>)
+- [方源贴图目录](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/recovery-r3g/extracted/fangyuan>)
+- [人体原始网格与素材许可](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/references/characters>)
+
+四个 GLB 均已重新导入，最终格式校验结果为 **0 错误、0 警告**。
+
+目前人物仍共享 MakeHuman/MPFB2 基础网格，动作来自程序骨架采样，尚未完成独立角色高精度雕刻和专业动作捕捉。
+
+## 五、实际硬件与性能复验
+
+已经读取你这台电脑的真实配置。
+
+| 硬件 | 实测识别结果 |
+|---|---|
+| CPU | AMD Ryzen 9 9955HX，16 核 32 线程 |
+| GPU | NVIDIA GeForce RTX 5060 Laptop GPU |
+| 显存 | 8151 MiB |
+| 系统可见内存 | 15.19 GiB |
+| 测试分辨率 | 1920 × 1080 |
+| 抗锯齿 | 4× MSAA |
+| 环境光遮蔽 | 开启 |
+| 动态阴影 | 开启 |
+
+R3g 学堂场景进行了三轮、每轮 120 秒的持续测试。
+
+| 指标 | 实测结果 |
+|---|---:|
+| 平均渲染回调速率的三轮中位数 | 114.4 次/秒 |
+| 1% Low | 57.0 FPS |
+| CPU 整帧 P95 | 6.00 ms |
+| GPU 主画布 P95 | 8.93 ms |
+| 游戏进程私有内存峰值中位数 | 2529 MiB |
+| 显卡最高采样功率 | 115.42 W |
+| 显卡最高采样温度 | 87°C |
+
+月刃首次施法的卡顿也进行了针对性修改。
+
+| 首次施法观察窗口 | R3f | R3g |
+|---|---:|---:|
+| 第一轮最长帧间隔 | 64.3 ms | 25.9 ms |
+| 第二轮最长帧间隔 | 62.3 ms | 25.6 ms |
+| 第三轮最长帧间隔 | 67.5 ms | 25.9 ms |
+
+4、6、8 Worker 已使用相同逻辑任务、种子和输出指纹进行对比。R3g 完成了三种线程配置的短测及 8 Worker 学堂长测，前序构建保留了三种配置的完整学堂长测和五条路线的持续测试。
+
+目前约第 77 秒仍有一次明显卡顿，其他路线也未在 R3g 全部完成长测。**1080p 稳定 60 FPS 仍未达到验收条件。**
+
+[查看完整性能记录](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ArtQA/recovery-r3g/timings.csv>)
+
+## 六、我对目前人物质量的判断
+
+从最新的真实画面来看，还有五个必须继续解决的问题。
+
+1. **人物仍有假人感。** 两个人的面部骨相独立性不足，皮肤缺少真实的组织层次和次表面散射。
+2. **头发依旧具有硬壳感。** 虽然已经制作了发片和发丝，但发型大轮廓、发际线以及发束之间的过渡仍然生硬。
+3. **衣服像模型外壳。** 缺少真实古代服饰的裁片结构、布料厚度、褶皱张力和自然垂坠感。
+4. **动作仍有程序动画感。** 倒地、奔跑、急停和施法缺少足够自然的重心转移，衣摆与膝盖的碰撞仍需处理。
+5. **方源的角色辨识度不足。** 面部、神态、气质和服装需要进行独立角色制作。
+
+目前的技术基础已经可以继续制作，但要达到你要求的写实程度，下一阶段需要把重点放在独立人物雕刻、高精度皮肤材质、专业发型、服装资产和动作资源上。
+
+## 七、验收结论
+
+| 验收项目 | 结果 |
+|---|---|
+| Windows 桌面程序启动 | 通过 |
+| 实际移动、施法、存档和读档 | 通过 |
+| 自动化回归测试 | 61/61 通过 |
+| 美术验收脚本测试 | 6/6 通过 |
+| GLB 导出及重新导入 | 通过 |
+| 人物及游戏画面采集 | 700 张 |
+| 额外桌面交互截图 | 4 张 |
+| P0 严重缺陷 | 2 项未关闭 |
+| P1 重要缺陷 | 4 项未关闭 |
+| **人物艺术质量** | **PARTIAL** |
+| **黄金场景最终验收** | **FAIL** |
+
+[完整返工与复验报告](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/docs/art-recovery/R3_DESKTOP_ZH.md>) · [未关闭缺陷清单](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3/ART_DEFECTS.json>)
+
+本次修改保留在独立的 [GuWorld-Codex-R3 工程](<E:/蛊真人素材/GuWorld/GuWorld-Codex-R3>) 中，原始工程和原主分支均已保留，没有向 GitHub 推送。
+
+**你先看 R3g 的原图包。这个版本修复了大量具体的人体结构错误，但我不会把它认定为你要求的最终写实人物。**

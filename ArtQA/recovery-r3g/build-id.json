@@ -1,0 +1,71 @@
+{
+  "base": "6896e19d4078b5de9585c668cb30bd53e49e9473",
+  "branch": "codex/desktop-art-r3",
+  "localChanges": true,
+  "build": "R3g",
+  "win64": {
+    "GuWorld.exe": "d37cac8ec656a730eb53c15736af1f9e0c72acd9c73fe38cee93c884675a3a0b",
+    "resources/app.asar": "3435f7fc6b9d11a0d5a5389641967176b5e560586d7fe736820d36faee3c4c55"
+  },
+  "sourceManifestSha256": "d2c8df6fe428cd025b87a6afc021ddffb382cbdf25d38e443e04d858dad2e4d5",
+  "assetsManifestSha256": "285851a5372a535e1d269e08ea0587729d81159b529097d780addcbf42ab6b65",
+  "distFiles": 92,
+  "captures": {
+    "ArtQA\\candidate\\run-FVgRF7\\studio.json": "8de3630a66b693f9602dd80117a5a89db616093f1ac39e0779b5c0885bba0a8b",
+    "ArtQA\\candidate\\run-E0ujj7\\capture.json": "5ba6f68a069372078bb95d292244afe8dcede3053b39759a320af8102950a2de",
+    "ArtQA\\recovery-r3g\\desktop\\desktop_report.json": "e1bcbd9023f4036b445e75b9d9cf763a5769f10336a52218043de3f6cd384775"
+  },
+  "matchingStudioViews": 16,
+  "fixedWorldViews": [
+    "A01-fixed",
+    "A02-fixed"
+  ],
+  "subjectCameraLiftMetres": 0.4,
+  "models": {
+    "ArtQA/candidate/run-FVgRF7/fangyuan/fangyuan.glb": {
+      "sha256": "01d4acb445978962b3fef0534901acca7df343e75fc29162693eb565b9064d30",
+      "joints": 40,
+      "animations": [
+        "idle",
+        "walk",
+        "run",
+        "turn_stop",
+        "dodge",
+        "moon_cast",
+        "jade_cast",
+        "reaction",
+        "fall"
+      ],
+      "warnings": 0
+    },
+    "ArtQA/candidate/run-FVgRF7/gu/jade_skin_gu.glb": {
+      "sha256": "4d3b3ea26e9b3bb3e85d3161ca3c240e9ea5a52b8293fda9b4708cb2cc0242e8",
+      "joints": 0,
+      "animations": [],
+      "warnings": 0
+    },
+    "ArtQA/candidate/run-FVgRF7/gu/moonlight_gu.glb": {
+      "sha256": "8812bc2097b825546aa0c484c9b53341c90db73a7a982982a737f93d96dc30b3",
+      "joints": 0,
+      "animations": [],
+      "warnings": 0
+    },
+    "ArtQA/candidate/run-FVgRF7/player/player.glb": {
+      "sha256": "798e7f5e58252a38b51ac00d184771f52a7e3f1e4bccb2f66139d8018d43d01c",
+      "joints": 40,
+      "animations": [
+        "idle",
+        "walk",
+        "run",
+        "turn_stop",
+        "dodge",
+        "moon_cast",
+        "jade_cast",
+        "reaction",
+        "fall"
+      ],
+      "warnings": 0
+    }
+  },
+  "approval": false
+}

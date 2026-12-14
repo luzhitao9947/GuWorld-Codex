@@ -11,6 +11,10 @@ const assets = path.resolve(__dirname, '../dist');
 const verify = app.commandLine.hasSwitch('guworld-smoke');
 const artQa = app.commandLine.hasSwitch('guworld-artqa');
 const artStudio = app.commandLine.hasSwitch('guworld-art-studio');
+const inspectStudio = app.commandLine.hasSwitch('guworld-studio-qa');
+const measureArt = app.commandLine.hasSwitch('guworld-measure');
+const fixedViewport = artQa || inspectStudio || measureArt;
+if (fixedViewport) app.commandLine.appendSwitch('force-device-scale-factor', '1');
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.wasm': 'application/wasm',
@@ -24,7 +28,7 @@ const policy = [
 protocol.registerSchemesAsPrivileged([{ scheme, privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } }]);
 app.setName('GuWorld');
 app.setAppUserModelId('game.guworld.niming');
-if (verify || artQa) app.setPath('userData', mkdtempSync(path.join(tmpdir(), 'guworld-test-')));
+if (verify || fixedViewport) app.setPath('userData', mkdtempSync(path.join(tmpdir(), 'guworld-test-')));
 
 function isGameUrl(raw) {
   const target = new URL(raw);
@@ -57,7 +61,8 @@ app.whenReady().then(async () => {
   protocol.handle(scheme, serveGame);
   const window = new BrowserWindow({
     title: '蛊界：逆命', icon: path.join(__dirname, 'guworld.png'),
-    width: 1440, height: 900, minWidth: 960, minHeight: 600, backgroundColor: '#101a19', show: false,
+    width: fixedViewport ? 1920 : 1440, height: fixedViewport ? 1080 : 900,
+    useContentSize: fixedViewport, frame: !fixedViewport, minWidth: 960, minHeight: 600, backgroundColor: '#101a19', show: false,
     webPreferences: { sandbox: true, nodeIntegration: false, contextIsolation: true },
   });
   window.once('ready-to-show', () => window.show());
@@ -73,8 +78,10 @@ app.whenReady().then(async () => {
     }
   });
 
+  if (measureArt) return require('./measureArt.cjs').measure(window, app, assets, gameUrl);
   const smoke = verify ? require('./verify.cjs').run(window, app, gameUrl) : null;
-  await window.loadURL(artStudio && !verify && !artQa ? `${gameUrl}art-studio.html` : gameUrl);
+  await window.loadURL((artStudio || inspectStudio) && !verify && !artQa ? `${gameUrl}art-studio.html` : gameUrl);
+  if (inspectStudio) await require('./studioQa.cjs').capture(window, app, assets);
   if (smoke) await smoke;
   if (artQa) await require('./artQa.cjs').capture(window, app, assets);
 }).catch((error) => {

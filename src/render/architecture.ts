@@ -14,7 +14,7 @@
 import * as THREE from 'three';
 import { DOOR_POEM } from '../engine/inheritance';
 import { Rng } from '../engine/rng';
-import { LANDMARKS, heightAt, streamSurfaceAt } from '../engine/terrain';
+import { LANDMARKS, PLAZA_STEPS, heightAt, streamSurfaceAt } from '../engine/terrain';
 import { createGlowPoints } from './glowPoints';
 import { markOverlay } from './layers';
 import { mergeStaticMeshes } from './mergeStatic';
@@ -28,6 +28,7 @@ export interface BoxCollider {
   hx: number;
   hz: number;
   rot: number;
+  deck?: { halfWidth: number; halfDepth: number };
 }
 
 export interface ArchitectureRig {
@@ -312,6 +313,70 @@ function makeBanner(
   return g;
 }
 
+/** The school porch is viewed at eye level from the training yard. Tie its exposed ends into the stair
+ * and post grid; all pieces use the same timber/stone batches as the main house. */
+function addAcademyPorch(g: THREE.Group, mats: Mats, deckW: number, deckD: number, lift: number, wallH: number): void {
+  const front = deckD * 0.5;
+  const deckY = lift + 0.13;
+  const eaveY = deckY + wallH - 0.24;
+  const piece = (mat: THREE.Material, w: number, h: number, d: number, x: number, y: number, z: number) => {
+    const part = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    part.position.set(x, y, z);
+    part.castShadow = true;
+    part.receiveShadow = true;
+    g.add(part);
+    return part;
+  };
+  const railZ = deckD * 0.48;
+  const entry = deckW * 0.14;
+  const corner = deckW * 0.48;
+  piece(mats.pillarWood, deckW, 0.19, 0.24, 0, eaveY, railZ);
+  piece(mats.darkWood, deckW, 0.09, 0.12, 0, lift - 0.09, front + 0.035);
+  for (const side of [-1, 1]) {
+    for (const x of [side * entry, side * corner]) {
+      piece(mats.pillarWood, 0.18, eaveY - deckY, 0.18, x, (eaveY + deckY) / 2, railZ);
+      piece(mats.stoneWall, 0.29, 0.20, 0.29, x, deckY + 0.10, railZ);
+      piece(mats.darkWood, 0.43, 0.11, 0.32, x, eaveY - 0.15, railZ);
+      piece(mats.pillarWood, 0.12, 0.86, 0.13, x - side * 0.29, eaveY - 0.39, railZ).rotation.z = side * Math.PI / 4;
+    }
+    const span = corner - entry;
+    piece(mats.darkWood, span, 0.09, 0.10, side * (entry + span / 2), deckY + 0.17, railZ);
+    for (let i = 1; i < 11; i++) {
+      piece(mats.pillarWood, 0.063, 0.58, 0.067, side * (entry + span * i / 11), deckY + 0.45, railZ);
+    }
+    // Sheltered limestone thresholds and worn plinths catch the spill from the lanterns.
+    piece(mats.pillarWood, 0.10, 0.49, 0.14, side * 0.89, eaveY - 0.21, front - 0.19);
+    piece(mats.darkWood, 2.75, 0.35, 0.08, side * 3.2, deckY + 0.27, front - 0.927);
+    piece(mats.pillarWood, 0.12, 0.55, 0.14, side * 5.0, lift - 0.50, front - 0.56).rotation.z = side * Math.PI / 4;
+  }
+
+  const run = 1.85;
+  const foot = new THREE.Vector3(0, 0, front + run).applyEuler(g.rotation).add(g.position);
+  const bottomY = heightAt(foot.x, foot.z) - g.position.y + 0.08;
+  const rise = deckY - bottomY;
+  const steps = Math.max(5, Math.round(rise / 0.22));
+  const tread = run / steps;
+  const riser = rise / steps;
+  piece(mats.stoneWall, 2.66, 0.28, 0.61, 0, bottomY - 0.14, front + run + 0.11);
+  for (let i = 0; i < steps; i++) {
+    const z = front + run - (i + 0.5) * tread;
+    const top = bottomY + (i + 1) * riser;
+    piece(mats.woodFloor, 2.24, 0.087, tread + 0.05, 0, top - 0.0435, z);
+    piece(mats.pillarWood, 2.12, riser, 0.052, 0, top - riser / 2, z + tread * 0.5 - 0.039);
+  }
+  for (const x of [-1.09, 1.09]) {
+    const length = Math.hypot(run, rise);
+    const angle = Math.atan2(rise, run);
+    piece(mats.darkWood, 0.14, 0.23, length, x, bottomY + rise / 2 - 0.076, front + run / 2).rotation.x = angle;
+    piece(mats.pillarWood, 0.096, 0.095, length, x, bottomY + rise / 2 + 0.78, front + run / 2).rotation.x = angle;
+    for (let j = 0; j <= 4; j++) {
+      const t = j / 4;
+      const width = j === 0 || j === 4 ? 0.13 : 0.063;
+      piece(mats.darkWood, width, 0.88, width, x, bottomY + rise * t + 0.39, front + run * (1 - t));
+    }
+  }
+}
+
 /** Build a complete stilt house (吊脚楼) with diagonal X-bracing, recessed door, stairs & handrails. */
 function buildStiltHouse(
   opts: {
@@ -327,6 +392,7 @@ function buildStiltHouse(
     signText?: string;
     openFront?: boolean;
     addLanterns?: boolean;
+    academy?: boolean;
   },
   mats: Mats,
   texLib: TextureLibrary,
@@ -357,7 +423,10 @@ function buildStiltHouse(
       col.receiveShadow = true;
       g.add(col);
       const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.39, 0.44, 8), mats.stoneWall);
-      pad.position.set(sx, -0.08, sz);
+      const world = new THREE.Vector3(sx, 0, sz).applyEuler(g.rotation).add(g.position);
+      const ground = opts.academy ? heightAt(world.x, world.z) - baseY : 0;
+      pad.position.set(sx, ground - 0.08, sz);
+      pad.receiveShadow = true;
       g.add(pad);
     }
   }
@@ -371,6 +440,11 @@ function buildStiltHouse(
       const brace = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.6, 0.1), mats.pillarWood);
       brace.position.set(sx * deckW * 0.22, lift - 0.85, sz);
       brace.rotation.z = sx * 0.65;
+      if (opts.academy) {
+        brace.position.set(sx * (deckW * 0.44 - 0.48), lift - 0.74, sz);
+        brace.rotation.z = sx * Math.PI / 4;
+        brace.scale.y = 0.9;
+      }
       g.add(brace);
     }
   }
@@ -382,20 +456,24 @@ function buildStiltHouse(
   g.add(deck);
 
   // Front wooden staircase with side stringers & balusters
-  const stepCount = Math.max(4, Math.round(lift / 0.3));
-  for (let s = 0; s < stepCount; s++) {
-    const t = (s + 0.5) / stepCount;
-    const step = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.2, 0.42), mats.woodFloor);
-    step.position.set(0, t * lift, deckD * 0.5 + (1 - t) * 1.45);
-    step.castShadow = true;
-    step.receiveShadow = true;
-    g.add(step);
-  }
-  for (const sx of [-1.08, 1.08]) {
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 2.0), mats.darkWood);
-    rail.position.set(sx, lift * 0.55 + 0.62, deckD * 0.5 + 0.72);
-    rail.rotation.x = Math.atan2(lift, 1.5);
-    g.add(rail);
+  if (opts.academy) {
+    addAcademyPorch(g, mats, deckW, deckD, lift, opts.wallH);
+  } else {
+    const stepCount = Math.max(4, Math.round(lift / 0.3));
+    for (let s = 0; s < stepCount; s++) {
+      const t = (s + 0.5) / stepCount;
+      const step = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.2, 0.42), mats.woodFloor);
+      step.position.set(0, t * lift, deckD * 0.5 + (1 - t) * 1.45);
+      step.castShadow = true;
+      step.receiveShadow = true;
+      g.add(step);
+    }
+    for (const sx of [-1.08, 1.08]) {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 2.0), mats.darkWood);
+      rail.position.set(sx, lift * 0.55 + 0.62, deckD * 0.5 + 0.72);
+      rail.rotation.x = Math.atan2(lift, 1.5);
+      g.add(rail);
+    }
   }
 
   // Carved veranda balustrade + corner posts
@@ -506,7 +584,8 @@ function buildStiltHouse(
     }
   }
 
-  colliders.push({ kind: 'box', cx: opts.x, cz: opts.z, hx: w * 0.52, hz: d * 0.52, rot });
+  colliders.push({ kind: 'box', cx: opts.x, cz: opts.z, hx: w * 0.52, hz: d * 0.52, rot,
+    deck: { halfWidth: deckW / 2, halfDepth: deckD / 2 } });
   return g;
 }
 
@@ -765,17 +844,18 @@ function buildPlaza(
   g.position.set(lm.x, baseY, lm.z);
 
   // Broad lower circular flagstone plaza + raised recessed octagonal ceremonial altar podium
-  const disc = new THREE.Mesh(new THREE.CylinderGeometry(12.2, 12.8, 0.24, 48), mats.stoneFloor);
-  disc.position.y = 0.08;
+  const [top, riser, paving] = PLAZA_STEPS;
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(paving.radius, 12.8, 0.24, 48), mats.stoneFloor);
+  disc.position.y = paving.height - 0.12;
   disc.receiveShadow = true;
   g.add(disc);
 
-  const octBase = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.6, 0.28, 8), mats.stoneWall);
-  octBase.position.y = 0.22;
+  const octBase = new THREE.Mesh(new THREE.CylinderGeometry(riser.radius, 7.6, 0.28, 8), mats.stoneWall);
+  octBase.position.y = riser.height - 0.14;
   octBase.rotation.y = Math.PI / 8;
   octBase.receiveShadow = true;
-  const octTop = new THREE.Mesh(new THREE.CylinderGeometry(6.8, 6.8, 0.08, 8), mats.stoneFloor);
-  octTop.position.y = 0.36;
+  const octTop = new THREE.Mesh(new THREE.CylinderGeometry(top.radius, top.radius, 0.08, 8), mats.stoneFloor);
+  octTop.position.y = top.height - 0.04;
   octTop.rotation.y = Math.PI / 8;
   octTop.receiveShadow = true;
   g.add(octBase, octTop);
@@ -1940,7 +2020,7 @@ export async function buildArchitecture(texLib: TextureLibrary): Promise<Archite
   const ac = LANDMARKS.academy;
   group.add(
     buildStiltHouse(
-      { x: ac.x, z: ac.z, rot: Math.PI * 0.42, width: 11.2, depth: 7.4, wallH: 3.3, deckLift: 1.5, floors: 1, wallMat: mats.plaster, signText: '古月学堂', addLanterns: true },
+      { x: ac.x, z: ac.z, rot: Math.PI * 0.42, width: 11.2, depth: 7.4, wallH: 3.3, deckLift: 1.5, floors: 1, wallMat: mats.plaster, signText: '古月学堂', addLanterns: true, academy: true },
       mats, texLib, lanterns, colliders,
     ),
   );

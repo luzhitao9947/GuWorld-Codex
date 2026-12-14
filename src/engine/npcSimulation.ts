@@ -5,6 +5,7 @@
 
 import { getGu } from '../data/guDefinitions';
 import { getItem, PRIMEVAL_STONE } from '../data/items';
+import { academyPosition } from '../data/npcs';
 import { breakthrough, canBreakthrough, effectiveStageName, maxEssence, nourishWall, RANK_UP_STONES, WASH_COST } from './aperture';
 import type { InventorySystem } from './auditLog';
 import { maxHpFor, type CharacterState, type NpcAction, type NpcActionType } from './character';
@@ -154,7 +155,7 @@ export class NpcSimulator {
     const at = (landmarkId: string): { x: number; z: number } => spread(landmark(landmarkId).x, landmark(landmarkId).z);
     switch (type) {
       case 'academy':
-        return at('academy');
+        return academyPosition(npc.id);
       case 'social':
         return at(npc.factionId === 'villager' ? 'villageSquare' : 'plaza');
       case 'patrol':

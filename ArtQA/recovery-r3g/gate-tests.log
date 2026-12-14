@@ -1,0 +1,14 @@
+✔ intact technical evidence never approves artistic quality (58.9852ms)
+✔ an unclosed P0 defect blocks release even when capture succeeds (50.3065ms)
+✔ a model changed under the same index.html invalidates old evidence (52.2127ms)
+✔ missing movement frames fail despite a successful capturedIds claim (52.587ms)
+✔ an incomplete hash inventory cannot authenticate the rendered assets (51.542ms)
+✔ a recorded attack without new target damage fails functional coverage (48.3161ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 382.8148

@@ -66,7 +66,7 @@ interface ChartFieldJob {
   step: number;
 }
 
-type WorkerJob = TerrainStripeJob | FloraBatchJob | ChartFieldJob;
+type WorkerJob = (TerrainStripeJob | FloraBatchJob | ChartFieldJob) & { profile?: boolean };
 
 function runTerrainStripe(job: TerrainStripeJob): {
   kind: 'terrainStripe';
@@ -348,14 +348,19 @@ const workerScope = self as unknown as {
 
 workerScope.onmessage = (ev: MessageEvent<WorkerJob>) => {
   const job = ev.data;
+  const startMs = job.profile ? performance.timeOrigin + performance.now() : 0;
+  const reply = (result: object, buffers: Transferable[]) => {
+    if (job.profile) Object.assign(result, { startMs, finishMs: performance.timeOrigin + performance.now() });
+    workerScope.postMessage(result, buffers);
+  };
   if (job.kind === 'terrainStripe') {
     const res = runTerrainStripe(job);
-    workerScope.postMessage(res, [res.positions.buffer, res.normals.buffer, res.splats.buffer, res.extra.buffer]);
+    reply(res, [res.positions.buffer, res.normals.buffer, res.splats.buffer, res.extra.buffer]);
   } else if (job.kind === 'floraBatch') {
     const res = runFloraBatch(job);
-    workerScope.postMessage(res, [res.bamboo.buffer, res.trees.buffer, res.grass.buffer, res.ferns.buffer, res.rocks.buffer]);
+    reply(res, [res.bamboo.buffer, res.trees.buffer, res.grass.buffer, res.ferns.buffer, res.rocks.buffer]);
   } else if (job.kind === 'chartField') {
     const res = runChartField(job);
-    workerScope.postMessage(res, [res.hs.buffer, res.bd.buffer]);
+    reply(res, [res.hs.buffer, res.bd.buffer]);
   }
 };

@@ -1,4 +1,8 @@
-# 美术验收记录 · R1
+# 美术验收记录 · R3g
+
+**人物 PARTIAL，黄金场景 FAIL。** 以 [R3g 实机报告](docs/art-recovery/R3_DESKTOP_ZH.md)、[缺陷清单](ART_DEFECTS.json) 与 [构建证据](ArtQA/candidate/run-E0ujj7/gate.json) 为准。本次四个 GLB 均完成导入校验。实机与棚拍共 700 张，另有桌面交互截图 4 张。各包版本及文件可按 [构建身份](ArtQA/recovery-r3g/build-id.json) 追溯。
+
+## 历史记录 · R1
 
 **总体状态 `PARTIAL`。** 人物和黄金场景仍存在未关闭的 P0/P1 缺陷。本轮证据支持实机基线和角色资产候选。用户艺术审查仍待进行。
 

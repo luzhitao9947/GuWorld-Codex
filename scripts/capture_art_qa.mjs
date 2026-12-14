@@ -11,7 +11,8 @@ await mkdir(base, { recursive: true });
 const output = await mkdtemp(path.join(base, 'run-'));
 const packaged = process.argv[3];
 const executable = packaged ?? process.env.GUWORLD_ELECTRON_PATH ?? createRequire(import.meta.url)('electron');
-const args = packaged ? ['--guworld-artqa'] : [root, '--guworld-artqa'];
+const flag = process.argv.includes('--studio') ? '--guworld-studio-qa' : '--guworld-artqa';
+const args = packaged ? [flag] : [root, flag];
 console.log(`Art QA evidence: ${output}`);
 const child = spawn(executable, args, { cwd: root, stdio: 'inherit', env: { ...process.env, GUWORLD_ART_QA_DIR: output } });
 process.exitCode = await new Promise((resolve, reject) => {

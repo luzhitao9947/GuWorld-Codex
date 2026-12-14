@@ -11,7 +11,7 @@ import { GU_BY_ID, registerGuDefinition, unregisterGuDefinition } from '../src/d
 import { PRIMEVAL_STONE } from '../src/data/items';
 import { getRecipe } from '../src/data/recipes';
 import { FACT_SAW_CLAIM, GameEngine, PLAYER_ID } from '../src/engine/gameEngine';
-import { grottoBlocked, isWalkable, landmark } from '../src/engine/terrain';
+import { grottoBlocked, heightAt, isWalkable, landmark, walkSurfaceAt } from '../src/engine/terrain';
 import * as act from '../src/engine/playerActions';
 import { applySave, loadFromString, saveToString, type SaveData } from '../src/engine/saveSystem';
 
@@ -761,6 +761,15 @@ describe('§30-18 玩家可以完成首章全部流程', () => {
 });
 
 describe('§31 地面通行性只排除真正的障碍', () => {
+  it('uses the visible plaza surface at feet, including the diagonal edge and the lower tread', () => {
+    const { x, z } = landmark('plaza');
+    const base = heightAt(x, z);
+    expect(walkSurfaceAt(x, z + 6)).toBeCloseTo(base + 0.40, 5);
+    expect(walkSurfaceAt(x + 4.55, z + 4.55)).toBeCloseTo(base + 0.36, 5);
+    expect(walkSurfaceAt(x + 7.5, z)).toBeCloseTo(Math.max(base + 0.20, heightAt(x + 7.5, z)), 5);
+    expect(walkSurfaceAt(x + 15, z)).toBe(heightAt(x + 15, z));
+  });
+
   it('灵泉洞的岩壁只阻挡洞外那一圈，远离灵泉的地面处处可走', () => {
     const a = landmark('springAltar');
     // 泉池高台

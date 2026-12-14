@@ -1,0 +1,20 @@
+player.glb 798e7f5e58252a38b51ac00d184771f52a7e3f1e4bccb2f66139d8018d43d01c 399 keys
+idle minimum boot y mm -0.0 minimum signed wrist separation x mm 419.52
+walk minimum boot y mm 0.01 minimum signed wrist separation x mm 422.94
+run minimum boot y mm 0.07 minimum signed wrist separation x mm 426.79
+turn_stop minimum boot y mm -0.0 minimum signed wrist separation x mm 422.94
+dodge minimum boot y mm -0.0 minimum signed wrist separation x mm 419.52
+moon_cast minimum boot y mm -0.0 minimum signed wrist separation x mm 344.9
+jade_cast minimum boot y mm -0.0 minimum signed wrist separation x mm 130.93
+reaction minimum boot y mm -0.0 minimum signed wrist separation x mm 419.52
+fall minimum boot y mm -0.0 minimum signed wrist separation x mm 419.52
+fangyuan.glb 01d4acb445978962b3fef0534901acca7df343e75fc29162693eb565b9064d30 399 keys
+idle minimum boot y mm -0.0 minimum signed wrist separation x mm 371.0
+walk minimum boot y mm 0.04 minimum signed wrist separation x mm 374.16
+run minimum boot y mm 0.0 minimum signed wrist separation x mm 377.7
+turn_stop minimum boot y mm -0.0 minimum signed wrist separation x mm 374.16
+dodge minimum boot y mm -0.0 minimum signed wrist separation x mm 371.0
+moon_cast minimum boot y mm -0.0 minimum signed wrist separation x mm 301.95
+jade_cast minimum boot y mm -0.0 minimum signed wrist separation x mm 103.94
+reaction minimum boot y mm -0.0 minimum signed wrist separation x mm 371.0
+fall minimum boot y mm -0.0 minimum signed wrist separation x mm 371.0

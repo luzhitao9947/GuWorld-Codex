@@ -21,7 +21,16 @@
       "status": "PARTIAL",
       "r2_change": "保留原源网格UV，接入官方CC0皮肤与独立拟合眉毛；修复根变换重复烘焙，调整下颌与眼睑静态形态。",
       "r2_retest": "R2仍可见过尖下颌、僵硬注视、低分辨率面部细节；当前无面部绑定与眨眼，人物美术未通过。",
-      "r2_report": "docs/art-recovery/RECOVERY_REPORT_ZH.md"
+      "r2_report": "docs/art-recovery/RECOVERY_REPORT_ZH.md",
+      "r3_change": "调整 MPFB2 形变、下颌与喉颈边界、眉毛拟合、眼睑静止覆盖、角膜法线与眼球注视。合批保留相对变形与原始 UV。",
+      "r3_retest": "五个视角、两种游戏光照、眨眼与 GLB 回读已检查。尖颏及瞪视缓解，仍共用底网、漫反射皮肤及表情逻辑，年龄、个性与微表情不足。",
+      "r3_evidence": [
+        "ArtQA/candidate/run-FVgRF7/player/front.png",
+        "ArtQA/candidate/run-FVgRF7/fangyuan/threeQuarter.png",
+        "ArtQA/candidate/run-E0ujj7/A04.png",
+        "ArtQA/candidate/run-E0ujj7/A04-fangyuan-night.png"
+      ],
+      "r3_report": "docs/art-recovery/R3_DESKTOP_ZH.md"
     },
     {
       "id": "CHAR-02",
@@ -43,7 +52,15 @@
       "status": "PARTIAL",
       "r2_change": "降低发丝法线尺度与反差，增加沿真实头皮边界的短发际线；独立眉毛避免丢失材质。",
       "r2_retest": "发壳、束发形状及肩袖刚性接缝仍明显；GLB导出不会补齐连续衣体和动态发束。",
-      "r2_report": "docs/art-recovery/RECOVERY_REPORT_ZH.md"
+      "r2_report": "docs/art-recovery/RECOVERY_REPORT_ZH.md",
+      "r3_change": "头皮绕开耳轮并增加发片，衣体和袖窿共享边界，肘部、手腕、下摆使用混合权重。",
+      "r3_retest": "耳上黑块和明显白边穿插减轻。侧面发片分束边界、后颈折角、领口硬边及腰带拉扯仍可见。",
+      "r3_evidence": [
+        "ArtQA/candidate/run-FVgRF7/player/profile.png",
+        "ArtQA/candidate/run-FVgRF7/fangyuan/bodyBack.png",
+        "ArtQA/candidate/run-E0ujj7/A06.png"
+      ],
+      "r3_report": "docs/art-recovery/R3_DESKTOP_ZH.md"
     },
     {
       "id": "ANIM-01",
@@ -65,7 +82,17 @@
       "status": "FAIL",
       "r2_change": "修复根局部空间的蒙皮烘焙；将既有程序动作采样为idle、walk、moon_cast并回读检查。",
       "r2_retest": "动作数据确实驱动导入骨架；高质量走跑、足底接触、完整战斗及连续衣服权重仍未通过。",
-      "r2_report": "docs/art-recovery/RECOVERY_REPORT_ZH.md"
+      "r2_report": "docs/art-recovery/RECOVERY_REPORT_ZH.md",
+      "r3_change": "重新拟合手形，步幅与移动距离关联，计算鞋底接触，修正闪避、受击肩部转向和倒地支撑。",
+      "r3_retest": "第三人称与 GLB 连续帧已复看。平地鞋底下穿复测消除到毫米精度内，仍有落地时轻微离地，膝部与衣摆碰撞、动作循环和倒地惯性不充分。死亡弹窗挡住实机落地。",
+      "r3_evidence": [
+        "ArtQA/candidate/run-E0ujj7/A08",
+        "ArtQA/candidate/run-E0ujj7/A09",
+        "ArtQA/candidate/run-E0ujj7/fall",
+        "ArtQA/candidate/run-FVgRF7/player/motion_fall_14.png",
+        "ArtQA/recovery-r3g/pose-audit.log"
+      ],
+      "r3_report": "docs/art-recovery/R3_DESKTOP_ZH.md"
     },
     {
       "id": "ENV-01",
@@ -87,7 +114,15 @@
       "status": "FAIL",
       "r2_change": "将线性HDR后的显示空间减常量对比度改为基于线性亮度的比例调整，避免暗部直接裁黑。",
       "r2_retest": "同机位人物画面已捕获；整套环境A11–A13、材质分层与黄金场景尚未重新完整验收。",
-      "r2_report": "docs/art-recovery/RECOVERY_REPORT_ZH.md"
+      "r2_report": "docs/art-recovery/RECOVERY_REPORT_ZH.md",
+      "r3_change": "前广场台面与角色、镜头和部分特效共用落脚面。学堂 NPC 移到台阶两侧，镜头复查栏杆。",
+      "r3_retest": "同世界机位复拍显示双脚已离开石板内部，背光下寨门与服装细节丢失，学堂附近仍有近距离镜头遮挡。",
+      "r3_evidence": [
+        "ArtQA/candidate/run-E0ujj7/A02-fixed.png",
+        "ArtQA/candidate/run-E0ujj7/A03.png",
+        "ArtQA/candidate/run-E0ujj7/A12.png"
+      ],
+      "r3_report": "docs/art-recovery/R3_DESKTOP_ZH.md"
     },
     {
       "id": "VFX-01",
@@ -109,7 +144,17 @@
       "status": "PARTIAL",
       "r2_change": "移除月刃额外0.75m显示位移；收束拖尾、替换通用圆环；移除玉皮线框球，补特效实例释放。",
       "r2_retest": "本轮记录真实投射物与状态生命周期关键帧，稀疏玉皮关键帧不等于30秒连续视频；材质命中分支和艺术审查仍待完成。",
-      "r2_report": "docs/art-recovery/RECOVERY_REPORT_ZH.md"
+      "r2_report": "docs/art-recovery/RECOVERY_REPORT_ZH.md",
+      "r3_change": "月刃保留投射物位置，调整可读轮廓、跟随镜头和预热。玉皮局部材质按命中方向作出反应。",
+      "r3_retest": "A15 与 A16 记录了出手、命中、状态结束，日夜侧面可见羽化与色差。月刃侧视薄，玉皮色层偏均匀，艺术验收未通过。",
+      "r3_evidence": [
+        "ArtQA/candidate/run-E0ujj7/A15",
+        "ArtQA/candidate/run-E0ujj7/moon-night",
+        "ArtQA/candidate/run-E0ujj7/A16",
+        "ArtQA/candidate/run-E0ujj7/jade-day",
+        "ArtQA/candidate/run-E0ujj7/jade-night"
+      ],
+      "r3_report": "docs/art-recovery/R3_DESKTOP_ZH.md"
     },
     {
       "id": "GOLD-01",
@@ -127,7 +172,15 @@
       "change": "固定 A01–A17 与方源近景补充用例。",
       "retest": "当前是返工过程证据。正式黄金场景艺术审批未执行。",
       "status": "FAIL",
-      "r2_report": "docs/art-recovery/RECOVERY_REPORT_ZH.md"
+      "r2_report": "docs/art-recovery/RECOVERY_REPORT_ZH.md",
+      "r3_change": "打包桌面版复验真实按键和存档。固定种子、逻辑任务、构建指纹及 CPU/GPU 时间口径。",
+      "r3_retest": "仍有两项 P0 与四项 P1。已有场景和诊断的持续数据不能证明全场景稳定 60 FPS。",
+      "r3_evidence": [
+        "ArtQA/candidate/run-E0ujj7/gate.json",
+        "ArtQA/recovery-r3g/desktop/desktop_report.json",
+        "ArtQA/recovery-r3g/timings.csv"
+      ],
+      "r3_report": "docs/art-recovery/R3_DESKTOP_ZH.md"
     }
   ]
 }

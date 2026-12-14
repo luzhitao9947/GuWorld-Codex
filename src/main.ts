@@ -14,8 +14,9 @@ import { canStrike, dist2 } from './engine/combat';
 import { GameEngine, PLAYER_ID } from './engine/gameEngine';
 import * as act from './engine/playerActions';
 import { engineFromSave, saveToString } from './engine/saveSystem';
-import { LANDMARKS, heightAt, landmark } from './engine/terrain';
+import { LANDMARKS, heightAt, walkSurfaceAt, landmark } from './engine/terrain';
 import { SoundEngine } from './render/audio';
+import { artPerformance } from './render/artPerformance';
 import { WorldScene } from './render/worldScene';
 import { scheduleInkMapPrime } from './ui/inkMap';
 import { UiController, type InteractPrompt, type PanelTab } from './ui/uiController';
@@ -110,8 +111,8 @@ class GuWorldApp {
 
   // ------------------------------------------------------------------ Game lifecycle
 
-  private startNewGame(opts: { name: string; appearance: Appearance; aptitudeGrade: AptitudeGrade; aptitudePercent: number }): void {
-    this.engine = new GameEngine((Date.now() & 0xffffff) || 20261208);
+  private startNewGame(opts: { name: string; appearance: Appearance; aptitudeGrade: AptitudeGrade; aptitudePercent: number; seed?: number }): void {
+    this.engine = new GameEngine(opts.seed ?? ((Date.now() & 0xffffff) || 20261208));
     this.engine.newGame({
       seed: this.engine.seed,
       name: opts.name,
@@ -574,6 +575,16 @@ class GuWorldApp {
   // ------------------------------------------------------------------ Frame loop
 
   private loop(now: number): void {
+    if (!artPerformance?.active) return this.runFrame(now);
+    artPerformance.begin();
+    try {
+      this.runFrame(now);
+    } finally {
+      artPerformance.end(this.world.renderer);
+    }
+  }
+
+  private runFrame(now: number): void {
     const rawDt = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000));
     this.lastTime = now;
 
@@ -610,10 +621,13 @@ class GuWorldApp {
     }
 
     const events = this.advance(rawDt);
+    artPerformance?.mark('simulation');
 
     const fb = this.world.renderFrame(this.engine, rawDt, events, this.lockTargetId);
     if (fb.hitstop > 0) this.hitstopTimer = fb.hitstop;
+    artPerformance?.mark('render');
     this.ui.tick(rawDt, this.currentPrompt, this.lockTargetId);
+    artPerformance?.mark('ui');
 
     requestAnimationFrame((t) => this.loop(t));
   }
@@ -639,6 +653,7 @@ class GuWorldApp {
       ui: this.ui,
       startQuickPlay: (apt: AptitudeGrade = 'A') => {
         this.startNewGame({
+          seed: 20261208,
           name: '古月墨',
           aptitudeGrade: apt,
           aptitudePercent: apt === 'A' ? 90 : apt === 'B' ? 70 : apt === 'C' ? 50 : 30,
@@ -697,7 +712,8 @@ class GuWorldApp {
         this.debugMove = x === 0 && z === 0 ? null : { x, z };
       },
       act,
-      heightAt,
+      heightAt: walkSurfaceAt,
+      terrainHeightAt: heightAt,
       metrics: () => this.world.metrics,
     };
     (window as unknown as Record<string, unknown>).__GUWORLD__ = api;

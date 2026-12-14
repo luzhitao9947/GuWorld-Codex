@@ -1,7 +1,5 @@
 // src/render/humanoid.ts
-// High-craft articulated Gu Master humanoid rig with fluid critically-damped spring pose blending:
-//   - 8-panel pleated Hanfu lower skirt + 2-segment chained secondary cloth physics (ribbons, coat tail, long hair)
-//   - Stride-locked locomotion with real ankle toe-off / heel-strike & turning bank (zero foot sliding)
+// Gu Master rig with a continuous weighted jacket, secondary cloth chains and terrain-aware ankle targets.
 //   - 3-hit flowing martial melee combo (Right Palm Thrust -> Left Backhand Sweep -> Spinning Slash)
 //     with kinetic hip->torso->shoulder->arm chain + a hand-following motion trail sampled from the real hand path
 //   - Bespoke Gu casting choreography (Moonlight sword-finger flick, Jade Skin guard burst,
@@ -10,10 +8,13 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { Appearance } from '../engine/character';
-import type { CombatState } from '../engine/combat';
+import type { ActiveEffect, CombatEvent, CombatState } from '../engine/combat';
 import type { HumanPose } from '../engine/humanPhysics';
 import { makeEar, makePortrait } from './humanPortrait';
 import { makeFittedPortrait } from './fittedPortrait';
+import { dressHair, dressTail } from './portraitHair';
+import { makeFittedHand, makeRobeJacket, makeRobeSkirt } from './robeJacket';
+import { animateLegs, ankleHeight, planStep, settleFall, sole as soleDimensions } from './legMotion';
 import { markOverlay } from './layers';
 import { MotionTrail } from './motionTrail';
 import { applySurfaceAttribute, bakeRigidSkinned } from './rigidSkin';
@@ -23,12 +24,15 @@ export interface HumanoidAnimInput {
   dt: number;
   speed: number;
   turnRate: number;
+  groundHeight?: (x: number, z: number) => number;
   combatState: CombatState;
   stateTimer: number;
   actionLabel: string;
   hitFlash: number;
   alive: boolean;
   jadeSkin: boolean;
+  guard?: ActiveEffect;
+  guardHit?: Extract<CombatEvent, { type: 'hit' }>;
   strengthBuff: boolean;
   stealth: boolean;
   hasMoonBrand: boolean;
@@ -53,8 +57,8 @@ void main() {
   float r = length(c) * 2.0;
   float a = atan(c.y, c.x);
   // Feathered luminous band + a fine outer ring, broken into rune-like ticks that breathe
-  float band = smoothstep(0.74, 0.86, r) * smoothstep(0.99, 0.9, r);
-  float ring = exp(-pow((r - 0.94) / 0.028, 2.0));
+  float band = smoothstep(0.74, 0.86, r) * (1.0 - smoothstep(0.9, 0.99, r));
+  float ring = exp(-pow(abs(r - 0.94) / 0.028, 2.0));
   float ticks = 0.58 + 0.42 * pow(0.5 + 0.5 * sin(a * 12.0), 3.0);
   float pulse = 0.85 + 0.15 * sin(uTime * 4.0);
   float glow = (band * 0.5 * ticks + ring * 0.95) * pulse * uOpacity;
@@ -292,7 +296,7 @@ function sleeveGeometry(top: number, bottom: number, length: number): THREE.Buff
   return geo;
 }
 
-export function buildHumanoid(app: Appearance, label: string, texLib: TextureLibrary, closeUp = false, outfit: 'robe' | 'practice' = 'robe'): HumanoidRig {
+export function buildHumanoid(app: Appearance, label: string, texLib: TextureLibrary, closeUp = false, outfit: 'robe' | 'practice' = 'robe', identity = 'player'): HumanoidRig {
   const root = new THREE.Group();
   const practice = outfit === 'practice';
   const hScale = app.height / 1.72;
@@ -330,9 +334,10 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
     metalness: 0.02,
   });
   const skinMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(app.skin), roughness: 0.6, metalness: 0.02 });
+  skinMat.userData.skin = true;
   // Hair is dark and satin rather than glossy: a shinier black mirrors the sky and reads as grey. The data
   // colour is a near-black dye, lifted here so that sunlit hair still shows form.
-  const hairMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(app.hair).multiplyScalar(1.55), roughness: 0.59, metalness: 0 });
+  const hairMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(app.hair).multiplyScalar(1.24), roughness: closeUp ? 0.82 : 0.59, metalness: 0 });
   // Flags the parts that take the strand normal map in the skin shader
   hairMat.userData.hair = true;
   // The cord that binds the topknot and the ponytail: one warm note against the hair
@@ -360,33 +365,55 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
   pelvis.add(hipMesh);
 
   // Broad silk waist sash (腰封) + carved jade clasp + twin 2-segment flowing ribbons
-  const sash = new THREE.Mesh(new THREE.CylinderGeometry(0.162, 0.168, 0.145, 16), sashMat);
-  sash.scale.set(1.14, 1, 0.84);
-  sash.position.y = 0.075;
+  const sashGeo = new THREE.LatheGeometry([
+    [0.156, 0.006], [0.177, 0.006], [0.179, 0.012], [0.176, 0.022],
+    [0.177, 0.038], [0.174, 0.043], [0.176, 0.052], [0.170, 0.079],
+    [0.167, 0.084], [0.171, 0.094], [0.167, 0.124], [0.165, 0.130],
+    [0.168, 0.135], [0.166, 0.141], [0.143, 0.141],
+  ].map(([radius, y]) => new THREE.Vector2(radius, y)), 48);
+  const sashPos = sashGeo.getAttribute('position');
+  const sashShade = new Float32Array(sashPos.count);
+  for (let i = 0; i < sashPos.count; i++) {
+    const angle = Math.atan2(sashPos.getX(i), sashPos.getZ(i));
+    const height = sashPos.getY(i);
+    sashPos.setY(i, height + Math.sin(angle * 2 + 1.4 + height * 23) * 0.004);
+    const edge = height < 0.016 || height > 0.133;
+    sashShade[i] = edge ? 1.45 : 0.89 + 0.12 * Math.cos(2 * angle + height * 104);
+  }
+  sashGeo.computeVertexNormals();
+  sashGeo.setAttribute('color', new THREE.BufferAttribute(sashShade, 1));
+  const sash = new THREE.Mesh(sashGeo, sashMat);
+  sash.scale.set(1.14, 1, 0.955);
   pelvis.add(sash);
 
-  const claspBand = new THREE.Mesh(new RoundedBoxGeometry(0.023, 0.137, 0.008, 2, 0.003), trimMat);
-  claspBand.position.set(0.012, 0.075, 0.148);
-  const buckle = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.0085, 8, 22), jadeMat);
-  buckle.position.set(0.012, 0.078, 0.157);
-  pelvis.add(claspBand, buckle);
+  const claspMat = new THREE.MeshStandardMaterial({ color: 0x947a53, metalness: 0.69, roughness: 0.43 });
+  const claspBand = new THREE.Mesh(new RoundedBoxGeometry(0.080, 0.054, 0.012, 3, 0.005), claspMat);
+  claspBand.position.set(0.012, 0.075, 0.168);
+  const buckle = new THREE.Mesh(new THREE.TorusGeometry(0.020, 0.0055, 10, 32), jadeMat);
+  buckle.position.set(0.012, 0.075, 0.177);
+  const claspPin = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.007, 0.029, 12), claspMat);
+  claspPin.rotation.x = Math.PI / 2;
+  claspPin.position.set(0.012, 0.075, 0.173);
+  pelvis.add(claspBand, buckle, claspPin);
 
-  const ribL = makeClothChain(0.048, practice ? 0.10 : 0.25, practice ? 0.08 : 0.24, 0.012, sashMat, trimMat);
-  ribL.upper.position.set(-0.072, 0.02, 0.142);
-  const ribR = makeClothChain(0.044, practice ? 0.08 : 0.21, practice ? 0.06 : 0.2, 0.012, trimMat);
-  ribR.upper.position.set(0.064, 0.02, 0.142);
+  const tieMat = sashMat.clone();
+  tieMat.color.lerp(trimMat.color, 0.17);
+  const ribL = makeClothChain(0.035, practice ? 0.10 : 0.19, practice ? 0.08 : 0.17, 0.009, tieMat, claspMat);
+  ribL.upper.position.set(-0.066, 0.02, closeUp ? 0.166 : 0.142);
+  const ribR = makeClothChain(0.027, practice ? 0.08 : 0.13, practice ? 0.06 : 0.12, 0.008, tieMat);
+  ribR.upper.position.set(-0.045, 0.02, closeUp ? 0.169 : 0.142);
   // The sash is tied behind: a knot there, with two ends hanging free over the robe's tail
   const sashKnot = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.05, 0.03), sashMat);
   sashKnot.position.set(0, 0.062, -0.15);
-  const sashEndL = makeClothChain(0.046, practice ? 0.09 : 0.2, practice ? 0.07 : 0.19, 0.011, sashMat, trimMat);
+  const sashEndL = makeClothChain(0.036, practice ? 0.09 : 0.2, practice ? 0.07 : 0.19, 0.011, sashMat, tieMat);
   sashEndL.upper.position.set(-0.022, 0.04, -0.166);
-  const sashEndR = makeClothChain(0.04, practice ? 0.075 : 0.17, practice ? 0.052 : 0.16, 0.011, trimMat);
+  const sashEndR = makeClothChain(0.031, practice ? 0.075 : 0.17, practice ? 0.052 : 0.16, 0.011, tieMat);
   sashEndR.upper.position.set(0.026, 0.04, -0.166);
   pelvis.add(ribL.upper, ribR.upper, sashKnot, sashEndL.upper, sashEndR.upper);
 
   // Thin overlapping cloth leaves fold across their width. The front opening exposes separate trouser legs.
   const skirtPanels: { pivot: THREE.Group; angle: number }[] = [];
-  const panels = practice ? 12 : 10;
+  const panels = practice ? 12 : closeUp ? 0 : 10;
   const facingMat = outerMat.clone();
   facingMat.color.lerp(innerMat.color, 0.20);
   for (let i = 1; i < panels; i++) {
@@ -436,7 +463,7 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
   spine.position.y = 0.12;
   pelvis.add(spine);
 
-  const chestW = app.feminine ? 0.162 : 0.195;
+  const chestW = app.feminine ? 0.162 : closeUp ? (identity === 'fangyuan' ? 0.169 : 0.179) : 0.195;
   // The robe's upper body turned on a lathe: waist, chest, and a shoulder that rolls in toward the neck
   const torsoProfile = [
     [0.146, 0],
@@ -448,23 +475,44 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
     [0.1, 0.455],
     [0.062, 0.465],
   ].map(([radius, y]) => new THREE.Vector2(radius, y));
-  const chest = new THREE.Mesh(new THREE.LatheGeometry(torsoProfile, 28), outerMat);
-  chest.scale.set(1.1, 1, 0.72);
-  chest.castShadow = true;
-  spine.add(chest);
+  if (!closeUp) {
+    const chest = new THREE.Mesh(new THREE.LatheGeometry(torsoProfile, 28), outerMat);
+    chest.scale.set(1.1, 1, 0.72);
+    chest.castShadow = true;
+    spine.add(chest);
+  }
 
   const lining = innerMat.clone();
   lining.color.lerp(new THREE.Color(0x75634d), 0.72);
   const collarFacing = outerMat.clone();
   collarFacing.color.lerp(lining.color, 0.17);
   const collarBand = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.057, 0.076, 0.042, 28, 1, true, 0.77, Math.PI * 2 - 1.54),
+    new THREE.CylinderGeometry(0.059, 0.078, 0.048, 36, 1, true, closeUp ? 0.68 : 0.55, Math.PI * 2 - (closeUp ? 1.36 : 1.10)),
     collarFacing,
   );
-  collarBand.scale.set(1.08, 1, 0.97);
-  collarBand.position.set(0, 0.468, -0.002);
+  collarBand.scale.set(1.08, 1, closeUp ? 1.12 : 0.97);
+  collarBand.position.set(0, 0.468, closeUp ? -0.016 : -0.002);
   collarBand.castShadow = true;
   spine.add(collarBand);
+  if (closeUp) {
+    const underCloth = collarFacing.clone();
+    underCloth.color.lerp(outerMat.color, 0.57);
+    const folded = new THREE.LatheGeometry([
+      new THREE.Vector2(0.036, 0.471), new THREE.Vector2(0.055, 0.481),
+      new THREE.Vector2(0.057, 0.481), new THREE.Vector2(0.059, 0.476),
+      new THREE.Vector2(0.073, 0.448), new THREE.Vector2(0.079, 0.428),
+    ].reverse(), 48);
+    const collarPos = folded.getAttribute('position');
+    for (let i = 0; i < collarPos.count; i++) {
+      const front = THREE.MathUtils.smoothstep(collarPos.getZ(i), 0, 0.065);
+      collarPos.setY(i, collarPos.getY(i) - front * (0.014 + 0.006 * Math.sin(collarPos.getX(i) * 62)));
+    }
+    folded.computeVertexNormals();
+    const underCollar = new THREE.Mesh(folded, underCloth);
+    underCollar.scale.set(0.96, 1, 0.97);
+    underCollar.position.z = -0.016;
+    spine.add(underCollar);
+  }
 
   const shoulderRadius = chestW * 1.08;
   const torsoDepth = (x: number, y: number): number => {
@@ -477,7 +525,7 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
       z = 0.72 * Math.sqrt(Math.max(0, radius * radius - (x / 1.1) ** 2));
       break;
     }
-    if (y >= 0.405) {
+    if (!closeUp && y >= 0.405) {
       const shoulder = shoulderRadius ** 2 - (x / 1.07) ** 2 - ((y - 0.405) / 0.26) ** 2;
       z = Math.max(z, 0.657 * Math.sqrt(Math.max(0, shoulder)));
     }
@@ -488,10 +536,11 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
   const lapel = (points: readonly [number, number, number][], upper: boolean): void => {
     const path = new THREE.CatmullRomCurve3(points.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
     const strip = (edge: boolean): void => {
-      const across = edge ? 2 : 6;
-      const rows = closeUp ? 30 : 20;
+      const across = edge ? 2 : closeUp ? 14 : 6;
+      const rows = closeUp ? (upper ? 132 : 58) : 20;
       const geo = new THREE.PlaneGeometry(1, 1, across, rows);
       const pos = geo.getAttribute('position') as THREE.BufferAttribute;
+      const tint = new Float32Array(pos.count);
       for (let row = 0; row <= rows; row++) {
         const along = row / rows;
         const t = along * (edge ? (upper ? 0.53 : 0.83) : 1);
@@ -506,11 +555,21 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
           const u = edge ? edgeOffset : 2 * cross - 1;
           const x = centre.x + perpendicular.x * u * width;
           const y = centre.y + perpendicular.y * u * width;
-          const fold = 0.004 * (1 - u * u);
-          const lift = upper ? 0.006 : 0.0015;
-          pos.setXYZ(row * (across + 1) + col, x, y, Math.max(centre.z, torsoDepth(x, y)) + lift + fold + (edge ? 0.001 : 0));
+          const bias = Math.sin(t * (upper ? 108 : 47) + 5.8 * Math.abs(u));
+          const fold = (0.004 + (closeUp ? 0.00035 * bias : 0)) * (1 - u * u);
+          const lift = upper ? 0.004 : 0.0015;
+          const seam = THREE.MathUtils.smoothstep(y, 0.413, 0.465);
+          let surface = THREE.MathUtils.lerp(torsoDepth(x, y), centre.z, seam);
+          if (closeUp) {
+            const overlap = THREE.MathUtils.smoothstep(y, 0.42, 0.46);
+            surface = Math.max(surface, torsoDepth(x, y) + 0.002, overlap * (0.047 - 0.4 * Math.abs(x)));
+          }
+          pos.setXYZ(row * (across + 1) + col, x, y, surface + lift + fold + (edge ? 0.0017 : 0));
+          const groove = Math.exp(-(((Math.abs(u) - 0.70) / 0.078) ** 2));
+          tint[row * (across + 1) + col] = edge ? 0.85 : 1.03 - 0.30 * groove - 0.31 * u * u + 0.085 * bias;
         }
       }
+      if (closeUp) geo.setAttribute('color', new THREE.BufferAttribute(tint, 1));
       geo.computeVertexNormals();
       const mesh = new THREE.Mesh(geo, edge ? lining : collarFacing);
       mesh.castShadow = !edge;
@@ -520,21 +579,23 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
     strip(true);
   };
   lapel([
-    [-0.046, 0.477, 0.038], [-0.057, 0.446, 0.079], [-0.047, 0.409, 0.127],
-    [-0.021, 0.365, 0.133], [0.010, 0.332, 0.129], [0.022, 0.316, 0.127],
+    [-0.044, 0.491, 0.030], [-0.049, 0.446, 0.075], [-0.047, 0.409, 0.122],
+    [-0.021, 0.365, 0.133], [0.001, 0.337, 0.129],
   ], false);
   lapel([
-    [0.046, 0.477, 0.038], [0.057, 0.449, 0.077], [0.048, 0.412, 0.125],
+    [0.044, 0.491, 0.030], [0.049, 0.449, 0.074], [0.048, 0.412, 0.121],
     [0.025, 0.368, 0.132], [-0.020, 0.310, 0.130], [-0.066, 0.239, 0.114],
     [-0.100, 0.142, 0.088], [-0.116, 0.012, 0.071],
   ], true);
 
   // Rounded tailored shoulder drape
-  const mantle = new THREE.Mesh(new THREE.SphereGeometry(shoulderRadius, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), outerMat);
-  mantle.scale.set(1.07, 0.26, 0.657);
-  mantle.position.y = 0.405;
-  mantle.castShadow = true;
-  spine.add(mantle);
+  if (!closeUp) {
+    const mantle = new THREE.Mesh(new THREE.SphereGeometry(shoulderRadius, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), outerMat);
+    mantle.scale.set(1.07, 0.26, 0.657);
+    mantle.position.y = 0.405;
+    mantle.castShadow = true;
+    spine.add(mantle);
+  }
 
   // ------------------------------------------------------------------ Neck, Head & 2-Segment Flowing Hair
   const neck = new THREE.Group();
@@ -549,13 +610,17 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
   }
 
   const head = new THREE.Group();
-  head.position.y = 0.19;
+  head.position.y = closeUp ? 0.176 : 0.19;
   neck.add(head);
 
-  const fitted = closeUp ? makeFittedPortrait(app, label) : null;
+  const isFang = identity === 'fangyuan';
+  const fitted = closeUp ? makeFittedPortrait(app, label, isFang) : null;
   const headMesh = fitted?.head ?? makePortrait(app, label, closeUp);
   head.add(headMesh);
-  if (fitted) head.add(...fitted.eyes, fitted.brows);
+  if (fitted) {
+    head.add(...fitted.pivots, fitted.brows);
+    fitted.bindNeck(head, neck);
+  }
   else head.add(makeEar(-1, skinMat), makeEar(1, skinMat));
   if (fitted?.hairline) head.add(fitted.hairline);
 
@@ -573,11 +638,13 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
   }
 
   const hairChains: ClothChain[] = [];
+  let combedHair: THREE.Mesh | undefined;
   if (app.hairStyle !== 'bald') {
     if (fitted?.scalp) {
       const hair = new THREE.Mesh(hairPart(fitted.scalp, 102, 0.58, 0.19, 0.04), hairMat);
       hair.castShadow = true;
       head.add(hair);
+      combedHair = dressHair(head, hair, cordMat, isFang, app.hairStyle !== 'looseLong');
     } else {
     // The cap stops above the nape and the brow, leaving the face and the neck clear of it. It is fine enough
     // to carry the strands
@@ -617,21 +684,21 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
     }
     }
 
-    if (app.hairStyle === 'topknot' || app.hairStyle === 'topknotLong' || app.hairStyle === 'topknotPin' || app.hairStyle === 'bun') {
+    if (!fitted && (app.hairStyle === 'topknot' || app.hairStyle === 'topknotLong' || app.hairStyle === 'topknotPin' || app.hairStyle === 'bun')) {
       // Hair drawn up from the crown into a small knot: a low cone rises out of the cap, a cord binds its
       // root, and the knot stands on that. A ball set straight on the head reads as a hat.
       const big = app.hairStyle === 'bun';
       const knotR = big ? 0.048 : 0.033;
-      const pull = new THREE.Mesh(hairPart(new THREE.CylinderGeometry(knotR * 1.08, fitted ? 0.044 : 0.09, 0.052, 48, 3, true), 48, fitted ? 0.24 : 0.4, 0.052, 0.16), hairMat);
-      pull.position.set(0, fitted ? 0.124 : 0.122, fitted ? -0.002 : -0.02);
+      const pull = new THREE.Mesh(hairPart(new THREE.CylinderGeometry(knotR * 1.08, 0.09, 0.052, 48, 3, true), 48, 0.4, 0.052, 0.16), hairMat);
+      pull.position.set(0, 0.122, -0.02);
       pull.castShadow = true;
       const knotY = 0.15 + knotR * (big ? 0.9 : 1.25);
       const knot = new THREE.Mesh(hairPart(new THREE.SphereGeometry(knotR, 24, 16), 24, 0.2, 0.1), hairMat);
       knot.scale.set(0.95, big ? 1.1 : 1.4, 0.95);
-      knot.position.set(0, knotY, fitted ? -0.002 : -0.02);
+      knot.position.set(0, knotY, -0.02);
       knot.castShadow = true;
       const crown = new THREE.Mesh(new THREE.CylinderGeometry(knotR * 1.1, knotR * 1.02, 0.026, 20, 1, true), big ? trimMat : cordMat);
-      crown.position.set(0, 0.154, fitted ? -0.002 : -0.02);
+      crown.position.set(0, 0.154, -0.02);
       head.add(pull, knot, crown);
       if (app.hairStyle === 'topknotPin') {
         const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.2, 6), jadeMat);
@@ -645,8 +712,8 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
       // A tail off the nape: hair gathered off the back of the skull, bound in a cord, then falling free in
       // two swinging sections that thin toward the tip and hang back in toward the spine
       const tied = app.hairStyle === 'topknotLong';
-      const gather = new THREE.Mesh(hairLock(tied ? 0.108 : 0.14, tied ? 0.068 : 0.09, 0.085, 0.7, 40), hairMat);
-      gather.position.set(0, 0.05, -0.112);
+      const gather = new THREE.Mesh(hairLock(fitted ? 0.080 : tied ? 0.108 : 0.14, fitted ? 0.049 : tied ? 0.068 : 0.09, 0.085, 0.7, 40), hairMat);
+      gather.position.set(0, 0.05, fitted ? -0.096 : -0.112);
       gather.rotation.x = 0.2;
       gather.castShadow = true;
       head.add(gather);
@@ -654,7 +721,7 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
       const tail: ClothChain = {
         upper: new THREE.Group(),
         lower: new THREE.Group(),
-        phase: Math.random() * 6.28,
+        phase: isFang ? 1.9 : 0.7,
         restLower: -0.3,
       };
       const upper = new THREE.Mesh(hairLock(tied ? 0.072 : 0.094, tied ? 0.058 : 0.066, 0.22, 0.9, 28), hairMat);
@@ -663,9 +730,14 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
       const lower = new THREE.Mesh(hairLock(tied ? 0.058 : 0.066, 0.02, 0.25, 0.62, 28), hairMat);
       lower.castShadow = true;
       tail.lower.add(lower);
+      if (fitted) {
+        upper.scale.set(0.7, 1, 0.7);
+        lower.scale.set(0.7, 1, 0.7);
+        dressTail(tail.upper, tail.lower, hairMat, isFang);
+      }
       tail.lower.position.y = -0.22;
       tail.upper.add(tail.lower);
-      tail.upper.position.set(0, -0.035, -0.129);
+      tail.upper.position.set(0, -0.035, fitted ? -0.111 : -0.129);
       tail.upper.rotation.x = 0.2;
       tail.lower.rotation.x = tail.restLower ?? 0;
       head.add(tail.upper);
@@ -675,7 +747,8 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
         const tie = new THREE.Mesh(new THREE.TorusGeometry(0.0365, 0.0062, 8, 24), cordMat);
         tie.scale.set(1, 0.62, 1);
         tie.rotation.x = Math.PI * 0.5 + 0.2;
-        tie.position.set(0, -0.033, -0.129);
+        tie.position.set(0, -0.033, fitted ? -0.111 : -0.129);
+        if (fitted) tie.scale.multiplyScalar(0.76);
         head.add(tie);
       }
     }
@@ -684,72 +757,75 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
   // ------------------------------------------------------------------ Arms + Wide Hanfu Sleeves + Martial Arc Ribbon
   const makeArm = (side: -1 | 1) => {
     const shoulder = new THREE.Group();
-    shoulder.position.set(side * (chestW * 0.92 + 0.03), 0.39, 0);
+    shoulder.position.set(side * (chestW * 0.92 + 0.03), closeUp ? 0.379 : 0.39, 0);
     spine.add(shoulder);
-
-    const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 12), outerMat);
-    deltoid.scale.set(1.05, 0.98, 0.93);
-    deltoid.position.set(-side * 0.01, -0.006, 0);
-    shoulder.add(deltoid);
-
-    const upper = new THREE.Mesh(sleeveGeometry(0.057, 0.063, 0.29), outerMat);
-    upper.position.y = -0.14;
-    upper.castShadow = true;
-    shoulder.add(upper);
 
     const elbow = new THREE.Group();
     elbow.position.y = -0.28;
     shoulder.add(elbow);
 
-    const sleeveEnd = practice ? 0.064 : 0.085;
-    const sleeve = new THREE.Mesh(sleeveGeometry(0.065, sleeveEnd, 0.28), outerMat);
-    sleeve.scale.set(0.91, 1, practice ? 1.06 : 1.17);
-    sleeve.position.set(0, -0.13, -0.018);
-    sleeve.castShadow = true;
-    elbow.add(sleeve);
-
-    const cuff = new THREE.Mesh(new THREE.CylinderGeometry(sleeveEnd + 0.002, sleeveEnd + 0.005, 0.022, 20), trimMat);
-    cuff.scale.copy(sleeve.scale);
-    cuff.position.set(0, -0.265, -0.018);
-    elbow.add(cuff);
+    if (!closeUp) {
+      const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 12), outerMat);
+      deltoid.scale.set(1.05, 0.98, 0.93);
+      deltoid.position.set(-side * 0.01, -0.006, 0);
+      const upper = new THREE.Mesh(sleeveGeometry(0.057, 0.063, 0.29), outerMat);
+      upper.position.y = -0.14;
+      shoulder.add(deltoid, upper);
+      const sleeveEnd = practice ? 0.064 : 0.085;
+      const sleeve = new THREE.Mesh(sleeveGeometry(0.065, sleeveEnd, 0.28), outerMat);
+      sleeve.scale.set(0.91, 1, practice ? 1.06 : 1.17);
+      sleeve.position.set(0, -0.13, -0.018);
+      const cuff = new THREE.Mesh(new THREE.CylinderGeometry(sleeveEnd + 0.002, sleeveEnd + 0.005, 0.022, 20), trimMat);
+      cuff.scale.copy(sleeve.scale);
+      cuff.position.set(0, -0.265, -0.018);
+      elbow.add(sleeve, cuff);
+    }
 
     // The sleeve's hanging pouch: cloth below the forearm that swings a beat behind the arm
     const drape = makeClothChain(0.076, 0.084, 0.073, 0.013, outerMat);
     drape.upper.position.set(0, -0.217, -0.062);
-    if (!practice) elbow.add(drape.upper);
+    if (!practice && !closeUp) elbow.add(drape.upper);
 
-    const hand = new THREE.Mesh(new RoundedBoxGeometry(0.04, 0.092, 0.058, 2, 0.012), skinMat);
-    hand.position.set(0, -0.31, 0.01);
-    hand.castShadow = true;
-    // The thumb gives the palm its facing: turned toward the body, pointing forward
-    const thumb = new THREE.Mesh(new THREE.BoxGeometry(0.017, 0.042, 0.021), skinMat);
-    thumb.position.set(-side * 0.026, -0.298, 0.022);
-    thumb.rotation.z = side * 0.55;
-    elbow.add(hand, thumb);
+    const wrist = new THREE.Group();
+    wrist.position.set(0, -0.249, 0);
+    elbow.add(wrist);
+    const fingers = fitted ? makeFittedHand(side, headMesh.material, wrist) : null;
+    const palm = fingers?.palm;
+    if (palm) {
+      wrist.add(palm);
+    } else {
+      const hand = new THREE.Mesh(new RoundedBoxGeometry(0.04, 0.092, 0.058, 2, 0.012), skinMat);
+      hand.position.set(0, -0.061, 0.01);
+      const thumb = new THREE.Mesh(new THREE.BoxGeometry(0.017, 0.042, 0.021), skinMat);
+      thumb.position.set(-side * 0.026, -0.049, 0.022);
+      thumb.rotation.z = side * 0.55;
+      wrist.add(hand, thumb);
+    }
 
     const palmGlow = new THREE.Mesh(
       new THREE.TorusGeometry(0.024, 0.005, 6, 14, Math.PI * 1.3),
       new THREE.MeshBasicMaterial({ color: 0x72ccff }),
     );
-    palmGlow.position.set(-side * 0.024, -0.31, 0.02);
+    palmGlow.position.set(-side * 0.024, -0.061, 0.02);
     palmGlow.rotation.y = side * Math.PI * 0.5;
     palmGlow.visible = false;
     markOverlay(palmGlow);
-    elbow.add(palmGlow);
+    wrist.add(palmGlow);
 
     // Joint-space anchor at the palm centre (survives the rigid-skin bake as a pure transform)
     const handAnchor = new THREE.Object3D();
-    handAnchor.position.copy(hand.position);
-    elbow.add(handAnchor);
+    handAnchor.position.set(0, -0.061, 0.01);
+    wrist.add(handAnchor);
 
-    return { shoulder, elbow, hand: handAnchor, palmGlow, drape };
+    return { shoulder, elbow, wrist, palm, fingers: fingers?.joints, hand: handAnchor, palmGlow, drape };
   };
 
   const armL = makeArm(-1);
   const armR = makeArm(1);
+  if (closeUp) spine.add(makeRobeJacket(spine, pelvis, [armL, armR], torsoProfile, outerMat, practice));
 
   // Hand-following motion trail: rebuilt each frame from the striking hand's real world-space path
-  const trail = new MotionTrail({ life: 0.3, seed: Math.random() * 8 });
+  const trail = new MotionTrail({ life: 0.16, seed: Math.random() * 8 });
   markOverlay(trail.mesh);
   root.add(trail.mesh);
 
@@ -791,21 +867,25 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
     ankle.position.y = -0.4;
     knee.add(ankle);
 
-    const footShape = new RoundedBoxGeometry(0.085, 0.052, 0.206, 3, 0.019);
+    const length = soleDimensions.toe - soleDimensions.heel;
+    const centre = (soleDimensions.toe + soleDimensions.heel) * 0.5;
+    const footShape = new RoundedBoxGeometry(0.096, 0.055, length - 0.005, 6, 0.025);
     const footPos = footShape.getAttribute('position') as THREE.BufferAttribute;
     for (let i = 0; i < footPos.count; i++) {
       const z = footPos.getZ(i);
       const heel = 1 - THREE.MathUtils.smoothstep(z, -0.10, 0.012);
       const toe = THREE.MathUtils.smoothstep(z, 0.03, 0.103);
       footPos.setX(i, footPos.getX(i) * (1 - 0.21 * heel - 0.08 * toe));
-      footPos.setY(i, footPos.getY(i) + 0.005 * toe);
+      const upper = THREE.MathUtils.smoothstep(footPos.getY(i), -0.022, 0.023);
+      const instep = 1 - THREE.MathUtils.smoothstep(z, -0.101, 0.049);
+      footPos.setY(i, footPos.getY(i) + upper * (0.045 * instep - 0.011 * toe) + 0.006 * toe);
     }
     footShape.computeVertexNormals();
     const foot = new THREE.Mesh(footShape, bootMat);
-    foot.position.set(0, -0.012, 0.048);
+    foot.position.set(0, -0.012, centre);
     foot.castShadow = true;
-    const sole = new THREE.Mesh(new RoundedBoxGeometry(0.086, 0.018, 0.21, 2, 0.008), soleMat);
-    sole.position.set(0, -0.04, 0.048);
+    const sole = new THREE.Mesh(new RoundedBoxGeometry(0.096, 0.018, length, 3, 0.008), soleMat);
+    sole.position.set(0, 0.009 - soleDimensions.depth, centre);
     sole.castShadow = true;
     ankle.add(foot, sole);
 
@@ -814,6 +894,7 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
 
   const legL = makeLeg(-1);
   const legR = makeLeg(1);
+  if (closeUp && !practice) pelvis.add(makeRobeSkirt(pelvis, legL.hip, legR.hip, outerMat));
 
   let nameplate = makeNameplateSprite(label);
   nameplate.position.set(0, 2.02, 0);
@@ -821,7 +902,7 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
   markOverlay(nameplate);
   root.add(nameplate);
 
-  // Ground-hugging rotating Qi/Jade aura ring beneath boots (keeps character silhouette 100% crisp & unobstructed!)
+  // The strength buff has a foot sigil. Defensive Gu affect exposed skin instead.
   const auraUniforms: Record<string, THREE.IUniform> = {
     uColor: { value: new THREE.Color(0x7ef0c8) },
     uOpacity: { value: 0 },
@@ -860,13 +941,16 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
     normalMap: clothNorm,
     normalScale: new THREE.Vector2(0.38, 0.38),
   });
-  applySurfaceAttribute(bodyMat, strandNormal(texLib));
+  const guardSurface = new THREE.Vector4(0, 0, 0, 0);
+  const guardTint = new THREE.Color();
+  applySurfaceAttribute(bodyMat, guardSurface, guardTint, strandNormal(texLib));
   const headSkinMat = headMesh.material;
-  applySurfaceAttribute(headSkinMat);
-  bakeRigidSkinned(
+  headSkinMat.userData.skin = true;
+  applySurfaceAttribute(headSkinMat, guardSurface, guardTint);
+  const baked = bakeRigidSkinned(
     root,
     [
-      { material: headSkinMat, test: (m) => m === headMesh },
+      { material: headSkinMat, test: (m) => m === headMesh || m === armL.palm || m === armR.palm },
       ...(fitted ? [{ material: fitted.eye, test: (m: THREE.Mesh) => fitted.eyes.some((eye) => eye === m) }] : []),
       {
         material: bodyMat,
@@ -876,13 +960,18 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
     ],
     new Set<THREE.Object3D>([nameplate, auraMesh, trail.mesh, armL.palmGlow, armR.palmGlow,
       ...(fitted ? [fitted.brows] : []),
+      ...(combedHair ? [combedHair] : []),
       ...(fitted?.hairline ? [fitted.hairline] : [])]),
   );
   flashMats.push(bodyMat, headSkinMat);
+  if (fitted) headSkinMat.color.setHex(0xffffff);
+  const expression = baked.meshes.find(mesh => mesh.material === headSkinMat)?.morphTargetInfluences;
 
   let time = 0;
   let stridePhase = 0;
   let deathRoll = 0;
+  let dodgeWeight = 0;
+  let fallHeight = 0, fallPitch = 0;
   let prevState: CombatState = 'idle';
   let comboIdx = 0;
   let smoothSpeed = 0;
@@ -923,17 +1012,61 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
     update(inp: HumanoidAnimInput): void {
       const dt = Math.min(0.05, inp.dt);
       time += dt;
+      if (fitted && expression) {
+        const focus = inp.combatState === 'windup' || inp.combatState === 'active';
+        const phase = (time + (isFang ? 0.14 : 0)) % (isFang ? 3.71 : 4.29);
+        const close = THREE.MathUtils.smoothstep(phase, 0.94, 1.025);
+        const open = THREE.MathUtils.smoothstep(phase, 1.063, 1.203);
+        const reflex = THREE.MathUtils.smoothstep(inp.hitFlash, 0.01, 0.13);
+        expression[0] = inp.alive ? Math.max(reflex, (close - open) * (focus ? 0.18 : 1)) : 1;
+        expression[1] = damp(expression[1], focus ? 0.83 : reflex * 0.85 + (isFang ? 0.25 : 0.04), 12, dt);
+        // Small fixations lead head turns. Eye pivots share the authored eyeball centres.
+        const drift = Math.sin(time * 2.67 + (isFang ? 3.1 : 0)) > 0.25 ? 0.064 : -0.034;
+        const yaw = THREE.MathUtils.clamp(inp.turnRate * 0.09, -0.21, 0.21) + (focus ? 0 : drift);
+        for (const pivot of fitted.pivots) {
+          pivot.rotation.y = damp(pivot.rotation.y, yaw - Math.sign(pivot.position.x) * 0.014, 19, dt);
+          pivot.rotation.x = damp(pivot.rotation.x, (isFang ? 0.03 : -0.012) + 0.019 * Math.sin(2.31 * time), 12, dt);
+        }
+      }
 
       if (!inp.alive || inp.combatState === 'dead') {
-        deathRoll = Math.min(1, deathRoll + dt * 4.2);
-        pelvis.position.y = damp(pelvis.position.y, 0.18, 9, dt);
-        dampRot(pelvis, -Math.PI * 0.48, 0, 0, 9, dt);
-        dampRot(armL.shoulder, -0.35, 0, 0.45, 8, dt);
-        dampRot(armR.shoulder, -0.45, 0, -0.45, 8, dt);
+        guardSurface.set(0, 0, 0, 0);
+        auraMesh.visible = false;
+        for (const material of flashMats) material.emissiveIntensity = 0;
+        if (!deathRoll) {
+          fallHeight = pelvis.position.y;
+          fallPitch = pelvis.rotation.x;
+        }
+        // Roll back about the supporting heels, then settle the shoulders and hands.
+        deathRoll = Math.min(1, deathRoll + dt / 0.72);
+        const roll = THREE.MathUtils.smoothstep(deathRoll, 0, 0.91);
+        const pitch = roll * Math.PI * 0.5;
+        pelvis.position.y = 0.151 + (fallHeight - 0.151) * Math.cos(pitch);
+        pelvis.position.z = -0.78 * Math.sin(pitch);
+        dampRot(pelvis, 0, 0, 0, 10, dt);
+        pelvis.rotation.x = fallPitch * (1 - roll) - pitch;
+        dampRot(spine, -0.035 * roll, 0, 0, 12, dt);
+        dampRot(head, 0.06, 0.21, 0, 9, dt);
+        const brace = Math.sin(Math.PI * roll);
+        dampRot(armL.shoulder, 0.14 - 0.39 * brace, 0, -0.61, 9, dt);
+        dampRot(armR.shoulder, 0.11 - 0.57 * brace, 0, 0.83, 9, dt);
+        dampRot(armL.elbow, -0.083 - 0.38 * brace, 0, 0, 10, dt);
+        dampRot(armR.elbow, -0.041 - 0.50 * brace, 0, 0, 10, dt);
+        for (const [side, leg] of [[-1, legL], [1, legR]] as const) {
+          dampRot(leg.hip, -0.11 - 0.35 * brace, 0, side * 0.09, 14, dt);
+          dampRot(leg.knee, 0.399 + 0.56 * brace, 0, 0, 14, dt);
+          dampRot(leg.ankle, 0.10, side * 0.24, 0, 11, dt);
+        }
+        settleFall(root, pelvis, [legL, legR], inp.groundHeight);
+        for (const tail of hairChains) {
+          dampRot(tail.upper, -0.08, 0, -0.92 * roll, 13, dt);
+          dampRot(tail.lower, 0, 0, -0.35 * roll, 11, dt);
+        }
         trail.reset();
         return;
       }
-      deathRoll = Math.max(0, deathRoll - dt * 6);
+      deathRoll = 0;
+      pelvis.position.z = 0;
 
       // Cycle 3-hit martial combo cleanly on each new windup
       if (inp.combatState === 'windup' && prevState !== 'windup') {
@@ -943,25 +1076,26 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
       prevState = inp.combatState;
 
       // Smooth velocity & turning bank
-      smoothSpeed = damp(smoothSpeed, inp.speed, 10, dt);
+      // Teleports and zone changes must not feed hundreds of metres per second into the gait.
+      const locomotionSpeed = inp.speed <= 12 ? inp.speed : 0;
+      smoothSpeed = damp(smoothSpeed, locomotionSpeed, 13, dt);
       smoothTurn = damp(smoothTurn, THREE.MathUtils.clamp(inp.turnRate, -4, 4), 10, dt);
 
       const moveW = THREE.MathUtils.clamp(smoothSpeed / 4.2, 0, 1.55);
       const sprintW = THREE.MathUtils.clamp((smoothSpeed - 4.4) / 2.6, 0, 1);
-      const strideLen = 1.56 * hScale;
-      if (smoothSpeed > 0.06) {
-        stridePhase += ((smoothSpeed * dt) / strideLen) * Math.PI * 2;
-      }
+      // Advance by distance actually covered. Increase stride with speed instead of cycling a walk faster.
+      const strideLen = hScale * (1.32 + 1.12 * THREE.MathUtils.smoothstep(smoothSpeed, 0.8, 4.2) + 0.79 * sprintW);
+      stridePhase = (stridePhase + (locomotionSpeed * dt) / strideLen) % 1;
 
-      const sSin = Math.sin(stridePhase);
-      const sCos = Math.cos(stridePhase);
+      const sSin = -Math.cos(stridePhase * Math.PI * 2);
+      const sCos = Math.sin(stridePhase * Math.PI * 2);
       const walkAmp = Math.min(1.05, moveW) * (0.64 + sprintW * 0.24);
 
       // Base locomotion target pose
-      const breath = Math.sin(time * 2.15) * 0.013;
-      const runBob = Math.abs(sSin) * (0.055 + sprintW * 0.03) * Math.min(1, moveW);
-      let pelY = 0.92 + breath + runBob;
-      let pelRx = moveW * (0.08 + sprintW * 0.1);
+      const breath = Math.sin(time * 2.15) * 0.004;
+      const runBob = (0.5 + 0.5 * Math.cos(4 * Math.PI * (stridePhase + 0.12))) * (0.024 + sprintW * 0.029);
+      let pelY = 0.922 + breath + (runBob - 0.078) * Math.min(1, moveW);
+      let pelRx = moveW * (0.045 + sprintW * 0.06);
       let pelRy = sSin * 0.08 * Math.min(1, moveW);
       let pelRz = -smoothTurn * 0.065 * Math.min(1, moveW);
 
@@ -972,14 +1106,15 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
       let hRx = Math.sin(time * 0.9) * 0.03;
       let hRy = THREE.MathUtils.clamp(smoothTurn * 0.16, -0.35, 0.35);
 
-      let lShRx = -sSin * walkAmp * 0.88;
+      const rest = closeUp ? 1 - THREE.MathUtils.clamp(moveW, 0, 1) : 0;
+      let lShRx = -sSin * walkAmp * 0.88 + rest * 0.113;
       let lShRy = 0;
-      let lShRz = 0.12 + moveW * 0.05;
-      let lElRx = -0.22 - Math.max(0, sSin) * walkAmp * 0.65 - sprintW * 0.45;
+      let lShRz = -0.073 - moveW * 0.035;
+      let lElRx = -0.22 - Math.max(0, sSin) * walkAmp * 0.65 - sprintW * 0.45 - rest * 0.102;
 
-      let rShRx = sSin * walkAmp * 0.88;
+      let rShRx = sSin * walkAmp * 0.88 + rest * 0.048;
       let rShRy = 0;
-      let rShRz = -0.12 - moveW * 0.05;
+      let rShRz = 0.073 + moveW * 0.035;
       let rElRx = -0.22 - Math.max(0, -sSin) * walkAmp * 0.65 - sprintW * 0.45;
 
       let lHipRx = sSin * walkAmp;
@@ -1060,10 +1195,10 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
           pelY = 0.94;
           spRx = -0.08;
           lShRx = -0.65;
-          lShRz = 1.25;
+          lShRz = -1.25;
           lElRx = -0.12;
           rShRx = -0.65;
-          rShRz = -1.25;
+          rShRz = 1.25;
           rElRx = -0.12;
         } else if (comboIdx === 1) {
           pelY = 0.88;
@@ -1098,12 +1233,12 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
         // Athletic Wuxia Qinggong gliding dash (low aerodynamic lean, trailing arms!)
         blendRate = 22;
         pelY = 0.7;
-        pelRx = 0.56;
+        pelRx = closeUp ? 0.31 : 0.56;
         spRx = 0.26;
         lShRx = 0.82;
-        lShRz = 0.35;
+        lShRz = -0.28;
         rShRx = 0.82;
-        rShRz = -0.35;
+        rShRz = 0.28;
         lHipRx = -0.55;
         lKneeRx = 0.95;
         rHipRx = 0.48;
@@ -1125,15 +1260,26 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
       } else if (inp.combatState === 'stagger') {
         blendRate = 20;
         pelY = 0.85;
-        spRx = -0.38;
-        hRx = -0.25;
-        lShRx = -0.55;
-        lShRz = 0.55;
-        rShRx = -0.55;
-        rShRz = -0.55;
+        spRx = -0.27;
+        spRy = -0.16;
+        hRx = -0.13;
+        lShRx = -0.12;
+        lShRz = -0.38;
+        lElRx = -0.55;
+        rShRx = -0.26;
+        rShRz = 0.53;
+        rElRx = -0.86;
       }
 
-      // Apply smooth spring-damped rotations across all joints (ZERO instant snap!)
+      if (inp.hitFlash > 0 && inp.combatState !== 'stagger') {
+        const recoil = THREE.MathUtils.smoothstep(inp.hitFlash, 0, 0.16);
+        spRx -= 0.17 * recoil;
+        spRy += 0.085 * recoil;
+        hRx -= 0.085 * recoil;
+        lShRz -= 0.10 * recoil;
+        rShRz += 0.10 * recoil;
+      }
+
       // The body and arms follow their targets through damped springs rather than a plain ease. In action the
       // springs are kept under-damped, so a strike overshoots its mark and settles out of it (follow-through);
       // on the stride they are all but critical, and simply keep the swing fluid.
@@ -1147,18 +1293,49 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
       springRot(armL.elbow, lElRx, 0, 0, blendRate * 1.7, springZeta, dt);
       springRot(armR.shoulder, rShRx, rShRy, rShRz, blendRate * 1.7, springZeta, dt);
       springRot(armR.elbow, rElRx, 0, 0, blendRate * 1.7, springZeta, dt);
+      const palmTurn = isMoon && inp.combatState === 'windup' ? 0.64 : 0.18;
+      dampRot(armL.wrist, 0.06 - sSin * walkAmp * 0.08, -0.19, 0.055, 14, dt);
+      dampRot(armR.wrist, 0.06 + sSin * walkAmp * 0.08, palmTurn, -0.055, 14, dt);
+      for (const arm of [armL, armR]) {
+        if (!arm.fingers) continue;
+        const side = arm === armR ? 1 : -1;
+        const attacking = inp.combatState === 'windup' || inp.combatState === 'active';
+        for (const [digit, joint] of arm.fingers.entries()) {
+          const seal = isMoon && arm === armR && (digit === 1 || digit === 2);
+          const curl = attacking && !isDef ? (seal ? -0.045 : 0.47) : 0.13 + digit * 0.047 + sprintW * 0.14;
+          dampRot(joint, 0, digit === 0 ? -side * curl * 0.47 : 0, digit === 0 ? 0 : -side * curl, 21, dt);
+        }
+      }
 
-      dampRot(legL.hip, lHipRx, 0, 0, 16, dt);
-      dampRot(legL.knee, lKneeRx, 0, 0, 16, dt);
-      dampRot(legL.ankle, lAnkRx, 0, 0, 16, dt);
-      dampRot(legR.hip, rHipRx, 0, 0, 16, dt);
-      dampRot(legR.knee, rKneeRx, 0, 0, 16, dt);
-      dampRot(legR.ankle, rAnkRx, 0, 0, 16, dt);
+      if (closeUp) {
+        const gait = THREE.MathUtils.smoothstep(smoothSpeed, 0, 1.65);
+        const left = planStep(stridePhase, strideLen, gait, sprintW, root.scale.z);
+        const right = planStep(stridePhase + 0.5, strideLen, gait, sprintW, root.scale.z);
+        // Do not switch off ground contact during a dodge. Sink into the lead knee
+        // and let the rear heel rise, easing back into the moving stride on exit.
+        dodgeWeight = damp(dodgeWeight, inp.combatState === 'dodge' ? 1 : 0, 21, dt);
+        if (dodgeWeight > 0.001) {
+          left.z = THREE.MathUtils.lerp(left.z, 0.19, dodgeWeight);
+          left.pitch *= 1 - dodgeWeight;
+          left.y = Math.max(ankleHeight(left.pitch), THREE.MathUtils.lerp(left.y, soleDimensions.depth, dodgeWeight));
+          right.z = THREE.MathUtils.lerp(right.z, -0.46, dodgeWeight);
+          right.pitch = THREE.MathUtils.lerp(right.pitch, 0.68, dodgeWeight);
+          right.y = Math.max(ankleHeight(right.pitch), THREE.MathUtils.lerp(right.y, ankleHeight(0.68) + 0.024, dodgeWeight));
+        }
+        animateLegs(root, pelvis, [legL, legR], [left, right], inp.groundHeight);
+      } else {
+        dampRot(legL.hip, lHipRx, 0, 0, 16, dt);
+        dampRot(legL.knee, lKneeRx, 0, 0, 16, dt);
+        dampRot(legL.ankle, lAnkRx, 0, 0, 16, dt);
+        dampRot(legR.hip, rHipRx, 0, 0, 16, dt);
+        dampRot(legR.knee, rKneeRx, 0, 0, 16, dt);
+        dampRot(legR.ankle, rAnkRx, 0, 0, 16, dt);
+      }
 
       // Hand-following motion trail: sample the striking hand's real path while it whips through the strike
       const leftHanded = comboIdx === 1 && !isMoon;
       const strikeArm = leftHanded ? armL : armR;
-      if (enteredActive && !isDef) {
+      if (enteredActive) {
         trail.reset();
         lastHand.set(NaN, NaN, NaN);
       }
@@ -1168,19 +1345,19 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
       if (handStep > 0.004) motionDir.copy(handWorld).sub(lastHand).divideScalar(handStep);
       lastHand.copy(handWorld);
       const handSpeed = dt > 1e-5 ? handStep / dt : 0;
-      const striking = (inp.combatState === 'active' && !isDef) || (inp.combatState === 'recovery' && handSpeed > 2.8 && trail.sampleCount > 0);
+      const striking = inp.combatState === 'active' && (isMoon || inp.actionLabel === 'melee');
       if (striking) {
-        trail.energy = Math.max(Math.min(1, handSpeed / 6.5), trail.energy * Math.exp(-dt * 10));
+        trail.energy = Math.max(Math.min(isMoon ? 0.48 : 0.64, handSpeed / 12), trail.energy * Math.exp(-dt * 10));
         // Qi blade points outward along the arm, squared off against the swing: sweeps fan wide, thrusts stay slim
         widthDir.copy(handWorld).sub(shoulderWorld);
         widthDir.y *= 0.15;
         const armLen = Math.max(0.08, widthDir.length());
         widthDir.addScaledVector(motionDir, -widthDir.dot(motionDir));
         if (widthDir.lengthSq() < 1e-4) widthDir.set(-motionDir.z, 0, motionDir.x);
-        const reach = 0.1 + (isMoon ? 0.82 : 0.64) * THREE.MathUtils.clamp(widthDir.length() / armLen, 0, 1);
+        const reach = 0.02 + (isMoon ? 0.10 : 0.25) * THREE.MathUtils.clamp(widthDir.length() / armLen, 0, 1);
         widthDir.normalize().multiplyScalar(reach);
         tipWorld.copy(handWorld).add(widthDir);
-        trail.uniforms.uTint.value.setHex(isMoon ? 0x4fc6ff : 0xffb257);
+        trail.uniforms.uTint.value.setHex(isMoon ? 0x90c0d3 : 0xce9c62);
         trail.emit(handWorld, tipWorld, time);
       } else {
         trail.energy *= Math.exp(-dt * 10);
@@ -1192,9 +1369,10 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
       for (const sp of skirtPanels) {
         const c = Math.cos(sp.angle);
         const s = Math.sin(sp.angle);
-        const legKick = Math.abs(sSin) * walkAmp * 0.42;
+        const leg = s < 0 ? legL : legR;
+        const legKick = Math.max(0, -leg.hip.rotation.x * c) * Math.abs(c) + Math.abs(sSin) * walkAmp * 0.14;
         const trailDrag = c < -0.2 ? moveW * 0.24 : c > 0.2 ? -moveW * 0.08 : 0;
-        const flare = -0.06 - legKick * 0.65 - (c < 0 ? trailDrag : 0) + breeze * s;
+        const flare = -0.065 - legKick * 0.68 - (c < 0 ? trailDrag : 0) + breeze * s;
         sp.pivot.rotation.x = damp(sp.pivot.rotation.x, flare, 11, dt);
       }
 
@@ -1211,26 +1389,48 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
       stepChain(coatTail, 0.1, 0.05);
       stepChain(armL.drape, 0.1, 0.05);
       stepChain(armR.drape, 0.1, 0.05);
-      stepChain(ribL, 0.08, 0.06);
-      stepChain(ribR, 0.07, 0.07);
+      // Positive pitch on the front ribbons would send them into the skirt.
+      stepChain(ribL, -0.17 - moveW * 0.79, 0.045);
+      stepChain(ribR, -0.19 - moveW * 0.79, 0.034);
       // The sash ends swing further back than the robe's tail beneath them, so they never pass through it
       stepChain(sashEndL, 0.17, 0.05);
       stepChain(sashEndR, 0.17, 0.06);
-      for (const hc of hairChains) stepChain(hc, 0.2, 0.055);
+      for (const hc of hairChains) {
+        stepChain(hc, 0.2, 0.055);
+        hc.upper.rotation.x = Math.min(hc.upper.rotation.x, 0.61);
+        hc.lower.rotation.x = Math.min(hc.lower.rotation.x, 0.04);
+      }
 
       armR.palmGlow.visible = inp.hasMoonBrand;
+      const gathering = isMoon && inp.combatState === 'windup';
+      const gatheringPhase = gathering ? 1 - THREE.MathUtils.clamp(inp.stateTimer / 0.24, 0, 1) : 0;
+      armR.palmGlow.scale.setScalar(1 + 1.35 * gatheringPhase);
+      armR.palmGlow.material.color.setHex(gathering ? 0xb2e3f5 : 0x72ccff);
 
       auraUniforms.uTime.value = time;
-      if (inp.jadeSkin) {
-        auraUniforms.uColor.value.setHex(0x88f5d2);
-        auraUniforms.uOpacity.value = 0.82 + Math.sin(time * 6) * 0.14;
-        auraMesh.rotation.z += dt * 1.1;
-      } else if (inp.strengthBuff) {
+      auraMesh.visible = inp.strengthBuff && !inp.jadeSkin;
+      if (auraMesh.visible) {
         auraUniforms.uColor.value.setHex(0xf2cb7c);
         auraUniforms.uOpacity.value = 0.8 + Math.sin(time * 7) * 0.14;
         auraMesh.rotation.z -= dt * 1.4;
+      }
+
+      // x is the glaze amount, y the short impact response, zw point toward the source in world XZ.
+      if (inp.guard) {
+        const { sourceGuId, remaining, duration } = inp.guard;
+        guardTint.setHex(sourceGuId === 'copper_skin_gu' ? 0xc88e5d : sourceGuId === 'white_jade_gu' ? 0xd0e6d9 : 0x65c5a0);
+        const rise = THREE.MathUtils.smoothstep(duration - remaining, 0, 0.10);
+        guardSurface.x = (0.24 + rise * 0.76) * THREE.MathUtils.smoothstep(remaining, 0, 0.24);
+        if (inp.guardHit) {
+          const dx = inp.guardHit.dirX ?? 0;
+          const dz = inp.guardHit.dirZ ?? 0;
+          const length = Math.hypot(dx, dz);
+          guardSurface.z = length > 0 ? -dx / length : 0;
+          guardSurface.w = length > 0 ? -dz / length : 0;
+        }
+        guardSurface.y = THREE.MathUtils.smoothstep(inp.hitFlash, 0, 0.16);
       } else {
-        auraUniforms.uOpacity.value = 0;
+        guardSurface.set(0, 0, 0, 0);
       }
 
       const opacity = inp.stealth ? 0.34 : 1.0;
@@ -1239,12 +1439,9 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
         if (fill) fill.value = inp.fillLight;
         m.transparent = inp.stealth;
         m.opacity = opacity;
-        if (inp.hitFlash > 0) {
+        if (inp.hitFlash > 0 && !inp.jadeSkin) {
           m.emissive.setHex(0x962a18);
           m.emissiveIntensity = Math.min(1.25, inp.hitFlash * 4.5);
-        } else if (inp.jadeSkin) {
-          m.emissive.setHex(0x28624d);
-          m.emissiveIntensity = 0.3;
         } else {
           m.emissive.setHex(0x000000);
           m.emissiveIntensity = 0;

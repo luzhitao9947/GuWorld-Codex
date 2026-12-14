@@ -1,0 +1,41 @@
+
+> gu-world-ni-ming@0.9.0 test
+> vitest run
+
+
+ RUN  v3.2.7 E:/蛊真人素材/GuWorld/GuWorld-Codex-R3
+
+ ✓ tests/workerPool.spec.ts (3 tests) 5ms
+ ✓ tests/rigidSkin.spec.ts (2 tests) 8ms
+stdout | tests/humanPhysics.spec.ts > 人体刚体试验场 > 整条关节链在空中按标准重力下落，细化步长降低质心位置误差
+Free-fall COM error (m, 120/240 Hz): [ 0.0025558748504463935, 0.0012788096821341188 ]
+
+ ✓ tests/robeMotion.spec.ts (8 tests) 71ms
+stdout | tests/humanPhysics.spec.ts > 人体刚体试验场 > 落地冲量闭合垂直动量，穿透、关节残差与能量增长受控
+Drop contact and constraints: {
+  peakForce: 21955.341110229492,
+  relativeImpulseError: 0.0000010046882722130613,
+  impulseErrorPerStep: 0.00003045009646740482,
+  penetration: 0.01042473316192627,
+  anchorError: 0.0020672192978515875,
+  limitError: 0.06111149457157783,
+  axisError: 0.007706353316624026,
+  energyGrowth: 0
+}
+
+ ✓ tests/vfx.spec.ts (7 tests) 36ms
+stdout | tests/humanPhysics.spec.ts > 人体刚体试验场 > 零摩擦地面保留水平动量，摩擦地面耗散它并最终承担体重
+Rest support (N) and final forward momentum (kg m/s): 680.0428175926208 0.12608596260070407 34.999956872732824
+
+ ✓ tests/acceptance.spec.ts (33 tests) 224ms
+stdout | tests/humanPhysics.spec.ts > Rapier 刚体与单关节解析对照 > 小角度有限尺寸单摆的周期与刚体解析值相差小于 2%
+Pendulum periods (analytic/measured s): 1.1621019160962511 1.1625653320210174
+
+ ✓ tests/humanPhysics.spec.ts (8 tests) 942ms
+   ✓ 人体刚体试验场 > 30 s 后模型仍有限且静止，地面持续承担体重  444ms
+
+ Test Files  6 passed (6)
+      Tests  61 passed (61)
+   Start at  02:49:13
+   Duration  1.56s (transform 1.17s, setup 0ms, collect 2.38s, tests 1.29s, environment 1ms, prepare 560ms)
+

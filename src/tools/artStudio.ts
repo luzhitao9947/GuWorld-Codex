@@ -69,7 +69,7 @@ function disposeRig(root: THREE.Object3D): void {
 }
 
 function createRig(): HumanoidRig {
-  const result = buildHumanoid(appearance, label, new TextureLibrary(), true);
+  const result = buildHumanoid(appearance, label, new TextureLibrary(), true, 'robe', currentId);
   result.setLabelVisible(false);
   let index = 0;
   result.root.traverse(node => { node.name = `gu_node_${String(index++).padStart(3, '0')}`; });
@@ -86,6 +86,10 @@ function view(name: string): void {
     center.set(0, 0.97 * h, 0);
     offset.set(name === 'bodySide' ? 3.25 : 0, 0.18, name === 'bodyBack' ? -3.25 : name === 'bodySide' ? 0 : 3.25);
   }
+  if (name === 'motionSide') {
+    center.set(0, 0.85 * h, -0.38);
+    offset.set(3.85, 0.52, 0);
+  }
   camera.position.copy(center).add(offset); controls.target.copy(center); camera.lookAt(center); controls.update(); render();
 }
 
@@ -98,7 +102,7 @@ function select(id: string): void {
   appearance = def?.appearance ?? player; label = def?.name ?? '古月墨';
   rig = createRig(); scene.add(rig.root);
   for (let i = 0; i < 20; i++) rig.update(input);
-  view('front'); status.textContent = `${label} · 中性棚光 · 可导出骨架、材质、3 段原型动作`;
+  view('front'); status.textContent = `${label} · 中性棚光 · 可导出骨架、材质和动作`;
 }
 
 function pose(name: string): void {
@@ -142,7 +146,9 @@ function portableMaterials(root: THREE.Object3D): void {
         const mat = source.clone(); mat.name = `surface_${index}_${isHair ? 'hair' : 'pbr'}`;
         mat.userData = {}; mat.onBeforeCompile = () => {}; mat.customProgramCacheKey = () => '';
         mat.roughness = values[0]; mat.metalness = values[1];
-        mat.roughnessMap = null; mat.metalnessMap = null;
+        // The skin texture already stores roughness in G and a neutral multiplier in B.
+        // Sharing it prevents the exporter from redrawing a DataTexture through drawImage.
+        mat.metalnessMap = mat.roughnessMap;
         if (values[2] === 0) mat.normalMap = null;
         else {
           if (isHair) mat.normalMap = getSurfaceHairNormal(source) ?? null;
@@ -154,7 +160,7 @@ function portableMaterials(root: THREE.Object3D): void {
     }
     if (count > start) geometry.addGroup(start, count - start, previous);
     mesh.material = materials;
-    geometry.deleteAttribute('aSurf'); geometry.deleteAttribute('aHair');
+    geometry.deleteAttribute('aSurf'); geometry.deleteAttribute('aHair'); geometry.deleteAttribute('aSkin');
     if (materials.some(mat => mat.normalMap) && geometry.index) {
       geometry.computeTangents();
       const tangent = geometry.getAttribute('tangent'), normal = geometry.getAttribute('normal');
@@ -177,14 +183,39 @@ function portableMaterials(root: THREE.Object3D): void {
 function clip(name: string, duration: number): THREE.AnimationClip {
   const source = createRig();
   const nodes: THREE.Object3D[] = []; source.root.traverse(node => { if (node.type === 'Group' && node !== source.root) nodes.push(node); });
+  const portrait = source.root.children.find(node => (node as THREE.Mesh).morphTargetInfluences?.length) as THREE.Mesh | undefined;
+  const expressions: number[] = [];
   const positions = nodes.map(() => [] as number[]), rotations = nodes.map(() => [] as number[]), times: number[] = [];
   for (let frame = 0; frame <= Math.round(duration * 30); frame++) {
     const t = frame / 30;
-    source.update({ ...input, speed: name === 'walk' ? 3.2 : 0, combatState: name !== 'moon_cast' ? 'idle' : t < 0.4 ? 'windup' : t < 0.6 ? 'active' : t < 1 ? 'recovery' : 'idle', actionLabel: name === 'moon_cast' ? 'moonBlade' : '' });
+    const sample = { ...input };
+    if (name === 'walk' || name === 'run') sample.speed = name === 'walk' ? 3.2 : 6.7;
+    if (name === 'turn_stop') {
+      sample.speed = 3.2 * (1 - THREE.MathUtils.smoothstep(t, 0.54, 0.9));
+      sample.turnRate = Math.PI * Math.sin(Math.PI * Math.min(1, t / 0.78));
+    }
+    if (name === 'moon_cast' || name === 'jade_cast') {
+      const windup = name === 'moon_cast' ? 0.24 : 0.30;
+      sample.actionLabel = name === 'moon_cast' ? 'gu:moonBlade' : 'gu:defense';
+      sample.stateTimer = Math.max(0, windup - t);
+      sample.combatState = t < windup ? 'windup' : t < windup + 0.12 ? 'active' : t < 0.72 ? 'recovery' : 'idle';
+    }
+    if (name === 'dodge' && t > 0.1 && t < 0.49) sample.combatState = 'dodge';
+    if (name === 'reaction' && t > 0.12 && t < 0.55) {
+      sample.hitFlash = Math.max(0, 0.28 - t);
+      sample.combatState = 'stagger';
+    }
+    if (name === 'fall' && t > 0.2) {
+      sample.alive = false;
+      sample.combatState = 'dead';
+    }
+    source.update(sample);
     times.push(t);
+    if (portrait) expressions.push(...portrait.morphTargetInfluences!);
     nodes.forEach((node, i) => { positions[i].push(...node.position.toArray()); rotations[i].push(...node.quaternion.toArray()); });
   }
   const tracks: THREE.KeyframeTrack[] = [];
+  if (portrait) tracks.push(new THREE.NumberKeyframeTrack(`${portrait.name}.morphTargetInfluences`, times, expressions));
   nodes.forEach((node, i) => { tracks.push(new THREE.VectorKeyframeTrack(`${node.name}.position`, times, positions[i]), new THREE.QuaternionKeyframeTrack(`${node.name}.quaternion`, times, rotations[i])); });
   disposeRig(source.root);
   return new THREE.AnimationClip(name, duration, tracks);
@@ -193,25 +224,50 @@ function clip(name: string, duration: number): THREE.AnimationClip {
 async function exportGLB(): Promise<{ base64: string; bytes: number; notes: string[] }> {
   await preloadFittedPortraitSkin();
   const exportRig = createRig();
-  const animations = [clip('idle', 2), clip('walk', 1.6), clip('moon_cast', 1.4)];
+  const animations = [clip('idle', 2), clip('walk', 1.6), clip('run', 1.6), clip('turn_stop', 1.3),
+    clip('dodge', 1), clip('moon_cast', 1.4), clip('jade_cast', 1.4), clip('reaction', 1.1), clip('fall', 1.6)];
   portableMaterials(exportRig.root);
-  exportRig.root.userData = { status: 'CANDIDATE_NOT_ART_APPROVED', character: currentId, units: 'meters', up: '+Y', front: '+Z', source: 'GuWorld procedural body + CC0 MPFB2 head', limitations: ['No facial morph targets or facial rig', 'No LODs', 'Skin has diffuse colour only; no dedicated normal, roughness or SSS maps', 'Prototype animation samples; not mocap and not seamless loops'] };
-  const data = await new GLTFExporter().parseAsync(exportRig.root, { binary: true, animations, onlyVisible: true }) as ArrayBuffer;
+  exportRig.root.userData = { status: 'CANDIDATE_NOT_ART_APPROVED', character: currentId, units: 'meters', up: '+Y', front: '+Z', source: 'GuWorld garment + CC0 MPFB2 head, facial targets and hands', limitations: ['Limited blink and lip shapes', 'No LODs', 'Standard PBR approximation', 'Sampled procedural motion; loops may have seams'] };
+  // glTF evaluates skinned vertices in joint space. Keep the character scale on
+  // the skeleton and rigid accessories only. Skin nodes themselves must be roots.
+  const exportScene = new THREE.Scene();
+  exportScene.add(exportRig.root);
+  for (const child of [...exportRig.root.children]) {
+    if ((child as THREE.SkinnedMesh).isSkinnedMesh) exportScene.add(child);
+  }
+  exportScene.updateMatrixWorld(true);
+  const data = await new GLTFExporter().parseAsync(exportScene, { binary: true, animations, onlyVisible: true }) as ArrayBuffer;
   const bytes = new Uint8Array(data);
   let binary = ''; for (let i = 0; i < bytes.length; i += 16384) binary += String.fromCharCode(...bytes.subarray(i, i + 16384));
-  disposeRig(exportRig.root);
-  return { base64: btoa(binary), bytes: bytes.length, notes: ['Standard PBR material approximation; in-game shaders remain in source.', 'Baked idle, walk and moon_cast clips from the real prototype rig.'] };
+  disposeRig(exportScene);
+  return { base64: btoa(binary), bytes: bytes.length, notes: ['Standard PBR approximation. In-place motion sampled from the character rig at 30 Hz.'] };
 }
 
-async function importGLB(base64: string): Promise<{ animations: string[]; meshes: number; skinnedMeshes: number }> {
+async function importGLB(base64: string) {
   const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
   const gltf = await new GLTFLoader().parseAsync(bytes.buffer, '');
   if (loadedAsset) { scene.remove(loadedAsset); disposeRig(loadedAsset); }
   rig.root.visible = false; loadedAsset = gltf.scene; scene.add(loadedAsset);
   loadedMixer = new THREE.AnimationMixer(loadedAsset); loadedClips = gltf.animations;
-  let meshes = 0, skinnedMeshes = 0;
-  loadedAsset.traverse(n => { if ((n as THREE.Mesh).isMesh) meshes++; if ((n as THREE.SkinnedMesh).isSkinnedMesh) skinnedMeshes++; });
-  render(); return { animations: gltf.animations.map(a => a.name), meshes, skinnedMeshes };
+  let meshes = 0, skinnedMeshes = 0, joints = 0;
+  const materials = new Set<string>();
+  const expressions = new Set<string>();
+  loadedAsset.traverse(n => {
+    const mesh = n as THREE.SkinnedMesh;
+    if (!mesh.isMesh) return;
+    meshes++;
+    if (mesh.isSkinnedMesh) {
+      skinnedMeshes++;
+      joints = Math.max(joints, mesh.skeleton.bones.length);
+    }
+    for (const mat of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      const m = mat as THREE.MeshStandardMaterial;
+      materials.add([m.name, m.map?.name, m.normalMap?.name, m.roughnessMap?.name].join('/'));
+    }
+    for (const key of Object.keys(mesh.morphTargetDictionary ?? {})) expressions.add(key);
+  });
+  render();
+  return { animations: gltf.animations.map(a => a.name), meshes, skinnedMeshes, joints, materials: [...materials], expressions: [...expressions] };
 }
 
 async function exportGuGLB(id: string): Promise<{ base64: string; bytes: number }> {
@@ -235,7 +291,7 @@ function sampleLoadedClip(name: string, time: number): { name: string; time: num
   loadedMixer.setTime(Math.max(0, Math.min(time, clip.duration)));
   loadedAsset.updateMatrixWorld(true); render();
   const bonePositions: number[][] = [];
-  loadedAsset.traverse(node => { if ((node as THREE.Bone).isBone) bonePositions.push(node.position.toArray()); });
+  loadedAsset.traverse(node => { if ((node as THREE.Bone).isBone) bonePositions.push(node.getWorldPosition(new THREE.Vector3()).toArray()); });
   return { name, time, bonePositions };
 }
 
@@ -263,5 +319,6 @@ window.addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeig
 preloadFittedPortraitSkin().then(texture => {
   sharedTextures.add(texture);
   select('player');
-  Object.assign(window, { __GUWORLD_ART__: { ready: true, select, view, pose, render, exportGLB, exportGuGLB, importGLB, sampleLoadedClip, renderer, scene, camera } });
+  const step = (dt: number) => { rig.update({ ...input, dt }); render(); };
+  Object.assign(window, { __GUWORLD_ART__: { ready: true, select, view, pose, render, step, exportGLB, exportGuGLB, importGLB, sampleLoadedClip, renderer, scene, camera } });
 }).catch(error => { status.textContent = `皮肤源图加载失败：${String(error)}`; console.error(error); });

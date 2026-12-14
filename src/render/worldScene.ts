@@ -9,6 +9,7 @@
 //   - Fluid spring-damped third-person orbit camera with dynamic sprint/combat FOV kick & anti-clip ray push
 
 import * as THREE from 'three';
+import { artPerformance } from './artPerformance';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
@@ -18,7 +19,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import type { CombatEvent, Combatant } from '../engine/combat';
 import type { GameEngine } from '../engine/gameEngine';
-import { heightAt, isWalkable } from '../engine/terrain';
+import { heightAt, isWalkable, walkSurfaceAt } from '../engine/terrain';
 import { buildArchitecture, type ArchitectureRig, type BoxCollider, CavernSky, CameraBounds } from './architecture';
 import { GrassField } from './grassField';
 import { buildBeast, type BeastKind, type BeastRig } from './beasts';
@@ -517,16 +518,20 @@ export class WorldScene {
       // programs are compiled, or the first frame compiles them all again
       await this.sky.envReady;
 
-      // Pre-compile every material the frame loop can touch (pooled VFX included, even while invisible) so a
-      // shader build never lands in the middle of an action. They are built for the buffer the frame loop draws
-      // the scene into, not the screen; and the waiting is done here, without blocking, while the driver links
-      // the programs on its own threads instead of one at a time inside the first frame
-      const target = this.renderer.getRenderTarget();
-      this.renderer.setRenderTarget(this.composer.readBuffer);
-      this.renderer.compile(this.scene, this.camera);
-      await this.renderer.compileAsync(this.vfx.group, this.camera, this.scene);
-      this.renderer.setRenderTarget(target);
-      this.warmUpFrame();
+      // The projectile group is normally empty at load. Include the first cast in the
+      // real HDR and overlay passes before play so its shared programs can link here.
+      await this.vfx.warmMoonBlade(async () => {
+        markOverlay(this.vfx.group);
+        const target = this.renderer.getRenderTarget();
+        try {
+          this.renderer.setRenderTarget(this.composer.readBuffer);
+          this.renderer.compile(this.scene, this.camera);
+          await this.renderer.compileAsync(this.vfx.group, this.camera, this.scene);
+        } finally {
+          this.renderer.setRenderTarget(target);
+        }
+        this.warmUpFrame();
+      });
       this.ready = true;
       onProgress?.('青茅山落成');
     } finally {
@@ -715,12 +720,14 @@ export class WorldScene {
     this.vfx.syncProjectiles(engine.combat.projectiles, dt);
     this.vfx.update(dt);
 
-    const playerSpeed = this.syncEntities(engine, dt, lockTargetId);
+    artPerformance?.mark('beforeEntities');
+    const playerSpeed = this.syncEntities(engine, dt, lockTargetId, events);
+    artPerformance?.mark('entities');
 
     const p = engine.player;
     const focusX = this.titleFocus ? this.titleFocus.x : p.pos.x;
     const focusZ = this.titleFocus ? this.titleFocus.z : p.pos.z;
-    const py = heightAt(focusX, focusZ);
+    const py = this.titleFocus ? heightAt(focusX, focusZ) : walkSurfaceAt(focusX, focusZ);
 
     // Smooth dynamic FOV kick on sprint, dodge & heavy combat strikes
     this.fovKick = Math.max(0, this.fovKick - dt * 11.0);
@@ -816,6 +823,7 @@ export class WorldScene {
     this.renderer.info.reset();
     this.composer.render();
     const frameMs = performance.now() - t0;
+    artPerformance?.submit(frameMs);
 
     this.frameAcc += dt;
     this.frameCount += 1;
@@ -838,7 +846,7 @@ export class WorldScene {
     return { hitstop: fxFeedback.hitstop };
   }
 
-  private syncEntities(engine: GameEngine, dt: number, lockTargetId: string | null): number {
+  private syncEntities(engine: GameEngine, dt: number, lockTargetId: string | null, events: readonly CombatEvent[]): number {
     const aliveKeys = new Set<string>();
     const px = engine.player.pos.x;
     const pz = engine.player.pos.z;
@@ -851,8 +859,8 @@ export class WorldScene {
 
       let vis = this.entities.get(c.id);
       if (!vis) {
-        const human = buildHumanoid(c.appearance, c.name, this.texLib, c.isPlayer || c.id === 'fangyuan');
-        human.root.position.set(c.pos.x, heightAt(c.pos.x, c.pos.z), c.pos.z);
+        const human = buildHumanoid(c.appearance, c.name, this.texLib, c.isPlayer || c.id === 'fangyuan', 'robe', c.id);
+        human.root.position.set(c.pos.x, walkSurfaceAt(c.pos.x, c.pos.z), c.pos.z);
         this.scene.add(human.root);
         this.compileForFrame(human.root);
         vis = { kind: 'human', human, root: human.root, lastX: c.pos.x, lastZ: c.pos.z, lastYaw: c.facing };
@@ -862,7 +870,7 @@ export class WorldScene {
       const fighter = engine.combat.get(c.id);
       const tx = fighter ? fighter.x : c.pos.x;
       const tz = fighter ? fighter.z : c.pos.z;
-      const ty = heightAt(tx, tz);
+      const ty = walkSurfaceAt(tx, tz);
       const targetYaw = fighter ? fighter.facing : c.facing;
 
       if (c.isPlayer) {
@@ -871,7 +879,7 @@ export class WorldScene {
       } else {
         vis.root.position.x = THREE.MathUtils.lerp(vis.root.position.x, tx, Math.min(1, dt * 12));
         vis.root.position.z = THREE.MathUtils.lerp(vis.root.position.z, tz, Math.min(1, dt * 12));
-        vis.root.position.y = heightAt(vis.root.position.x, vis.root.position.z);
+        vis.root.position.y = walkSurfaceAt(vis.root.position.x, vis.root.position.z);
         vis.root.rotation.y = lerpAngle(vis.root.rotation.y, targetYaw, Math.min(1, dt * 11));
       }
 
@@ -885,19 +893,25 @@ export class WorldScene {
 
       const hasMoon = engine.gu.ownedBy(c.id).some((g) => (g.definitionId === 'moonlight_gu' || g.definitionId === 'moonglow_gu') && g.refinedProgress >= 100);
       const effects = fighter?.effects ?? [];
+      const guard = effects.find((e) => e.kind === 'defense' && e.sourceGuId);
+      const hit = guard && events.find((ev) => ev.type === 'hit' && ev.target === c.id && ev.guardGuId);
+      const followingThrough = fighter?.state === 'active' || fighter?.state === 'recovery';
       vis.human!.update({
         dt,
         speed,
         turnRate,
         combatState: fighter?.state ?? 'idle',
         stateTimer: fighter?.stateTimer ?? 0,
-        actionLabel: fighter?.pending?.label ?? '',
+        actionLabel: fighter?.pending?.label ?? (followingThrough ? fighter?.lastActionLabel ?? '' : ''),
         hitFlash: fighter?.hitFlash ?? 0,
         alive: c.alive,
-        jadeSkin: effects.some((e) => e.kind === 'defense'),
+        jadeSkin: !!guard,
+        guard,
+        guardHit: hit?.type === 'hit' ? hit : undefined,
         strengthBuff: effects.some((e) => e.kind === 'strength'),
         stealth: effects.some((e) => e.kind === 'stealth'),
         hasMoonBrand: hasMoon,
+        groundHeight: walkSurfaceAt,
         fillLight: 0.14 + 0.4 * this.sky.lampMix + (this.insideCavern(c.pos.x, c.pos.z) ? 0.68 : 0),
       });
       const camDistToNpc = Math.hypot(vis.root.position.x - this.camera.position.x, vis.root.position.z - this.camera.position.z);
@@ -915,7 +929,7 @@ export class WorldScene {
       if (!vis) {
         const bKind = classifyBeast(f);
         const beast = buildBeast(bKind, this.texLib);
-        beast.root.position.set(f.x, heightAt(f.x, f.z), f.z);
+        beast.root.position.set(f.x, walkSurfaceAt(f.x, f.z), f.z);
         this.scene.add(beast.root);
         this.compileForFrame(beast.root);
         vis = { kind: 'beast', beast, root: beast.root, lastX: f.x, lastZ: f.z, lastYaw: f.facing };
@@ -924,7 +938,7 @@ export class WorldScene {
 
       vis.root.position.x = THREE.MathUtils.lerp(vis.root.position.x, f.x, Math.min(1, dt * 14));
       vis.root.position.z = THREE.MathUtils.lerp(vis.root.position.z, f.z, Math.min(1, dt * 14));
-      vis.root.position.y = heightAt(vis.root.position.x, vis.root.position.z);
+      vis.root.position.y = walkSurfaceAt(vis.root.position.x, vis.root.position.z);
       vis.root.rotation.y = lerpAngle(vis.root.rotation.y, f.facing, Math.min(1, dt * 11));
 
       const moved = Math.hypot(vis.root.position.x - vis.lastX, vis.root.position.z - vis.lastZ);
@@ -952,7 +966,7 @@ export class WorldScene {
       const f = engine.combat.get(lockTargetId);
       if (f && f.alive) {
         this.lockRing.visible = true;
-        this.lockRing.position.set(f.x, heightAt(f.x, f.z) + 0.12, f.z);
+        this.lockRing.position.set(f.x, walkSurfaceAt(f.x, f.z) + 0.12, f.z);
         this.lockRing.rotation.z += dt * 1.6;
       } else {
         this.lockRing.visible = false;
@@ -980,7 +994,8 @@ export class WorldScene {
       }
     }
 
-    const pivot = new THREE.Vector3(px, py + 1.58, pz);
+    const lowStance = !this.titleFocus && engine.playerFighter?.state === 'dodge';
+    const pivot = new THREE.Vector3(px, py + (lowStance ? 1.08 : 1.58), pz);
     const horiz = Math.cos(this.camPitch) * this.camDist;
     const vert = Math.sin(this.camPitch) * this.camDist;
     const rawPos = new THREE.Vector3(
@@ -989,7 +1004,19 @@ export class WorldScene {
       pivot.z + Math.cos(this.camYaw) * horiz,
     );
 
-    const safePos = this.clipCamera(pivot, rawPos);
+    // Keep the true line of flight clear of the caster's head. Slide from the collision-safe orbit
+    // position and ray-test again so the shoulder offset cannot put the camera through a wall.
+    let safePos = this.clipCamera(pivot, rawPos);
+    const caster = engine.playerFighter;
+    const casting = caster?.pending?.label === 'gu:moonBlade'
+      || ((caster?.state === 'active' || caster?.state === 'recovery') && caster.lastActionLabel === 'gu:moonBlade');
+    if (!this.titleFocus && (casting || engine.combat.projectiles.some((p) => p.ownerId === engine.player.id))) {
+      const right = new THREE.Vector3(Math.cos(this.camYaw), 0, -Math.sin(this.camYaw));
+      const offset = Math.min(1.10, safePos.distanceTo(pivot) * 0.45);
+      safePos = this.clipCamera(pivot, safePos.addScaledVector(right, offset));
+      const shoulder = (safePos.x - px) * right.x + (safePos.z - pz) * right.z;
+      pivot.addScaledVector(right, shoulder * 0.55);
+    }
 
     if (!this.camInit) {
       this.camPosCur.copy(safePos);
@@ -998,6 +1025,10 @@ export class WorldScene {
     } else {
       const s = 1 - Math.exp(-dt * 12);
       this.camPosCur.lerp(safePos, s);
+      // A quick backstep can leave the damped camera behind a railing for several frames.
+      if (!this.titleFocus && this.camPosCur.distanceToSquared(pivot) > safePos.distanceToSquared(pivot)) {
+        this.camPosCur.copy(this.clipCamera(pivot, this.camPosCur));
+      }
       this.camLookCur.lerp(pivot, s);
     }
 
@@ -1021,7 +1052,7 @@ export class WorldScene {
       if (this.arch) {
         let blocked = false;
         for (const b of this.arch.colliders) {
-          if (pointInBox(sx, sz, b, 0.35)) {
+          if (pointInBox(sx, sz, b, 0.35) && !(b.deck && pointInBox(pivot.x, pivot.z, b, 0.35))) {
             blocked = true;
             break;
           }
@@ -1092,11 +1123,13 @@ function keepInsideVolume(pivot: THREE.Vector3, desired: THREE.Vector3, b: Camer
 function pointInBox(x: number, z: number, box: BoxCollider, pad: number): boolean {
   const dx = x - box.cx;
   const dz = z - box.cz;
-  const c = Math.cos(-box.rot);
-  const s = Math.sin(-box.rot);
+  // Stilt houses use THREE's positive rotation about Y. Undo it before checking the deck footprint.
+  const angle = box.deck ? box.rot : -box.rot;
+  const c = Math.cos(angle);
+  const s = Math.sin(angle);
   const lx = dx * c - dz * s;
   const lz = dx * s + dz * c;
-  return Math.abs(lx) < box.hx + pad && Math.abs(lz) < box.hz + pad;
+  return Math.abs(lx) < (box.deck?.halfWidth ?? box.hx) + pad && Math.abs(lz) < (box.deck?.halfDepth ?? box.hz) + pad;
 }
 
 function pushOutOfBox(x: number, z: number, r: number, box: BoxCollider): { x: number; z: number } {

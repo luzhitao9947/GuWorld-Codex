@@ -5,6 +5,7 @@
 // (falling bamboo leaves, slanted rain, dusk fireflies, rising brazier/torch embers).
 
 import * as THREE from 'three';
+import { artPerformance } from './artPerformance';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import type { Weather } from '../engine/worldEvents';
 import { createGlowPoints } from './glowPoints';
@@ -376,6 +377,7 @@ export class SkyRig {
         return;
       }
       if (ev.data.kind === 'frame') {
+        artPerformance?.particleReturned();
         this.workerBusy = false;
         const swap = (pts: THREE.Points, next: Float32Array): Float32Array<ArrayBuffer> => {
           const attr = pts.geometry.getAttribute('position') as THREE.BufferAttribute;
@@ -532,6 +534,7 @@ export class SkyRig {
     mu.uColor.value.setHex(firefly ? 0xc6ff74 : 0xe4f0c4);
     mu.uCore.value.setHex(firefly ? 0xf3ffd0 : 0xffffff);
 
+    if (this.particleWorker && this.workerReady) artPerformance?.particleDispatch(this.workerBusy, inp.dt);
     if (this.particleWorker && this.workerReady && !this.workerBusy) {
       this.workerBusy = true;
       const wind = inp.weather === 'rain' ? 1.9 : inp.weather === 'mist' ? 0.78 : 1.05;

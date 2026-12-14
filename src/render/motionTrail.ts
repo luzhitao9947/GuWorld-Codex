@@ -41,13 +41,13 @@ void main() {
   float head = pow(age, 1.3);
   // Silk body + razor-bright outer blade edge, feathered on both sides of the ribbon
   float body = pow(max(sin(vSide * 3.14159), 0.0), 0.85);
-  float rim = exp(-pow((vSide - 0.86) / 0.085, 2.0));
+  float rim = exp(-pow(abs(vSide - 0.86) / 0.085, 2.0));
   float width = smoothstep(0.0, 0.07, vSide) * (1.0 - smoothstep(0.93, 1.0, vSide));
   // Ink-brush streaks stretched along the sweep + dry-brush breakup toward the tail
   float streak = 0.74 + 0.26 * vnoise(vec2(vFade * 3.4 + uSeed, vSide * 11.0));
   float dry = smoothstep(0.05, 0.5, age + 0.32 * vnoise(vec2(vSide * 6.0 + uSeed, vFade * 4.0)));
-  float glow = (body * 0.5 + rim * 1.5) * head * width * streak * dry * uStrength;
-  vec3 col = mix(uTint, uHot, clamp(rim * 1.2 * head, 0.0, 1.0)) * glow + uHot * rim * head * head * 0.9 * uStrength;
+  float glow = (body * 0.36 + rim * 0.58) * head * width * streak * dry * uStrength;
+  vec3 col = mix(uTint, uHot, 0.32 * rim * head);
   gl_FragColor = vec4(col, clamp(glow, 0.0, 1.0));
 }`;
 

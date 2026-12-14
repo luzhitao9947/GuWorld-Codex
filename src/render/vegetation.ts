@@ -21,7 +21,7 @@ import {
 } from './textures';
 import type { GrassFieldAsset } from './grassField';
 import { makeRockGeometry, makeRockMaterial } from './rock';
-import type { FloraBatchResult, WorldWorkerPool } from './workerPool';
+import { WORLD_BATCH_COUNT, type FloraBatchResult, type WorldWorkerPool } from './workerPool';
 
 export interface VegetationRig {
   group: THREE.Group;
@@ -232,20 +232,19 @@ export async function buildVegetation(
   resourceNodes: ResourceNode[],
   pool: WorldWorkerPool,
 ): Promise<VegetationRig> {
-  // Split 8,000+ flora candidate evaluations across all Ryzen CPU worker cores in parallel!
-  const workers = pool.size;
+  // The seed and density belong to a logical batch, independent of the physical pool size.
   const jobs: Promise<FloraBatchResult>[] = [];
-  for (let w = 0; w < workers; w++) {
+  for (let batch = 0; batch < WORLD_BATCH_COUNT; batch++) {
     jobs.push(
       pool.dispatch<FloraBatchResult>({
         kind: 'floraBatch',
-        seed: 90421 + w * 7919,
-        bambooTarget: Math.ceil(3200 / workers),
-        treeTarget: Math.ceil(380 / workers),
-        grassTarget: Math.ceil(3800 / workers),
-        fernTarget: Math.ceil(960 / workers),
-        rockTarget: Math.ceil(220 / workers),
-        streamRockTarget: Math.ceil(140 / workers),
+        seed: 90421 + batch * 7919,
+        bambooTarget: Math.ceil(3200 / WORLD_BATCH_COUNT),
+        treeTarget: Math.ceil(380 / WORLD_BATCH_COUNT),
+        grassTarget: Math.ceil(3800 / WORLD_BATCH_COUNT),
+        fernTarget: Math.ceil(960 / WORLD_BATCH_COUNT),
+        rockTarget: Math.ceil(220 / WORLD_BATCH_COUNT),
+        streamRockTarget: Math.ceil(140 / WORLD_BATCH_COUNT),
       }),
     );
   }

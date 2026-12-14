@@ -2,6 +2,10 @@
 // CPU Web Worker pool sized from the host's reported hardwareConcurrency. These are Worker instances,
 // not pinned physical cores. Result buffers are transferred; the main-thread merge still copies them.
 
+import { artPerformance } from './artPerformance';
+
+// Keep the eight-batch world identical on every machine; only the dispatch lanes vary.
+export const WORLD_BATCH_COUNT = 8;
 let activeWorldWorkers = 0;
 
 /** Created, not yet terminated world/map Worker instances; this is not a measure of CPU utilisation. */
@@ -51,7 +55,7 @@ export class WorldWorkerPool {
 
   constructor(maxWorkers = 8) {
     const hw = typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 4 : 4;
-    this.size = Math.max(2, Math.min(maxWorkers, Math.floor(hw / 2) || hw));
+    this.size = artPerformance?.workers ?? Math.max(2, Math.min(maxWorkers, Math.floor(hw / 2) || hw));
     try {
       for (let i = 0; i < this.size; i++) {
         const w = new Worker(new URL('./worldGen.worker.ts', import.meta.url), { type: 'module' });
@@ -81,11 +85,16 @@ export class WorldWorkerPool {
 
   dispatch<T>(payload: Record<string, unknown>): Promise<T> {
     const jobId = this.nextJobId++;
-    const worker = this.workers[this.rr % this.workers.length];
+    const lane = this.rr % this.workers.length;
+    const worker = this.workers[lane];
     this.rr++;
     return new Promise<T>((resolve) => {
-      this.resolvers.set(jobId, resolve as (d: unknown) => void);
-      worker.postMessage({ ...payload, jobId });
+      const track = artPerformance?.trackJob(payload, lane, this.pendingJobs + 1, this.size);
+      this.resolvers.set(jobId, (data) => {
+        track?.(data);
+        resolve(data as T);
+      });
+      worker.postMessage({ ...payload, jobId, profile: Boolean(track) });
     });
   }
 

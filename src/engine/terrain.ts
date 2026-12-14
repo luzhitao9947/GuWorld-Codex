@@ -252,6 +252,30 @@ export function heightAt(x: number, z: number): number {
   return h + boundaryWalls(x, z);
 }
 
+/** Top faces of the raised masonry built in architecture.buildPlaza. Dimensions are in metres. */
+export const PLAZA_STEPS = [
+  { radius: 6.8, height: 0.40 },
+  { radius: 7.2, height: 0.36 },
+  { radius: 12.2, height: 0.20 },
+] as const;
+
+export function walkSurfaceAt(x: number, z: number): number {
+  const floor = heightAt(x, z);
+  const { x: cx, z: cz } = LANDMARKS.plaza;
+  const dx = Math.abs(x - cx), dz = Math.abs(z - cz);
+  const outer = PLAZA_STEPS[2];
+  if (dx * dx + dz * dz > outer.radius ** 2) return floor;
+  // The octagon's flat faces have normals along the axes and both diagonals.
+  const radius = Math.max(dx, dz, (dx + dz) * Math.SQRT1_2) / Math.cos(Math.PI / 8);
+  const top = PLAZA_STEPS.find(step => radius <= step.radius) ?? outer;
+  if (top === outer) {
+    const sector = Math.PI / 24;
+    const angle = Math.atan2(dz, dx) % sector - sector * 0.5;
+    if (Math.hypot(dx, dz) * Math.cos(angle) > outer.radius * Math.cos(sector * 0.5)) return floor;
+  }
+  return Math.max(floor, heightAt(cx, cz) + top.height);
+}
+
 export function normalAt(x: number, z: number, eps = 1): { x: number; y: number; z: number } {
   const hl = heightAt(x - eps, z);
   const hr = heightAt(x + eps, z);

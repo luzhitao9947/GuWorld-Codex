@@ -1,5 +1,6 @@
 """Fit the attributed MPFB2 body/head and eye surfaces to GuWorld's head pivot."""
 import hashlib
+import gzip
 import json
 from pathlib import Path
 
@@ -14,11 +15,13 @@ BROWS = ROOT / 'ArtQA/references/characters/makehuman_core_brows'
 def fitted(vertex):
     x, y, z = vertex
     # The head turns about GuWorld's pivot. Extend the neck under the standing collar.
-    neck = max(0, min(1, (6.42 - y) / 0.53))
+    # Height alone also selects the point of the chin. Limit neck extension to the throat.
+    throat = max(0, min(1, (1.36 - z) / 0.54))
+    neck = max(0, min(1, (6.42 - y) / 0.53)) * throat
     return [round(x * 0.104, 6), round((y - 7.2842) * 0.109 - neck * 0.048, 6), round((z - 0.69) * 0.108, 6)]
 
 
-def mesh(faces, vertices, texcoords):
+def mesh(faces, vertices, texcoords, source_indices=None):
     by_index = {}
     positions = []
     triangles = []
@@ -28,6 +31,8 @@ def mesh(faces, vertices, texcoords):
         for original, _ in face:
             if original not in by_index:
                 by_index[original] = len(positions) // 3
+                if source_indices is not None:
+                    source_indices[original] = by_index[original]
                 positions.extend(fitted(vertices[original]))
             indices.append(by_index[original])
         for corner in range(1, len(indices) - 1):
@@ -110,6 +115,47 @@ def fitted_brows(base_vertices):
     return mesh(faces, vertices, texcoords)
 
 
+def export_targets(source_indices, vertices):
+    folder = SOURCE.parent / 'targets'
+    shapes = {}
+    for record in json.loads((folder / 'sources.json').read_text(encoding='utf8')):
+        name = record['file']
+        source = (folder / name).read_bytes()
+        if hashlib.sha256(source).hexdigest() != record['sha256']:
+            raise ValueError(f'Unexpected target file: {name}')
+        sparse = []
+        deltas = {}
+        for line in gzip.decompress(source).decode().splitlines():
+            if not line or line.startswith('#'):
+                continue
+            original, dx, dy, dz = line.split()
+            deltas[int(original)] = (float(dx), float(dy), float(dz))
+            mapped = source_indices.get(int(original))
+            if mapped is not None:
+                sparse.extend([mapped, round(float(dx) * 0.104, 6), round(float(dy) * 0.109, 6), round(float(dz) * 0.108, 6)])
+        if not sparse:
+            raise ValueError(f'Target has no head vertices: {name}')
+        if name.startswith('asian-'):
+            # These full-body shapes include the change of stature. Align to the eye line, and
+            # attenuate towards the collar to preserve the existing skeleton's neck attachment.
+            shifted = []
+            for i, xyz in enumerate(vertices):
+                delta = deltas.get(i, (0, 0, 0))
+                weight = max(0, min(1, (xyz[1] - 5.95) / 0.5))
+                shifted.append(tuple(c + weight * (d - offset) for c, d, offset in zip(xyz, delta, (0, *deltas[6785][1:]))))
+            brow = fitted_brows(shifted)['positions']
+            rest = fitted_brows(vertices)['positions']
+            shapes[name.split('.')[0] + '-brows'] = [round(a - b, 6) for a, b in zip(brow, rest)]
+            sparse = []
+            for original, mapped in source_indices.items():
+                if original not in deltas:
+                    continue
+                a, b = fitted(shifted[original]), fitted(vertices[original])
+                sparse.extend([mapped, *[round(next_value - value, 6) for next_value, value in zip(a, b)]])
+        shapes[name.removesuffix('.target.gz')] = sparse
+    OUTPUT.with_name('mpfb-targets.json').write_text(json.dumps(shapes, separators=(',', ':')) + '\n', encoding='utf8', newline='\n')
+
+
 def main():
     source = SOURCE.read_bytes()
     if hashlib.sha256(source).hexdigest() != SOURCE_SHA256:
@@ -131,10 +177,14 @@ def main():
         elif values[0] == 'f' and group in faces:
             faces[group].append([(int(field.split('/')[0]) - 1, int(field.split('/')[1]) - 1) for field in values[1:]])
     faces['body'] = trim_neck(faces['body'], vertices, texcoords)
-    result = {key: mesh(faces[source], vertices, texcoords) for key, source in [('head', 'body'), ('leftEye', 'helper-l-eye'), ('rightEye', 'helper-r-eye')]}
+    source_indices = {}
+    result = {'head': mesh(faces['body'], vertices, texcoords, source_indices)}
+    result['leftEye'] = mesh(faces['helper-l-eye'], vertices, texcoords)
+    result['rightEye'] = mesh(faces['helper-r-eye'], vertices, texcoords)
+    export_targets(source_indices, vertices)
     result['brows'] = fitted_brows(vertices)
     OUTPUT.parent.mkdir(exist_ok=True)
-    OUTPUT.write_text(json.dumps(result, separators=(',', ':')) + '\n', encoding='utf-8')
+    OUTPUT.write_text(json.dumps(result, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
     for name, data in result.items():
         print(f'{name}: {len(data["positions"]) // 3} vertices, {len(data["indices"]) // 3} triangles')
 

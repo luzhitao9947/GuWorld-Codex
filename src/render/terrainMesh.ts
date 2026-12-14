@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { WORLD, fbm } from '../engine/terrain';
 import { bambooLitter, type TextureLibrary } from './textures';
-import type { TerrainStripeResult, WorldWorkerPool } from './workerPool';
+import { WORLD_BATCH_COUNT, type TerrainStripeResult, type WorldWorkerPool } from './workerPool';
 
 export interface TerrainRig {
   group: THREE.Group;
@@ -24,7 +24,7 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
   const totalVerts = cols * rows;
 
   // Dispatch parallel terrain stripes across all CPU workers concurrently with CC0 texture loading!
-  const stripeCount = pool.size;
+  const stripeCount = WORLD_BATCH_COUNT;
   const stripeJobs: Promise<TerrainStripeResult>[] = [];
   for (let s = 0; s < stripeCount; s++) {
     const rowStart = Math.floor((s * rows) / stripeCount);

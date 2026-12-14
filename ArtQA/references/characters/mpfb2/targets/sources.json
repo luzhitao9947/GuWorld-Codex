@@ -1,0 +1,92 @@
+[
+  {
+    "file": "eye-left-closure.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/expression/units/asian/eye-left-closure.target.gz",
+    "sha256": "0d52fee2d66b933ece83f3c7aa48e85bfe85e8adbed0931dbd37025866a1a67d",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "eye-right-closure.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/expression/units/asian/eye-right-closure.target.gz",
+    "sha256": "0c99a5f559a1d67f630a329b9724fe3742a2c35709b8baa8a6d37903f35b9b77",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "mouth-compression.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/expression/units/asian/mouth-compression.target.gz",
+    "sha256": "c1dad4335810949a4591794023de4cf502a677c0aa59d40f7e70b99d4aac20c1",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "l-cheek-volume-incr.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/cheek/l-cheek-volume-incr.target.gz",
+    "sha256": "75bf330b96d0036c46f779ed003782c7380c77dd06c14fd80f1fa20a5093fee1",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "r-cheek-volume-incr.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/cheek/r-cheek-volume-incr.target.gz",
+    "sha256": "4df3e61e843c2d3381ef534e90d347b6b8ea763428d69eba8ef2ed5ab0affb8c",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "chin-width-incr.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/chin/chin-width-incr.target.gz",
+    "sha256": "68764b6ec7c923597beaaf643f71c41f00c93639d9bb522c169c279db2ad299e",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "chin-height-decr.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/chin/chin-height-decr.target.gz",
+    "sha256": "1f4196d330b418d576e9400a754cb99d7e60b069ee8fdef645713f84db984e0c",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "nose-scale-horiz-decr.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/nose/nose-scale-horiz-decr.target.gz",
+    "sha256": "95d8dc4a3589bbb6105191abc6e3cae47c3c424ce189b5f0a611dc098806060d",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "nose-scale-depth-incr.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/nose/nose-scale-depth-incr.target.gz",
+    "sha256": "49f63b72f04f637ed38061acce579c0948d29175d949bf21e6bfed354c0a10bf",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "mouth-scale-horiz-decr.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/mouth/mouth-scale-horiz-decr.target.gz",
+    "sha256": "aed1a3c27224d12828de1ffc3fe9c2895f4389417d016016dd4f1fefccdbc6c9",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "mouth-scale-vert-decr.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/mouth/mouth-scale-vert-decr.target.gz",
+    "sha256": "0b1fdda3c01093fadefcb0f12da363ede8a90fb5aaa5791088b732802031fc4d",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "l-eye-epicanthus-in.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/eyes/l-eye-epicanthus-in.target.gz",
+    "sha256": "0dd894060ea9f420c7db57599d228e5df59f8836f794eb3172668c02dd4ef7ef",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "r-eye-epicanthus-in.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/eyes/r-eye-epicanthus-in.target.gz",
+    "sha256": "ec5e5b256e6529b0791cae2d7dc29f1aedaf381b6930d1d38c01c72643276bcc",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "asian-male-young.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/macrodetails/asian-male-young.target.gz",
+    "sha256": "0928ed8b9f08f60afb9884cf9e9f33a939ed3a85d7f136de9ccc88a76981d6d7",
+    "license": "CC0-1.0"
+  },
+  {
+    "file": "asian-female-young.target.gz",
+    "source": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/3dd4b202ab5c2f1ac47e391d89302e0258ca3803/src/mpfb/data/targets/macrodetails/asian-female-young.target.gz",
+    "sha256": "ee17da733288434e5b6fa120497f1fa6e72bf7faad5d694b0431d7275139170d",
+    "license": "CC0-1.0"
+  }
+]

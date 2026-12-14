@@ -393,7 +393,23 @@ export const NPC_DEFS: NpcDef[] = [
 
 export const NPC_BY_ID: ReadonlyMap<string, NpcDef> = new Map(NPC_DEFS.map((n) => [n.id, n]));
 
+// Ground-level meeting places along the two sides of the academy stair, clear of the raised deck.
+const academyYard: Record<string, [number, number]> = {
+  academy_elder: [7.1, 2.6],
+  fangyuan: [5.1, 4.5],
+  fangzheng: [6.2, -1.0],
+  gu_qin: [6.6, -3.0],
+  gu_shizhu: [5.1, 6.3],
+};
+
+export function academyPosition(id: string): { x: number; z: number } {
+  const centre = landmark('academy');
+  const [dx, dz] = academyYard[id] ?? [7.2, 0];
+  return { x: centre.x + dx, z: centre.z + dz };
+}
+
 export function homeOf(def: NpcDef): { x: number; z: number } {
+  if (def.homeLandmark === 'academy') return academyPosition(def.id);
   return at(def.homeLandmark);
 }
 
