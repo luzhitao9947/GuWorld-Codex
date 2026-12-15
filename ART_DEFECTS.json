@@ -30,7 +30,22 @@
         "ArtQA/candidate/run-E0ujj7/A04.png",
         "ArtQA/candidate/run-E0ujj7/A04-fangyuan-night.png"
       ],
-      "r3_report": "docs/art-recovery/R3_DESKTOP_ZH.md"
+      "r3_report": "docs/art-recovery/R3_DESKTOP_ZH.md",
+      "latest_diagnostic": {
+        "status": "REPRODUCED_STUDIO_ONLY",
+        "evidence": "ArtQA/sculpt-intake/fangyuan-lid-audit.json",
+        "report": "docs/art-recovery/SCULPT_INTAKE_ZH.md",
+        "observed": "1080p 同机位原检查室：开眼 0 对，闭合峰值每眼 55 对互不共点的上下睑面严格相交；中央睑缘垂直间距 +6.515 mm → −1.768 mm，不是穿透深度。",
+        "cause": "拟合后的上睑仍沿旧闭眼目标下移约 8.283 mm，超过现有中央间隙；暗部还与上眼区顶点着色相关，不是露出的虹膜或单纯灯光问题。",
+        "next": "待可编辑手雕源或交互式 Blender，重定睑缘形体及闭眼行程，在同光正脸、两侧斜视逐帧验证，再入游戏。",
+        "not_run": [
+          "手工改模",
+          "绑定重做",
+          "新模型游戏接入",
+          "Windows实机",
+          "美术批准"
+        ]
+      }
     },
     {
       "id": "CHAR-02",
