@@ -4,7 +4,8 @@
 // animated bamboo-canopy dappled sunlight shader that makes the mountain floor breathe with wind.
 
 import * as THREE from 'three';
-import { WORLD, fbm } from '../engine/terrain';
+import { ACADEMY } from './academy';
+import { WORLD, fbm, LANDMARKS } from '../engine/terrain';
 import { bambooLitter, type TextureLibrary } from './textures';
 import { WORLD_BATCH_COUNT, type TerrainStripeResult, type WorldWorkerPool } from './workerPool';
 
@@ -112,6 +113,9 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
 
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = uTime;
+    shader.uniforms.uAcademy = { value: new THREE.Vector4(LANDMARKS.academy.x, LANDMARKS.academy.z,
+      Math.cos(ACADEMY.rotation), Math.sin(ACADEMY.rotation)) };
+    shader.uniforms.uDeck = { value: new THREE.Vector3((ACADEMY.width + 1.5) / 2, (ACADEMY.depth + 1.9) / 2, ACADEMY.stairRun) };
     shader.uniforms.uMapHumus = { value: humus.map };
     shader.uniforms.uMapGrass = { value: grass.map };
     shader.uniforms.uMapMud = { value: mud.map };
@@ -152,6 +156,8 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
         '#include <common>',
         `#include <common>
         uniform float uTime;
+        uniform vec4 uAcademy;
+        uniform vec3 uDeck;
         uniform sampler2D uMapHumus;
         uniform sampler2D uMapGrass;
         uniform sampler2D uMapMud;
@@ -242,6 +248,24 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
         float dapple = smoothstep(0.34, 0.78, terrainMacro(swayUv) * 0.65 + terrainMacro(swayUv * 2.1) * 0.35);
         albedo *= mix(1.0, 0.56 + dapple * 0.52, bambooShade * 0.85);
 
+        // Raised timber blocks grass under the school. Eave runoff wets a narrow strip, while
+        // the worn approach joins the path at the stair foot. Reuse existing PBR reads; no decal.
+        vec2 rel = uvW - uAcademy.xy;
+        float schoolWear = 0.0;
+        if (dot(rel, rel) < 144.0) {
+          vec2 yard = mat2(uAcademy.z, uAcademy.w, -uAcademy.w, uAcademy.z) * rel;
+          vec2 edge = abs(yard) - uDeck.xy;
+          float footprint = max(edge.x, edge.y);
+          float grain = (fineA - 0.25) * 0.48 + (fineB - 0.25) * 0.35;
+          float shade = 1.0 - smoothstep(-0.42, 0.46, footprint + grain);
+          float drip = 1.0 - smoothstep(0.03, 0.48, abs(footprint - 0.69 + grain));
+          vec2 track = yard - vec2(0.0, uDeck.y + uDeck.z);
+          schoolWear = 1.0 - smoothstep(0.74, 1.48, length(track * vec2(1.0, 0.44)) + grain);
+          albedo = mix(albedo, cMud * 0.66, shade * 0.88);
+          albedo = mix(albedo, mix(cMud, cStone, 0.64) * 0.81, schoolWear * 0.90);
+          wet = max(wet, (0.51 * drip + 0.19 * shade) * (1.0 - schoolWear));
+        }
+
         // Darkened damp stone/mud edge near the stream
         albedo *= mix(1.0, 0.42, wet * 0.92);
         diffuseColor.rgb *= albedo;`,
@@ -252,7 +276,8 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
         float rHumus = texture2D(uRoughHumus, vTerrainWorldPos.xz * 0.14).g;
         float rRock  = triplanarTex(uRoughRock, vTerrainWorldPos, vTerrainWorldNormal, 0.12).g;
         roughnessFactor = clamp(mix(rHumus, rRock, vSplat.w) * 0.4 + 0.66, 0.68, 0.98);
-        roughnessFactor = mix(roughnessFactor, 0.2, vExtra.x * 0.85);`,
+        roughnessFactor = mix(roughnessFactor, 0.66, schoolWear);
+        roughnessFactor = mix(roughnessFactor, 0.2, wet * 0.85);`,
       )
       .replace(
         '#include <normal_fragment_maps>',
@@ -262,6 +287,7 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
         vec3 nS = texture2D(uNormStone, uvN * 0.19).xyz * 2.0 - 1.0;
         vec3 nR = texture2D(uNormRock, uvN * 0.12).xyz * 2.0 - 1.0;
         vec3 nMix = normalize(nH * max(0.05, 1.0 - vSplat.x - vSplat.z - vSplat.w) + nG * vSplat.x + nS * vSplat.z + nR * vSplat.w);
+        nMix = mix(nMix, nS, schoolWear * 0.64);
         // Two finer octaves — about a metre, then a few decimetres — the last faded out with distance so far ground
         // does not shimmer
         vec3 nMid = texture2D(uNormGrass, uvN * 0.72 + vec2(0.19, 0.43)).xyz * 2.0 - 1.0;

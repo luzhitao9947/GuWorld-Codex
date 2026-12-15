@@ -634,15 +634,20 @@ export function lanternPaper(lib: TextureLibrary): THREE.Texture {
   );
 }
 
-/** Lattice window: dark wood grid over warm paper (paper is the transparent part). */
-export function latticeWindow(lib: TextureLibrary): THREE.Texture {
+/** Bake both channels from the same lattice so fine bars survive mip filtering. Black in
+ * the emission map blocks lamplight, while side-lit paper can still reflect cool daylight. */
+export function latticeWindow(lib: TextureLibrary, emission = false): THREE.Texture {
   return lib.proceduralSized(
-    'lattice',
+    emission ? 'lattice-emission' : 'lattice-paper',
     256,
     256,
     (ctx, w, h) => {
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = '#2a1d13';
+      const paper = ctx.createRadialGradient(w * 0.45, h * 0.55, 0, w / 2, h / 2, w * 0.65);
+      paper.addColorStop(0, emission ? '#fff' : '#efdfbd');
+      paper.addColorStop(1, emission ? '#51432f' : '#ae9873');
+      ctx.fillStyle = paper;
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = emission ? '#000' : '#2a1d13';
       const bar = 9;
       for (let i = 0; i <= 4; i++) {
         ctx.fillRect((w / 4) * i - bar / 2, 0, bar, h);
@@ -652,7 +657,7 @@ export function latticeWindow(lib: TextureLibrary): THREE.Texture {
       ctx.fillRect(0, h - 14, w, 14);
       ctx.fillRect(0, 0, 14, h);
       ctx.fillRect(w - 14, 0, 14, h);
-      ctx.strokeStyle = '#2a1d13';
+      ctx.strokeStyle = emission ? '#000' : '#2a1d13';
       ctx.lineWidth = 5;
       for (let gx = 0; gx < 4; gx++) {
         for (let gy = 0; gy < 4; gy++) {
@@ -668,7 +673,7 @@ export function latticeWindow(lib: TextureLibrary): THREE.Texture {
         }
       }
     },
-    true,
+    !emission,
   );
 }
 

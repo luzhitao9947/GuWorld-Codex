@@ -12,6 +12,7 @@
 //   - Flower Wine Monk inheritance fissure, animated carved stone door & golden Earth Store Flower
 
 import * as THREE from 'three';
+import { academyRoof, dressTimber, ACADEMY } from './academy';
 import { DOOR_POEM } from '../engine/inheritance';
 import { Rng } from '../engine/rng';
 import { LANDMARKS, PLAZA_STEPS, heightAt, streamSurfaceAt } from '../engine/terrain';
@@ -62,7 +63,6 @@ interface Mats {
   rockGrottoShell: THREE.MeshStandardMaterial;
   mossWood: THREE.MeshStandardMaterial;
   windowPaper: THREE.MeshStandardMaterial;
-  lattice: THREE.MeshStandardMaterial;
   lanternMat: THREE.MeshStandardMaterial;
   lanternHaloMat: THREE.SpriteMaterial;
   bronze: THREE.MeshStandardMaterial;
@@ -237,15 +237,15 @@ function addWindow(
   const grp = new THREE.Group();
   grp.position.set(x, y, z);
   grp.rotation.y = rotY;
-  const paper = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mats.windowPaper);
-  const frame = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.04, h + 0.04), mats.lattice);
-  frame.position.z = 0.02;
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.04, h + 0.04), mats.windowPaper);
+  paper.position.z = 0.02;
+  paper.receiveShadow = true;
   // Protruding carved wooden sill & lintel for genuine 3D architectural relief
   const sill = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, 0.1, 0.22), mats.darkWood);
   sill.position.set(0, -h * 0.5 - 0.05, 0.07);
   const lintel = new THREE.Mesh(new THREE.BoxGeometry(w + 0.22, 0.1, 0.18), mats.darkWood);
   lintel.position.set(0, h * 0.5 + 0.05, 0.06);
-  grp.add(paper, frame, sill, lintel);
+  grp.add(paper, sill, lintel);
   parent.add(grp);
 }
 
@@ -350,7 +350,35 @@ function addAcademyPorch(g: THREE.Group, mats: Mats, deckW: number, deckD: numbe
     piece(mats.pillarWood, 0.12, 0.55, 0.14, side * 5.0, lift - 0.50, front - 0.56).rotation.z = side * Math.PI / 4;
   }
 
-  const run = 1.85;
+  // Tie the window casings, upper lintels and lower damp skirt to the post grid.
+  const wallZ = ACADEMY.depth / 2;
+  const halfW = ACADEMY.width / 2;
+  piece(mats.pillarWood, halfW * 2, 0.15, 0.16, 0, deckY + 2.64, wallZ + 0.035);
+  for (const side of [-1, 1]) {
+    const mid = side * halfW * 0.56;
+    for (const edge of [-1, 1]) {
+      piece(mats.pillarWood, 0.095, 2.55, 0.15, mid + edge * 0.83, deckY + 1.28, wallZ + 0.065);
+    }
+    piece(mats.darkWood, halfW - 1.02, 0.11, 0.15, side * (halfW + 1.02) / 2, deckY + 0.49, wallZ + 0.062);
+    piece(mats.pillarWood, 0.13, 2.52, 0.22, side * 0.99, deckY + 1.26, wallZ + 0.145);
+    for (const y of [0.12, 0.62, 1.84, 2.26]) {
+      piece(mats.pillarWood, 0.85, 0.078, 0.068, side * 0.44, deckY + y, wallZ + 0.201);
+    }
+    piece(mats.pillarWood, 0.065, 2.35, 0.065, side * 0.049, deckY + 1.19, wallZ + 0.211);
+    piece(mats.bronze, 0.115, 0.17, 0.042, side * 0.32, deckY + 1.20, wallZ + 0.214);
+    // Twin side galleries: return the handrail through the corner; no loose balusters.
+    piece(mats.darkWood, 0.1, 0.09, railZ * 2, side * corner, deckY + 0.17, 0);
+    for (let k = 1; k <= 20; k++) {
+      piece(mats.pillarWood, 0.067, 0.58, 0.065, side * corner, deckY + 0.45, railZ - k * railZ / 10);
+    }
+    for (const sz of [-railZ, 0]) {
+      piece(mats.pillarWood, 0.18, eaveY - deckY, 0.18, side * corner, (eaveY + deckY) / 2, sz);
+      piece(mats.stoneWall, 0.29, 0.20, 0.29, side * corner, deckY + 0.1, sz);
+    }
+    piece(mats.pillarWood, 0.25, 0.19, railZ * 2, side * corner, eaveY, 0);
+  }
+
+  const run = ACADEMY.stairRun;
   const foot = new THREE.Vector3(0, 0, front + run).applyEuler(g.rotation).add(g.position);
   const bottomY = heightAt(foot.x, foot.z) - g.position.y + 0.08;
   const rise = deckY - bottomY;
@@ -411,6 +439,15 @@ function buildStiltHouse(
   const floors = opts.floors ?? 1;
   const deckW = w + 1.5;
   const deckD = d + 1.9;
+
+  if (opts.academy) {
+    // Lift the heavy second tint on the scanned lumber, especially below the deep roof.
+    // These clones keep the original UV transforms and texture storage.
+    const pillarWood = mats.pillarWood.clone(), darkWood = mats.darkWood.clone();
+    pillarWood.color.setHex(0xcaa587);
+    darkWood.color.setHex(0xd2b395);
+    mats = { ...mats, pillarWood, darkWood };
+  }
 
   // Timber stilt legs + stone plinths + diagonal X-braces
   const stiltX = [-deckW * 0.44, 0, deckW * 0.44];
@@ -533,11 +570,11 @@ function buildStiltHouse(
         const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(2.05, dh + 0.18, 0.22), mats.pillarWood);
         doorFrame.position.set(0, curY + dh * 0.5 + 0.05, fd * 0.5 + 0.04);
         const door = new THREE.Mesh(new THREE.BoxGeometry(1.75, dh, 0.12), mats.darkWood);
-        door.position.set(0, curY + dh * 0.5, fd * 0.5 + 0.08);
+        door.position.set(0, curY + dh * 0.5, fd * 0.5 + (opts.academy ? 0.14 : 0.08));
         g.add(doorFrame, door);
         for (const kx of [-0.32, 0.32]) {
           const ring = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.018, 6, 12), mats.bronze);
-          ring.position.set(kx, curY + dh * 0.48, fd * 0.5 + 0.16);
+          ring.position.set(kx, curY + dh * 0.48, fd * 0.5 + (opts.academy ? 0.247 : 0.16));
           g.add(ring);
         }
       }
@@ -557,7 +594,7 @@ function buildStiltHouse(
       skirt.position.y = curY + fh - 0.15;
       g.add(skirt);
     } else {
-      const mainRoof = makeCurvedRoof(fw + 3.1, fd + 3.3, Math.max(2.15, fd * 0.35), mats);
+      const mainRoof = (opts.academy ? academyRoof : makeCurvedRoof)(fw + 3.1, fd + 3.3, Math.max(2.15, fd * 0.35), mats);
       mainRoof.position.y = curY + fh - 0.12;
       g.add(mainRoof);
     }
@@ -571,6 +608,16 @@ function buildStiltHouse(
       new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.42, metalness: 0.18 }),
     );
     sign.position.set(0, lift + opts.wallH - 0.2, d * 0.5 + 0.78);
+    if (opts.academy) {
+      // The old sign intersected the lintel; only the lower halves of the characters were legible.
+      sign.position.set(0, lift + opts.wallH - 0.55, d * 0.5 + 0.90);
+      sign.scale.y = 0.84;
+      // Map calligraphy only to the board face; edges are timber, not miniature signs.
+      const uv = sign.geometry.getAttribute('uv');
+      for (let i = 0; i < uv.count; i++) {
+        if (sign.geometry.attributes.normal.getZ(i) < 0.5) uv.setXY(i, 0.075, 0.35);
+      }
+    }
     g.add(sign);
   }
 
@@ -584,6 +631,18 @@ function buildStiltHouse(
     }
   }
 
+  if (opts.academy) {
+    let seed = 0;
+    const timber = new Set([mats.pillarWood, mats.darkWood, mats.woodFloor]);
+    g.traverse((obj) => {
+      if (!(obj instanceof THREE.Mesh) || !timber.has(obj.material)) return;
+      // Geometry below the lantern pivot is animated; keep its shadow flags as authored.
+      if (obj.geometry instanceof THREE.BoxGeometry && obj.parent === g) {
+        dressTimber(obj.geometry, obj.material, seed++);
+        obj.castShadow = obj.receiveShadow = true;
+      }
+    });
+  }
   colliders.push({ kind: 'box', cx: opts.x, cz: opts.z, hx: w * 0.52, hz: d * 0.52, rot,
     deck: { halfWidth: deckW / 2, halfDepth: deckD / 2 } });
   return g;
@@ -1962,17 +2021,14 @@ export async function buildArchitecture(texLib: TextureLibrary): Promise<Archite
         causticZ: LANDMARKS.springAltar.z, indirect: 1.15 },
     ),
     mossWood: texLib.pbrMaterial('moss_wood', 1, 2, { roughness: 0.9 }),
+    // The lattice and paper now share one opaque surface. This preserves subpixel coverage
+    // at distance and lets mergeStaticMeshes batch the windows per cell.
     windowPaper: new THREE.MeshStandardMaterial({
-      color: 0xe6d6b4,
+      map: latticeWindow(texLib),
+      emissiveMap: latticeWindow(texLib, true),
       emissive: new THREE.Color(0xffb85c),
       emissiveIntensity: 0.15,
-      roughness: 0.7,
-    }),
-    lattice: new THREE.MeshStandardMaterial({
-      map: latticeWindow(texLib),
-      transparent: true,
-      alphaTest: 0.35,
-      roughness: 0.85,
+      roughness: 0.82,
     }),
     lanternMat: new THREE.MeshStandardMaterial({
       map: lanternPaper(texLib),
@@ -2018,9 +2074,12 @@ export async function buildArchitecture(texLib: TextureLibrary): Promise<Archite
   group.add(buildVillageProps(mats, texLib, banners));
 
   const ac = LANDMARKS.academy;
+  const academyRotation = ACADEMY.rotation;
+  const academyWall = texLib.pbrMaterial('worn_mossy_plasterwall', 3.35, 1.12,
+    { color: 0xe4d9c4, roughness: 0.96 });
   group.add(
     buildStiltHouse(
-      { x: ac.x, z: ac.z, rot: Math.PI * 0.42, width: 11.2, depth: 7.4, wallH: 3.3, deckLift: 1.5, floors: 1, wallMat: mats.plaster, signText: '古月学堂', addLanterns: true, academy: true },
+      { x: ac.x, z: ac.z, rot: academyRotation, width: ACADEMY.width, depth: ACADEMY.depth, wallH: ACADEMY.wallH, deckLift: ACADEMY.lift, floors: 1, wallMat: academyWall, signText: '古月学堂', addLanterns: true, academy: true },
       mats, texLib, lanterns, colliders,
     ),
   );
@@ -2073,13 +2132,23 @@ export async function buildArchitecture(texLib: TextureLibrary): Promise<Archite
     [LANDMARKS.plaza.x, LANDMARKS.plaza.z],
     [LANDMARKS.shop.x, LANDMARKS.shop.z],
     [LANDMARKS.tower.x, LANDMARKS.tower.z + 7],
-    [LANDMARKS.academy.x + 5, LANDMARKS.academy.z + 2],
   ]) {
     const pl = new THREE.PointLight(0xffa452, 0, 34, 1.45);
     pl.position.set(lx, heightAt(lx, lz) + 5.0, lz);
     villageLights.push(pl);
     group.add(pl);
   }
+
+  // Route the same total night intensity to the two porch fixtures, below the eaves rather
+  // than above the tiles. Both are pooled by WorldScene; the forward-light count stays fixed.
+  const schoolLights = [-1, 1].map((side) => {
+    const light = new THREE.PointLight(0xffae67, 0, 10, 1.65);
+    light.position.set(side * ACADEMY.width * 0.36, ACADEMY.lift + ACADEMY.wallH - 0.66, ACADEMY.depth / 2 + 1.1)
+      .applyAxisAngle(new THREE.Vector3(0, 1, 0), academyRotation)
+      .add(new THREE.Vector3(ac.x, heightAt(ac.x, ac.z), ac.z));
+    group.add(light);
+    return light;
+  });
 
   // 2. Spirit Spring & Inheritance Site
   const cave = buildSpiritSpringCave(mats, texLib, colliders);
@@ -2197,6 +2266,9 @@ export async function buildArchitecture(texLib: TextureLibrary): Promise<Archite
       for (let i = 0; i < villageLights.length; i++) {
         const flick = 0.92 + Math.sin(animTime * 5.2 + i * 2.1) * 0.08;
         villageLights[i].intensity = THREE.MathUtils.lerp(villageLights[i].intensity, targetVill * flick, Math.min(1, dt * 3));
+      }
+      for (const fixture of schoolLights) {
+        fixture.intensity = THREE.MathUtils.lerp(fixture.intensity, targetVill * 0.5, Math.min(1, dt * 3));
       }
       const targetTorch = 0.6 + 4.6 * sky.lampMix;
       for (let i = 0; i < gate.torchLights.length; i++) {

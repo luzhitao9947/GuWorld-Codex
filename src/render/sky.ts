@@ -487,14 +487,15 @@ export class SkyRig {
     this.horizonColor.copy(this.cHorizon);
     this.canopyColor.copy(this.cHorizon).multiplyScalar(0.2).lerp(this.canopyDark, 0.7);
 
-    // Hero rim from behind the subject (opposite the camera): a thin luminous outline that keeps dark robes
-    // and night silhouettes readable without flattening the scene
+    // This light is on the camera side. Let it act as a cool bounce when the key is behind
+    // the subject, avoiding a global exposure lift or changing the night palette.
     camera.getWorldDirection(this.camFwd);
     this.heroRim.position.set(inp.focusX - this.camFwd.x * 46, inp.focusY + 22, inp.focusZ - this.camFwd.z * 46);
     this.heroRim.target.position.set(inp.focusX, inp.focusY + 1, inp.focusZ);
     this.heroRim.target.updateMatrixWorld();
     this.heroRim.color.copy(useSun ? HERO_RIM_DAY : HERO_RIM_NIGHT);
-    this.heroRim.intensity = (0.16 * dayWeight + 0.62 * nightWeight) * (1 - inp.cloud * 0.25);
+    const backlight = THREE.MathUtils.smoothstep(this.camFwd.dot(this.sunDir), 0.04, 0.78);
+    this.heroRim.intensity = ((0.16 + 0.46 * backlight) * dayWeight + 0.62 * nightWeight) * (1 - inp.cloud * 0.25);
 
     // Aerial perspective: dawn valleys and foul weather thicken the haze and let it rise higher; a clear
     // afternoon leaves the ridges sharp
