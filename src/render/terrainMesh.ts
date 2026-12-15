@@ -5,6 +5,7 @@
 
 import * as THREE from 'three';
 import { ACADEMY } from './academy';
+import { academyGrassAt } from './academyYard';
 import { WORLD, fbm, LANDMARKS } from '../engine/terrain';
 import { bambooLitter, type TextureLibrary } from './textures';
 import { WORLD_BATCH_COUNT, type TerrainStripeResult, type WorldWorkerPool } from './workerPool';
@@ -63,6 +64,15 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
       const idx = iz * cols + ix;
       uvs[idx * 2] = ix / segX;
       uvs[idx * 2 + 1] = v;
+      // Damp packed soil in the joints. Fade to the existing splat on the verge.
+      const growth = academyGrassAt(positions[idx * 3], positions[idx * 3 + 2]);
+      if (growth < 1) {
+        const k = idx * 4;
+        splats[k] *= growth;
+        splats[k + 1] = THREE.MathUtils.lerp(0.56, splats[k + 1], growth);
+        splats[k + 2] = THREE.MathUtils.lerp(0.31, splats[k + 2], growth);
+        splats[k + 3] *= growth;
+      }
     }
   }
 
@@ -100,7 +110,8 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
     const ix = Math.round((x - WORLD.minX) / stepX);
     const iz = Math.round((z - WORLD.minZ) / stepZ);
     if (ix < 0 || iz < 0 || ix >= cols || iz >= rows) return 0;
-    return splats[(iz * cols + ix) * 4];
+    // The nearest sample is over a metre wide; also check the actual tuft centre.
+    return Math.min(splats[(iz * cols + ix) * 4], academyGrassAt(x, z));
   };
 
   const uTime = { value: 0 };
@@ -258,12 +269,14 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
           float footprint = max(edge.x, edge.y);
           float grain = (fineA - 0.25) * 0.48 + (fineB - 0.25) * 0.35;
           float shade = 1.0 - smoothstep(-0.42, 0.46, footprint + grain);
-          float drip = 1.0 - smoothstep(0.03, 0.48, abs(footprint - 0.69 + grain));
+          float runoff = terrainMacro(uvW * 0.92);
+          float drip = (1.0 - smoothstep(0.03, 0.45, abs(footprint - 0.69 + grain + runoff * 0.13)))
+            * smoothstep(0.19, 0.87, runoff);
           vec2 track = yard - vec2(0.0, uDeck.y + uDeck.z);
           schoolWear = 1.0 - smoothstep(0.74, 1.48, length(track * vec2(1.0, 0.44)) + grain);
           albedo = mix(albedo, cMud * 0.66, shade * 0.88);
           albedo = mix(albedo, mix(cMud, cStone, 0.64) * 0.81, schoolWear * 0.90);
-          wet = max(wet, (0.51 * drip + 0.19 * shade) * (1.0 - schoolWear));
+          wet = max(wet, (0.34 * drip + 0.19 * shade) * (1.0 - schoolWear));
         }
 
         // Darkened damp stone/mud edge near the stream

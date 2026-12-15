@@ -8,6 +8,7 @@
 
 import * as THREE from 'three';
 import { Rng } from '../engine/rng';
+import { academyGrassAt } from './academyYard';
 import { bambooDensity, heightAt } from '../engine/terrain';
 import type { ResourceNode } from '../engine/worldEvents';
 import {
@@ -466,16 +467,20 @@ export async function buildVegetation(
   const grassInst = new THREE.InstancedMesh(grassGeo, grassMat, gCount);
   grassInst.receiveShadow = true;
   grassInst.layers.set(1);
+  // Thin the already seeded batch, not the worker RNG stream for later species.
+  let placed = 0;
   for (let i = 0; i < gCount; i++) {
     const k = i * 11;
+    if (academyGrassAt(grassData[k], grassData[k + 2]) < 0.72) continue;
     dummy.position.set(grassData[k], grassData[k + 1], grassData[k + 2]);
     dummy.scale.setScalar(grassData[k + 3]);
     dummy.rotation.set(0, grassData[k + 5], 0);
     dummy.updateMatrix();
-    grassInst.setMatrixAt(i, dummy.matrix);
+    grassInst.setMatrixAt(placed, dummy.matrix);
     color.setHSL(grassData[k + 8], grassData[k + 9], grassData[k + 10]);
-    grassInst.setColorAt(i, color);
+    grassInst.setColorAt(placed++, color);
   }
+  grassInst.count = placed;
   grassInst.instanceMatrix.needsUpdate = true;
   if (grassInst.instanceColor) grassInst.instanceColor.needsUpdate = true;
   group.add(grassInst);

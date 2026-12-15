@@ -13,6 +13,7 @@
 
 import * as THREE from 'three';
 import { academyRoof, dressTimber, ACADEMY } from './academy';
+import { academyPaving } from './academyYard';
 import { DOOR_POEM } from '../engine/inheritance';
 import { Rng } from '../engine/rng';
 import { LANDMARKS, PLAZA_STEPS, heightAt, streamSurfaceAt } from '../engine/terrain';
@@ -405,6 +406,40 @@ function addAcademyPorch(g: THREE.Group, mats: Mats, deckW: number, deckD: numbe
   }
 }
 
+/** A ventilated bamboo store, set back between the front stilts. Keep every
+ * piece behind the existing wall collider and clear of the stair opening. */
+function academyStore(mats: Mats): THREE.Group {
+  const store = new THREE.Group();
+  const put = (geo: THREE.BufferGeometry, mat: THREE.MeshStandardMaterial, x: number, y: number, z: number) => {
+    if (geo instanceof THREE.BoxGeometry && mat !== mats.bambooWall) dressTimber(geo, mat, store.children.length);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(x, y, z);
+    mesh.receiveShadow = mesh.castShadow = true;
+    store.add(mesh);
+    return mesh;
+  };
+  for (const side of [-1, 1]) {
+    const x = side * 3.32;
+    put(new THREE.BoxGeometry(4.28, 0.93, 0.06), mats.bambooWall, x, 0.68, 2.76);
+    for (const y of [0.22, 1.13]) put(new THREE.BoxGeometry(4.34, 0.095, 0.11), mats.darkWood, x, y, 2.82);
+    for (let i = -2; i <= 2; i++) {
+      put(new THREE.BoxGeometry(0.083, 1.36, 0.093), mats.pillarWood, x + i * 1.06, 0.68, 2.87);
+    }
+  }
+  // Covered crocks on the sheltered side. Roll the lip and foot into the profile.
+  const form = [[0.25, 0], [0.28, 0.04], [0.26, 0.08], [0.37, 0.38], [0.41, 0.6],
+    [0.395, 0.72], [0.32, 0.83], [0.27, 0.85], [0.27, 0.89], [0.31, 0.9], [0.305, 0.94]];
+  for (const [x, scale] of [[-4.17, 1], [-3.37, 0.72]]) {
+    const profile = form.map(([r, h]) => new THREE.Vector2(r * scale, h * scale));
+    put(new THREE.LatheGeometry(profile, 18), mats.clayJar, x, 0, 3.37);
+    put(new THREE.CylinderGeometry(0.29, 0.33, 0.048, 18), mats.woodFloor,
+      x, scale * 0.96, 3.37).scale.setScalar(scale);
+    put(new THREE.BoxGeometry(0.22, 0.06, 0.062), mats.pillarWood,
+      x, scale * 1.01, 3.37).rotation.y = scale * 4.1;
+  }
+  return store;
+}
+
 /** Build a complete stilt house (吊脚楼) with diagonal X-bracing, recessed door, stairs & handrails. */
 function buildStiltHouse(
   opts: {
@@ -495,6 +530,7 @@ function buildStiltHouse(
   // Front wooden staircase with side stringers & balusters
   if (opts.academy) {
     addAcademyPorch(g, mats, deckW, deckD, lift, opts.wallH);
+    g.add(academyPaving(texLib), academyStore(mats));
   } else {
     const stepCount = Math.max(4, Math.round(lift / 0.3));
     for (let s = 0; s < stepCount; s++) {
