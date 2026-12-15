@@ -1,0 +1,178 @@
+{
+  "scope": "READ_ONLY_DCC_WIP, NOT FOR INTEGRATION. Runtime-guide geometry and UV projection are diagnostic only. Not a comparison of game blink before/after; no new game asset used.",
+  "engine": "Blender 4.3.2",
+  "platform": "Linux cloud, CPU orthographic measurements",
+  "requested_dispatch": "gpt-6.3-astra / max",
+  "actual_backend": "UNVERIFIED",
+  "asset": "FangYuan_Blink_B01.blend",
+  "sha256": "6863fe35e495539329731adc477c55cc88cd5d9aac47b5fb0f1d4b3562953e3a",
+  "A01_sha256": "6bd4820d2563c5dff6558923dc4909b5afa12f0b069b67d38336e92d96a65041",
+  "keys": [
+    "Basis",
+    "Blink_B01"
+  ],
+  "saved_weight": 1,
+  "A01_matrix_Basis_faces_UV_exact": true,
+  "B01_key_delta": {
+    "n_vertices_gt_0.00001_mm": 532,
+    "max_mm": 6.834291,
+    "region_minmax_mm": [
+      [
+        -46.92269,
+        -144.31368,
+        1528.22898
+      ],
+      [
+        46.92269,
+        -111.94276,
+        1553.78176
+      ]
+    ],
+    "n_changed_outside_eye_region": 0
+  },
+  "skin": {
+    "sampled_region_triangles": 2918,
+    "uniform_samples": 41,
+    "max_strict_nonadjacent_pairs": 0,
+    "excluded": "shared indices, coplanar or tangent contacts, outside region; 0 is not continuous-time proof"
+  },
+  "poses_unrotated_plus_X_per_eye": [
+    {
+      "pose": "open",
+      "weight": 0,
+      "skin_pairs_both_eyes": 0,
+      "front_projected_globe_iris_pupil_mm2": [
+        131.75,
+        76.40625,
+        18.21875
+      ]
+    },
+    {
+      "pose": "half_close",
+      "weight": 0.5,
+      "skin_pairs_both_eyes": 0,
+      "front_projected_globe_iris_pupil_mm2": [
+        62.70312,
+        37.125,
+        7.65625
+      ]
+    },
+    {
+      "pose": "peak",
+      "weight": 1,
+      "skin_pairs_both_eyes": 0,
+      "front_projected_globe_iris_pupil_mm2": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "pose": "early07",
+      "weight": 0.9844606684,
+      "skin_pairs_both_eyes": 0,
+      "front_projected_globe_iris_pupil_mm2": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "pose": "early08",
+      "weight": 0.7688333063,
+      "skin_pairs_both_eyes": 0,
+      "front_projected_globe_iris_pupil_mm2": [
+        24.07812,
+        15.28125,
+        0.73438
+      ]
+    },
+    {
+      "pose": "reopened",
+      "weight": 0,
+      "skin_pairs_both_eyes": 0,
+      "front_projected_globe_iris_pupil_mm2": [
+        131.75,
+        76.40625,
+        18.21875
+      ]
+    }
+  ],
+  "game_reference": {
+    "eye_mesh_sha256": "e24367bfefe96f0c0661f5dc68f3c42a2a3f36f560dd9866dad645e10bf83f78",
+    "vertices_per_eye": 72,
+    "max_guide_match_error_mm": 0.000628,
+    "archived_studio_samples_checked": 13,
+    "max_archived_xyz_reproduction_error_mm": 0.00005219,
+    "iris_UV_radius_head_mm": 6.328125,
+    "pupil_UV_radius_head_mm": 2.578125,
+    "angles_deg": [
+      0,
+      45,
+      -45
+    ]
+  },
+  "peak": {
+    "ray_grid_step_mm": 0.0625,
+    "n_eye_angle_gaze_cases": 36,
+    "front_max_globe_area_mm2": 0,
+    "max_pupil_area_mm2": 0,
+    "unrotated_near_far_globe_areas_mm2": [
+      0.98828,
+      0.05859
+    ],
+    "max_iris_area_mm2": 0.00391,
+    "inner_corner_recheck_grid_step_mm": 0.0078125,
+    "inner_corner_max_turn_hit_iris_area_mm2": 0.00476,
+    "outer_rim_samples_per_eye": 448,
+    "min_outer_rim_frontal_y_separation_mm": 0.997961,
+    "eye_wall_guide_intersection_pairs_per_eye_unrotated": 139,
+    "guide_contacts_occluded_or_visible": {
+      "0": {
+        "surface_witnesses_within_0.001mm": 0,
+        "of_which_iris": 0,
+        "deeply_occluded_over_0.1mm": 278,
+        "in_front_of_recast_or_raycast_missed": 0
+      },
+      "45": {
+        "surface_witnesses_within_0.001mm": 0,
+        "of_which_iris": 0,
+        "deeply_occluded_over_0.1mm": 278,
+        "in_front_of_recast_or_raycast_missed": 0
+      },
+      "-45": {
+        "surface_witnesses_within_0.001mm": 0,
+        "of_which_iris": 0,
+        "deeply_occluded_over_0.1mm": 278,
+        "in_front_of_recast_or_raycast_missed": 0
+      }
+    }
+  },
+  "matched_renders": {
+    "image_count": 18,
+    "A01_and_reopen_equal_RGB": true,
+    "all_eye_windows_in_frame": true
+  },
+  "not_run": [
+    "Approved high-poly eyeball fit",
+    "Complete facial compression and blink blend",
+    "Full rig, exported character, engine gameplay",
+    "Windows, target GPU, art sign-off"
+  ],
+  "evidence_sha256": {
+    "B01-sweep.json": "c848354f72a1574cf682bbf807ddf5b33d729bf57eec43b14de5e84889973611",
+    "B01-peak.json": "b4ef27153599494bf5ffb3e1ec4379812fb402b0a8a4a67b0b8918ee59ae7a41",
+    "B01-canthus.json": "df6641f6313e596977fb42c1db7a76d2d81ac19ce5fef7326f52bc99e67386c2",
+    "B01-frames.json": "ad1ade5df67ae6444d4365552861559d08728c55dacf0fe5f7cba00e909d540d",
+    "driver.json": "779898735933a68d5454b100050419c55af5f57788293140f151a574877302c6"
+  },
+  "stage": "DCC_BLINK_WIP_ONLY",
+  "defect_status": "CHAR-01 PARTIAL",
+  "checkpoint_zip_sha256": "e2fee77f8dfce5a1da7fc190c1928a8832f2d29bbe194652f4a440e26da967b0",
+  "next_eye_reference": {
+    "stage": "UPSTREAM_BYTES_VERIFIED_NOT_FITTED",
+    "license": "CC0",
+    "obj_sha256": "da2493215b708a344c33dc72f2a9a5b8fa985dcc5a70ad3b208995cf871da8e1",
+    "url": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/eyes/high-poly"
+  }
+}
