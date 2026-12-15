@@ -1,0 +1,182 @@
+{
+  "scope": "Independent read-only Blender DCC checkpoint. No inferred driver, game integration, export, or final likeness approval.",
+  "blender": "4.3.2",
+  "asset": "FangYuan_Brows_E01.blend",
+  "sha256": "6d4ac332a659de2284c7123ccbd185445be21043536cb7666d6fa79c36ed9b43",
+  "baseline": "FangYuan_Expression_D01.blend",
+  "baseline_sha256": "267f18d31f3268d787f899a1009d3a0414e7931ccb843b19acd1757463cc29c5",
+  "source_identity": {
+    "preserved": "D01 head and four eye shells: coordinates, topology, vertex normals, UVs, face material/smoothing indices, transforms and parenting, material links / packed maps, saved shape keys and values, visibility. Three face cameras and original eye helpers checked.",
+    "head_vertices_faces": [
+      13380,
+      13378
+    ],
+    "shape_values": {
+      "Basis": 0,
+      "Blink_B01": 0,
+      "Neutral_D01": 1
+    },
+    "shape_coordinates_sha256_f32": {
+      "Basis": "ddc6ae15340857a61f04ae879f4035809ce670839b14b29af65e36df10098fa2",
+      "Blink_B01": "0e9623128cacc4ae949ec90acf6f68a66edcbcae57f4e5ca1468c59cfda33b7e",
+      "Neutral_D01": "b1c963cda0d491daa0709cfe57bd46a936cb0de66f1d706c596296fbfeb359a7"
+    },
+    "packed_iris_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+    "new_objects": [
+      "eyebrow001"
+    ],
+    "removed_objects": [],
+    "pose_comparison": "Evaluated coordinates and world matrices compared against D01: saved + restored, plus two 43-check passes (0..1 by .025, .768833, return to open); Neutral_D01=1-Blink_B01 and fixed Neutral_D01=1 diagnostic.",
+    "samples_including_repeats": 88,
+    "mismatched_samples": 0,
+    "exact_rest_return": true
+  },
+  "brow_geometry": {
+    "source_obj": "MakeHuman system assets CC0 eyebrow001.obj",
+    "source_obj_sha256": "88b13146395133f3901715e11706cdfd293e5d6087ad7c5e01efe1485a26b513",
+    "base_vertices_edges_quads": [
+      124,
+      218,
+      96
+    ],
+    "source_loop_order_preserved": true,
+    "uv_loops": 384,
+    "max_abs_uv_loop_delta": 2.937316889717323e-8,
+    "stack": "Catmull-Clark level 2 (view and render; UV preserve boundaries), then Shrinkwrap Project +Y against D01 head; 0.4 mm offset along projection, not normal clearance.",
+    "evaluated_vertices_triangles": [
+      1642,
+      3072
+    ],
+    "x_slices_mm_abs": [
+      12,
+      31,
+      43,
+      49,
+      55
+    ],
+    "height_definition": "Median height above D01 neutral pupil centroid (mm); original alpha-weighted texel centers >12/255 in 3 mm frontal X slices.",
+    "z_screen_left_right_mm": [
+      [
+        7.399,
+        13.928,
+        15.932,
+        16.539,
+        16.026
+      ],
+      [
+        7.535,
+        13.94,
+        15.755,
+        16.227,
+        15.841
+      ]
+    ]
+  },
+  "material": {
+    "name": "FY E01 - Natural brow",
+    "atlas": "eyebrow001.png",
+    "atlas_sha256": "9940f7d0b1b223709a19b05156ba6f6e9e4dbdbced02d7574f4d51d72c58967b",
+    "rgba": "512 x 512, packed, straight alpha, sRGB, original bytes",
+    "binding": "Color to Principled Base Color, Alpha through monotone Float Curve to Principled Alpha, BSDF to active surface. Both sides; Cycles shadow rays off.",
+    "roughness": 0.72,
+    "specular_ior_level": 0.5,
+    "curve_xy": [
+      [
+        0,
+        0
+      ],
+      [
+        0.153509,
+        0.357143
+      ],
+      [
+        0.355263,
+        0.690476
+      ],
+      [
+        0.614035,
+        0.89881
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "original_nonzero_texels": 32120,
+    "mapped_nonzero_centers": 28930,
+    "duplicated_centers": 0,
+    "source_and_evaluated_raw_opacity_mass_pct": 98.3439084,
+    "curve_weighted_mass_pct": 97.6485331,
+    "uv_note": "Coverage is relative to the complete image; the original OBJ UV boundary excludes part of the faint fringe. Float Curve changes opacity weights, not nonzero support."
+  },
+  "staged_contact": {
+    "rule": "Neutral_D01 = 1 - Blink_B01 in memory only. 41 steps from 0 through 1 plus 0.768833, then a separate return to open.",
+    "samples": 42,
+    "worst_skin_crossings": 0,
+    "worst_self_crossings": 0,
+    "worst_relative_inversions": 0,
+    "worst_degeneracies": 0,
+    "vertex_and_triangle_center_signed_mm": [
+      0.1690276,
+      0.3809186
+    ],
+    "max_depth_travel_mm": 0.73349476,
+    "max_xz_drift_mm": 0,
+    "exact_rest_return": true,
+    "alpha_test": "All mapped nonzero texel centers on evaluated triangles; nearest skin distance signed by surface normal. Listed [min, median, max] mm.",
+    "by_blink_weight": {
+      "0.0": [
+        0.1693747,
+        0.3174939,
+        0.3836293
+      ],
+      "1.0": [
+        0.1693747,
+        0.3250329,
+        0.3809046
+      ],
+      "0.5": [
+        0.1693747,
+        0.3208038,
+        0.3791755
+      ],
+      "0.768833": [
+        0.1693747,
+        0.3236471,
+        0.3787234
+      ]
+    },
+    "inside_center_count": 0,
+    "centers_over_1mm": 0
+  },
+  "visual_review": {
+    "method": "Matched whole-head Cycles window light, 1305 x 734, 12 samples, saved materials. Open front and both 45-degree views; staged peak front and right 45 degrees.",
+    "finding": "Low, denser roots and a shallow tapered tail; no observed card edge, detachment or new eyelid defect. Narrow dark outer-lid crease at closure is visible in D01 as well."
+  },
+  "stage": "DCC_WIP_NOT_INTEGRATED",
+  "dispatch": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "persistent",
+    "native_subagent_count": 2,
+    "backend_model_readback": "UNVERIFIED"
+  },
+  "checkpoint_zip_sha256": "96ace7fcac4f283f3cc9eb7c8c24d7f13731af3b41607259b398af64d79ac3a3",
+  "final_render": {
+    "renderer": "Blender 4.3.2 Cycles CPU",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "samples": 24,
+    "angles": [
+      "front",
+      "three-quarter-left",
+      "three-quarter-right"
+    ],
+    "chat_delivery": [
+      "front before/after",
+      "left before/after"
+    ],
+    "same_light_and_camera": true
+  }
+}

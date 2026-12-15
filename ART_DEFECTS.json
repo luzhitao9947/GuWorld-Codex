@@ -66,6 +66,13 @@
         "change": "纠正 C01 瞳心与角膜反光观感，交互雕刻独立 D01 上下睑。",
         "retest": "同一窗口灯前后对照，正面有改进；斜眼角缝、眉睫缺失、侧面反光和完整形态联动未验收。",
         "next": "保持 D01 冻结，从眉眼结构和角部过渡入手，实证再考虑绑定。"
+      },
+      "dcc_brows_checkpoint": {
+        "status": "WIP_NOT_INTEGRATED",
+        "evidence": "ArtQA/sculpt-intake/fangyuan-brows-E01.json",
+        "change": "实有 CC0 眉毛在 Blender 界面手调成低内根与细尾，A/B 同光可见，原睑眼与身体保持 D01。",
+        "retest": "42 个采样无眉卡区域穿插/自交；88 次既有头眼数据相同。头发、皮肤、睫毛、眼角与正式验收未完成。",
+        "next": "从冻结 E01 另存，重心从重复眼眉微调转移到眉弓、肤面和完整脸的可读性。"
       }
     },
     {

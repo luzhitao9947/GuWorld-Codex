@@ -44,3 +44,8 @@
 
 - C01 观感不采用。D01 把瞳心、角膜反光与真实眼睑形状一起调整；Blender Cycles 同窗光正面前后已发图。[独立复核](./ArtQA/sculpt-intake/fangyuan-expression-D01.json)。
 - 原 A01/B01/C01 冻结件不动。侧视与眉睫未达标，眨眼淡出只是评审配权，未绑定或接入游戏。
+
+## 2026-12-15 方源 E01：眉形与整脸观感
+
+- 保留 D01 眼球、身体与形态键。原 CC0 眉毛在 Blender 里手工贴形，收平眉尾并保留毛束透明边；同窗光 Cycles 实图复核正面和左右斜侧。[独立复查](./ArtQA/sculpt-intake/fangyuan-brows-E01.json)。
+- 这是可编辑白模工作稿，不代表眉骨、睫毛、皮肤、发型或最终肖似通过。游戏、Windows 及美术批准尚未执行。
