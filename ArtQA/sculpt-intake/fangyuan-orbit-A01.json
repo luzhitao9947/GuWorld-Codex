@@ -1,0 +1,32 @@
+{
+  "stage": "STATIC_WIP_ONLY",
+  "defect": "CHAR-01",
+  "defect_status": "PARTIAL",
+  "software": "Blender 4.3.2",
+  "edit_method": "Interactive Sculpt brushes on a separately saved copy of the existing CC0 base cage; not procedurally generated.",
+  "source_sha256": "6bd4820d2563c5dff6558923dc4909b5afa12f0b069b67d38336e92d96a65041",
+  "original_sha256": "99fca770caa53253fc5384c0fd60504c136738a107945b9de5d4faf8c1b92246",
+  "archive_sha256": "504f7b26c855a21b20d18b7bb191f7a7d5b3c77b9ea01a9c38d7c481cbab8520",
+  "dispatch": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "max",
+    "backend_readback": "UNVERIFIED"
+  },
+  "measurements": {
+    "changed_cage_vertices_gt_0_00001_mm": 821,
+    "max_displacement_mm": 1.902,
+    "nonadjacent_eye_zone_neutral_skin_intersections": 0,
+    "topology_uv_and_helper_eyes_unchanged": true
+  },
+  "evidence": [
+    "Matched 1920x1080 neutral front and bilateral 45-degree views from original and frozen A01; privately delivered.",
+    "A01 neutral geometry independently inspected; far-side outer rim bright line and deep near-side inner corner remain."
+  ],
+  "not_run": [
+    "Production eyeball and closed-lid sculpt",
+    "Blink including intermediate and reopening shapes",
+    "Rigging and engine integration",
+    "Native Windows verification",
+    "Art approval"
+  ]
+}
