@@ -73,6 +73,13 @@
         "change": "实有 CC0 眉毛在 Blender 界面手调成低内根与细尾，A/B 同光可见，原睑眼与身体保持 D01。",
         "retest": "42 个采样无眉卡区域穿插/自交；88 次既有头眼数据相同。头发、皮肤、睫毛、眼角与正式验收未完成。",
         "next": "从冻结 E01 另存，重心从重复眼眉微调转移到眉弓、肤面和完整脸的可读性。"
+      },
+      "dcc_head_checkpoint": {
+        "status": "WIP_NOT_INTEGRATED",
+        "evidence": "ArtQA/sculpt-intake/fangyuan-head-F01.json",
+        "change": "Blender 手作肤面、1,218 点独立面型和实际长发/碎发，保留 E01 眉眼及形态键。",
+        "retest": "三机位真实对照；抽样眼罩/眉区无新增遮挡或穿插，原斜视闭眼残点与发冠、发根/耳后交叠未完全解决。",
+        "next": "从冻结头部推进可动头颈肩与头发，单独验证 alpha、边缘和转肩，未入游戏。"
       }
     },
     {

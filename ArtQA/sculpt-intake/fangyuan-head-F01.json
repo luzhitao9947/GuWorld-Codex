@@ -1,0 +1,864 @@
+{
+  "scope": "Independent read-only Blender DCC review of an existing source. Not a game build, animation hookup, approval, likeness score, final art or redistribution authorization.",
+  "source": "FangYuan_Head_F01.blend",
+  "sha256": "7504aa2b80cbce0f9d164ba5f030ffa7bd16cb35a3cad738bb52568ebde2a751",
+  "baseline": "FangYuan_Brows_E01.blend",
+  "baseline_sha256": "6d4ac332a659de2284c7123ccbd185445be21043536cb7666d6fa79c36ed9b43",
+  "blender": "4.3.2",
+  "source_distribution": "Private artist file retains reference images; no public source distribution inferred.",
+  "packed_texture_sha256": {
+    "brown_eye.png": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+    "eyebrow001.png": "9940f7d0b1b223709a19b05156ba6f6e9e4dbdbced02d7574f4d51d72c58967b",
+    "young_asian_male_diffuse.png": "f50016a5507fc687dc8df06599c8ea48de950cd185de33a71cafc1319ddab4d5",
+    "long01_diffuse.png": "e8dc25d90f8f62467e8630420e1240a400d070054fb7c3f1d3f7bf3e457d6c2c"
+  },
+  "body_source": {
+    "base_OBJ_sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+    "geometry": [
+      13380,
+      13378,
+      53512
+    ],
+    "legacy_mesh_positions_topology_normals_weights_preserved": true,
+    "native_active_render_UV": "UVMap",
+    "exact_source_vertex_order_and_f32_UV": true,
+    "UV_sha256_f32": "16cc1fc069f18710c12e3d0e8b75b98acf800332bbc4ca67675ba47dc0d5e835",
+    "UV_max_double_to_float_delta": 2.9796600298226394e-8,
+    "legacy_relative_keys_unchanged": {
+      "Basis": "ddc6ae15340857a61f04ae879f4035809ce670839b14b29af65e36df10098fa2",
+      "Blink_B01": "0e9623128cacc4ae949ec90acf6f68a66edcbcae57f4e5ca1468c59cfda33b7e",
+      "Neutral_D01": "b1c963cda0d491daa0709cfe57bd46a936cb0de66f1d706c596296fbfeb359a7"
+    },
+    "saved_pose": {
+      "Basis": 0,
+      "Blink_B01": 0,
+      "Neutral_D01": 1,
+      "Form_F01": 1
+    },
+    "original_cameras_and_hidden_eye_helpers_unchanged": true,
+    "added_objects": [
+      "FY_Forelocks_F01",
+      "long01"
+    ],
+    "removed_objects": []
+  },
+  "material": {
+    "asset": {
+      "size": 3593099,
+      "sha": "0fb51d76a50f91aaa39bdd5b98f2debe16b4ae11",
+      "path": "public/tex/characters/young_asian_male_diffuse.png",
+      "repo": "luzhitao9947/GuWorld-Codex",
+      "ref": "64226fda6cb2c764801ae8c8236d74b4b6c1d77b",
+      "archivePath": "skins/young_asian_male/young_lightskinned_male_diffuse3.png",
+      "file": "young_lightskinned_male_diffuse3.png",
+      "bytes": 3593099,
+      "sha256": "f50016a5507fc687dc8df06599c8ea48de950cd185de33a71cafc1319ddab4d5",
+      "zipCrc32": "f1aa4548",
+      "license": "CC0 1.0 per official system asset listing and material metadata",
+      "source": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip"
+    },
+    "identity": "Project Git blob, recorded original archive CRC/SHA, official-image copy, project texture and embedded sRGB image all match. Official material contains an explicit CC0 release statement. No separate skin pore/roughness map is implied.",
+    "shader_paths": [
+      [
+        "Principled BSDF",
+        "BSDF",
+        "Material Output",
+        "Surface"
+      ],
+      [
+        "Hue/Saturation/Value",
+        "Color",
+        "Principled BSDF",
+        "Base Color"
+      ],
+      [
+        "Image Texture",
+        "Color",
+        "Hue/Saturation/Value",
+        "Color"
+      ]
+    ],
+    "controls": {
+      "Principled BSDF": {
+        "Roughness": 0.585,
+        "IOR": 1.416,
+        "Subsurface Weight": 0.09,
+        "Subsurface Scale": 0.0018,
+        "Specular IOR Level": 0.34,
+        "Coat Weight": 0
+      },
+      "Hue/Saturation/Value": {
+        "Hue": 0.479,
+        "Saturation": 0.71,
+        "Value": 0.7,
+        "Fac": 1
+      }
+    }
+  },
+  "manual_form": {
+    "key": "Form_F01",
+    "sha256_f32": "eefb1044fa5c4099cab32f00fcc823941219b6b089fd36587ffeb094f3a9ba58",
+    "changed_vertices_gt_1e_5mm": 1218,
+    "peak_displacement_mm": 4.84562,
+    "largest_at_vertex_and_xyz_delta_mm": [
+      492,
+      0,
+      -155.0996,
+      1460.4282,
+      0.018,
+      3.1704,
+      3.6645
+    ],
+    "tests": [
+      "0.0",
+      "0.5",
+      "0.768833",
+      "1.0"
+    ],
+    "flips": 0,
+    "degenerate": 0,
+    "introduced_strict_crossings": 0,
+    "minimum_area_ratio": 0.579577,
+    "maximum_turn_deg": 56.728505
+  },
+  "motion": {
+    "scope": "Both 43-step staged and fixed-neutral diagnostics, saved/restore = 88. Only evaluation weights stepped in memory; no persisted driver asserted. Staged means Neutral_D01=1-Blink_B01. Fitted depth changes are expected with new form.",
+    "legacy_evaluated_source_tests": 88,
+    "legacy_mesh_mismatches_with_added_body_keys_zero": 0,
+    "legacy_body_plus_eye_and_brow_pose_signature": "d4937fa9f9a9874b24ad18ea0967f15261ec889aed34440c058f2f5ee8dd1de5",
+    "restored_exact": true,
+    "original_four_eye_mesh_mismatches_with_form": {
+      "high-poly": 0,
+      "high-poly.001": 0,
+      "high-poly.002": 0,
+      "high-poly.003": 0
+    },
+    "brow_conform_delta_mm": {
+      "peak_xz": 0,
+      "peak_depth": 0.9214729070663452,
+      "median_depth": 0.1376122236251831,
+      "rest_y_range": [
+        -0.9214729070663452,
+        0
+      ]
+    }
+  },
+  "eyes": {
+    "scope": "No mesh edits or writes. Read-only staged Neutral_D01=1−Blink_B01; compare active additions to exact legacy shape keys at matching weight. Initial raw eye-shell visibility (closest surface) ignores physical transmission/shading and hair; individual rays are not pixels. Ring from established A01 aperture indices.",
+    "steps": 42,
+    "rim_count": 56,
+    "direct_rim_changed": 0,
+    "orbital_vertices_touched": 26,
+    "grid_mm": 0.2,
+    "rays_poses": [
+      "0.0",
+      "0.5",
+      "0.768833",
+      "1.0"
+    ],
+    "rays_summary": {
+      "rim_mm": 0,
+      "mask_mm": 0.3035372142468037,
+      "old_lid_crossings": 0,
+      "new_lid_crossings": 0,
+      "modified_triangles_touching_eyes": 0,
+      "ray_mask_changes": 0,
+      "total_eye_rays": 310188,
+      "forelock_occluded_eye_samples": 0,
+      "open_forelock_eye_coverage": {
+        "high-poly@0": [
+          0,
+          3432
+        ],
+        "high-poly@-45": [
+          0,
+          1777
+        ],
+        "high-poly@45": [
+          0,
+          2332
+        ],
+        "high-poly.002@0": [
+          0,
+          3431
+        ],
+        "high-poly.002@-45": [
+          0,
+          2325
+        ],
+        "high-poly.002@45": [
+          0,
+          1783
+        ]
+      }
+    },
+    "peak_outer_eye_uncovered_samples": {
+      "high-poly@0": 0,
+      "high-poly@-45": 2,
+      "high-poly@45": 24,
+      "high-poly.002@0": 0,
+      "high-poly.002@-45": 25,
+      "high-poly.002@45": 2
+    },
+    "note": "Existing small oblique residual samples at peak are not a watertight eyelid claim."
+  },
+  "brows": {
+    "staged_samples": 42,
+    "exact_rest_return": true,
+    "skin_crossings": 0,
+    "self_crossings": 0,
+    "inversions": 0,
+    "degenerate": 0,
+    "signed_clearance_extrema_mm": [
+      0.1704482,
+      0.385546
+    ],
+    "max_projected_drift_vs_rest_mm": 0
+  },
+  "hair": {
+    "asset": "MakeHuman system assets long01",
+    "license": "CC0 release in original .obj, .mhclo and .mhmat; central-directory CRC, size, and recorded SHA checked",
+    "mesh_sha256": "7f1d6dadbdf9e96435251955d6657e77ea5433c9bc7c85a5c5f5e4eae0cb9a8c",
+    "base_vertices_quads_loopUV": [
+      3239,
+      2054,
+      8216
+    ],
+    "source_basis_coords_vertex_order_and_float32_uv_exact": true,
+    "shapes": {
+      "Basis": {
+        "relative": "Basis",
+        "value": 0,
+        "muted": false,
+        "group": "",
+        "n_changed": 0,
+        "peak_mm": 0,
+        "axis_extents_mm": [],
+        "source_obj_float32_same": true,
+        "co_sha256_f32": "4f8acc7ce76678f9be1e7cb74bd370f9cafdd6367555f233b2b943db55b5e14e"
+      },
+      "Drape_F01": {
+        "relative": "Basis",
+        "value": 1,
+        "muted": false,
+        "group": "",
+        "n_changed": 2761,
+        "peak_mm": 77.64489,
+        "axis_extents_mm": [
+          [
+            -23.976,
+            0,
+            -12.051
+          ],
+          [
+            14.493,
+            65.346,
+            36.595
+          ]
+        ],
+        "source_obj_float32_same": false,
+        "co_sha256_f32": "747faf5d82846745cb89906894f34a3de867a738a66bedb119311f6d37517b08"
+      }
+    },
+    "evaluated_vertices_triangles": [
+      37550,
+      65728
+    ],
+    "modifiers": [
+      {
+        "name": "Subdivision",
+        "type": "SUBSURF",
+        "levels": 2,
+        "render_levels": 2,
+        "show_render": true,
+        "show_viewport": true,
+        "subdivision_type": "CATMULL_CLARK",
+        "uv_smooth": "PRESERVE_BOUNDARIES"
+      }
+    ],
+    "direct_original_alpha": true,
+    "native_forelocks": {
+      "FY_Forelocks_F01": {
+        "visible_opaque": true,
+        "evaluated_vertices_triangles": [
+          2432,
+          4800
+        ],
+        "actual_skin_crossing_pairs": 0,
+        "contact_bounds_mm": [],
+        "signed_vertex_clearance_mm": [
+          3.015,
+          6.189,
+          13.847,
+          18.743,
+          20.047
+        ],
+        "possible_contact_pairs_eye": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "possible_contact_pairs_brow": 0,
+        "controls": [
+          {
+            "type": "BEZIER",
+            "n": 9,
+            "root_away_from_cap_mm": 2.356,
+            "closest_control_to_cap_mm": 1.937,
+            "tip_away_from_skin_mm": 3.023,
+            "range_y_mm": 8,
+            "max_control_polygon_turn_degrees": 34.61,
+            "bevel_radius_mm": 0.88,
+            "resolution": 12,
+            "smooth": true
+          },
+          {
+            "type": "BEZIER",
+            "n": 6,
+            "root_away_from_cap_mm": 2.454,
+            "closest_control_to_cap_mm": 0.871,
+            "tip_away_from_skin_mm": 11.308,
+            "range_y_mm": 14,
+            "max_control_polygon_turn_degrees": 33.68,
+            "bevel_radius_mm": 0.88,
+            "resolution": 12,
+            "smooth": true
+          },
+          {
+            "type": "BEZIER",
+            "n": 7,
+            "root_away_from_cap_mm": 0.51,
+            "closest_control_to_cap_mm": 0.51,
+            "tip_away_from_skin_mm": 5.001,
+            "range_y_mm": 8,
+            "max_control_polygon_turn_degrees": 34.61,
+            "bevel_radius_mm": 0.88,
+            "resolution": 12,
+            "smooth": true
+          },
+          {
+            "type": "BEZIER",
+            "n": 7,
+            "root_away_from_cap_mm": 2.383,
+            "closest_control_to_cap_mm": 2.118,
+            "tip_away_from_skin_mm": 8.165,
+            "range_y_mm": 14,
+            "max_control_polygon_turn_degrees": 52.36,
+            "bevel_radius_mm": 0.88,
+            "resolution": 12,
+            "smooth": true
+          }
+        ]
+      }
+    },
+    "projection_includes_native_opaque_forelocks": true,
+    "height_above_skull_mm": 14.047,
+    "skin_intersections_raw": {
+      "pairs": 216,
+      "bounds_mm": [
+        [
+          -83.92,
+          -141.74,
+          1380.324
+        ],
+        [
+          66.102,
+          38.543,
+          1608.38
+        ]
+      ],
+      "core_face_cross_points": 0,
+      "core_face_bounds_mm": [],
+      "crown_points": 0,
+      "neck_or_lower_points": 8
+    },
+    "signed_distance_summary_mm": {
+      "all": {
+        "n": 63076,
+        "strictly_inside": 123,
+        "distribution_mm": [
+          -10.0972,
+          5.3045,
+          28.8906,
+          68.3675,
+          87.6942
+        ]
+      },
+      "crown": {
+        "n": 6237,
+        "strictly_inside": 0,
+        "distribution_mm": [
+          2.5816,
+          6.9014,
+          11.6257,
+          21.2333,
+          26.6103
+        ]
+      },
+      "fringe": {
+        "n": 3216,
+        "strictly_inside": 34,
+        "distribution_mm": [
+          -2.3143,
+          1.9544,
+          9.2748,
+          17.3955,
+          21.615
+        ]
+      },
+      "ear_level": {
+        "n": 5557,
+        "strictly_inside": 47,
+        "distribution_mm": [
+          -10.0972,
+          3.2753,
+          18.781,
+          48.8864,
+          62.0283
+        ]
+      },
+      "lower_strands": {
+        "n": 38716,
+        "strictly_inside": 0,
+        "distribution_mm": [
+          0.4875,
+          8.096,
+          38.5076,
+          71.0627,
+          87.6942
+        ]
+      }
+    },
+    "projection_scope": "Comparisons only: existing authored hair and read-only body, Cycles visibility evaluated separately. Signed clearance is nearest skin normal at triangle centres. Hair card overlaps and embedded roots can be intentional. Optical sampling estimates raw bilinear texture alpha (not path tracing, no image output). Missing support for shader changes is identified.",
+    "raw_alpha_sampling_step": 1.15,
+    "sampled_hair_occlusion": {
+      "front": {
+        "lips": {
+          "n": 1193,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 1193
+        },
+        "cheeks": {
+          "n": 1920,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 1920
+        },
+        "ear_level_outer": {
+          "n": 917,
+          "mean_opacity": 0.5458,
+          "over_half": 505,
+          "almost_clear": 412
+        },
+        "nose": {
+          "n": 900,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 900
+        },
+        "orbital_skin": {
+          "n": 2383,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 2383
+        },
+        "visible_eye_shell": {
+          "n": 209,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 209
+        },
+        "brow_cards_all_alpha": {
+          "n": 392,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 392
+        },
+        "brow_visible_raw_alpha_ge_25pct": {
+          "n": 269,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 269
+        },
+        "central_forehead": {
+          "n": 990,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 990
+        },
+        "frontal_hairline": {
+          "n": 3565,
+          "mean_opacity": 0.9837,
+          "over_half": 3509,
+          "almost_clear": 9
+        },
+        "crown_20mm": {
+          "n": 1122,
+          "mean_opacity": 1,
+          "over_half": 1122,
+          "almost_clear": 0
+        }
+      },
+      "three-quarter-left": {
+        "lips": {
+          "n": 850,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 850
+        },
+        "cheeks": {
+          "n": 1559,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 1559
+        },
+        "ear_level_outer": {
+          "n": 1251,
+          "mean_opacity": 0.0693,
+          "over_half": 96,
+          "almost_clear": 1155
+        },
+        "nose": {
+          "n": 695,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 695
+        },
+        "orbital_skin": {
+          "n": 1705,
+          "mean_opacity": 0.0006,
+          "over_half": 1,
+          "almost_clear": 1704
+        },
+        "visible_eye_shell": {
+          "n": 127,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 127
+        },
+        "brow_cards_all_alpha": {
+          "n": 279,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 279
+        },
+        "brow_visible_raw_alpha_ge_25pct": {
+          "n": 178,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 178
+        },
+        "central_forehead": {
+          "n": 704,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 704
+        },
+        "frontal_hairline": {
+          "n": 2796,
+          "mean_opacity": 0.9834,
+          "over_half": 2751,
+          "almost_clear": 8
+        },
+        "crown_20mm": {
+          "n": 1232,
+          "mean_opacity": 1,
+          "over_half": 1232,
+          "almost_clear": 0
+        }
+      },
+      "three-quarter-right": {
+        "lips": {
+          "n": 850,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 850
+        },
+        "cheeks": {
+          "n": 1546,
+          "mean_opacity": 0.0006,
+          "over_half": 1,
+          "almost_clear": 1545
+        },
+        "ear_level_outer": {
+          "n": 1259,
+          "mean_opacity": 1,
+          "over_half": 1259,
+          "almost_clear": 0
+        },
+        "nose": {
+          "n": 695,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 695
+        },
+        "orbital_skin": {
+          "n": 1712,
+          "mean_opacity": 0.007,
+          "over_half": 12,
+          "almost_clear": 1700
+        },
+        "visible_eye_shell": {
+          "n": 125,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 125
+        },
+        "brow_cards_all_alpha": {
+          "n": 286,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 286
+        },
+        "brow_visible_raw_alpha_ge_25pct": {
+          "n": 194,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 194
+        },
+        "central_forehead": {
+          "n": 704,
+          "mean_opacity": 0,
+          "over_half": 0,
+          "almost_clear": 704
+        },
+        "frontal_hairline": {
+          "n": 2798,
+          "mean_opacity": 0.9935,
+          "over_half": 2781,
+          "almost_clear": 3
+        },
+        "crown_20mm": {
+          "n": 1233,
+          "mean_opacity": 1,
+          "over_half": 1233,
+          "almost_clear": 0
+        }
+      }
+    },
+    "crown_seam_diagnostic": {
+      "columns": 81,
+      "gap_columns": 81,
+      "max_mm": 0.9,
+      "sum_area_mm2": 46.9,
+      "mean_mm": 0.579,
+      "max_recess_mm": 4.842,
+      "x_at_max_gap": 7
+    },
+    "crown_scope": "Read-only frontal crown rays at 0.1 mm Z by 1 mm X on evaluated original strips. Where both are visible, measure intervening first-hit island #5 between lower #10 and upper #9. Not a shader, texture or approval check."
+  },
+  "cycles": {
+    "authenticity": "Native PNG metadata source basename, camera, Cycles samples and render time checked; original PNG and decoded RGB hashes recorded. Matched saved material, camera TRS, scale, light preset, size, 24 samples, staged E01 pose; Form_F01 enabled. No material override.",
+    "studio": "window",
+    "framing": "head-neck-upper-shoulders",
+    "size": [
+      1920,
+      1080
+    ],
+    "views": {
+      "front": {
+        "source": {
+          "file": "01-open-front.png",
+          "sha": "82d23bb1ad105c9d8f4ac7d0646a933d5347eebf13fad6fdd14bdad0cee3eeb4",
+          "rgb_sha": "4fff74b1f7bf947a6b6a2e90bff262b239c7704e0a8592ca6c001dd5e3806ce0",
+          "embedded_Cycles_samples": 24,
+          "embedded_camera": "01 Face Front",
+          "embedded_source_name_match": true
+        },
+        "control": {
+          "file": "01-open-front.png",
+          "sha": "fcf3daa1d0714ad098966c8f2ecd05530d871aec9398fb57591e3c4bd15120d2",
+          "rgb_sha": "613f810cae8d1a7afcda127beb3dfb17f0bf7dcd1225cba08cd6cae7018defe5",
+          "embedded_Cycles_samples": 24,
+          "embedded_camera": "01 Face Front",
+          "embedded_source_name_match": true
+        },
+        "clipped_pixels": 0,
+        "rendered_srgb8_medians": {
+          "forehead": [
+            201,
+            188,
+            184
+          ],
+          "cheek_left_image": [
+            196,
+            182,
+            178
+          ],
+          "nose": [
+            188,
+            170,
+            166
+          ],
+          "upper_lip": [
+            142.5,
+            104,
+            105
+          ],
+          "lower_lip": [
+            179,
+            152,
+            152
+          ],
+          "chin": [
+            180,
+            163,
+            159
+          ]
+        }
+      },
+      "three-quarter-left": {
+        "source": {
+          "file": "01-open-three-quarter-left.png",
+          "sha": "cb985c0018e654dca5ff8687680f3f5eec7b527e97c30b44a1dab063ff51ac32",
+          "rgb_sha": "7bec003fc25bac71c24257db68aecab540aa2d62e0fabd930d53070d75273c02",
+          "embedded_Cycles_samples": 24,
+          "embedded_camera": "02 Face L",
+          "embedded_source_name_match": true
+        },
+        "control": {
+          "file": "01-open-three-quarter-left.png",
+          "sha": "28d988fe799f313c1c71ff1757a866ca9de2d0b1825d8fe06bd654141b6c98aa",
+          "rgb_sha": "c8c9454dcf62d74410c98f5881df2182e8783830b7fa2eba1412a677f03ddbe1",
+          "embedded_Cycles_samples": 24,
+          "embedded_camera": "02 Face L",
+          "embedded_source_name_match": true
+        },
+        "clipped_pixels": 0,
+        "rendered_srgb8_medians": {
+          "forehead": [
+            200,
+            186,
+            181
+          ],
+          "cheek_left_image": [
+            196,
+            182,
+            178
+          ],
+          "nose": [
+            189,
+            170,
+            166
+          ],
+          "upper_lip": [
+            145,
+            106,
+            107
+          ],
+          "lower_lip": [
+            179,
+            152,
+            152.5
+          ],
+          "chin": [
+            181,
+            163,
+            158
+          ]
+        }
+      },
+      "three-quarter-right": {
+        "source": {
+          "file": "01-open-three-quarter-right.png",
+          "sha": "e9fb721f968067dad0952af8679138830dfd52b602a77257e7f1828f87a1dcdd",
+          "rgb_sha": "cc7e4003d23258eaee6f1a77678f4290cafb11e88be11db2112820eaf20e8ce8",
+          "embedded_Cycles_samples": 24,
+          "embedded_camera": "03 Face R",
+          "embedded_source_name_match": true
+        },
+        "control": {
+          "file": "01-open-three-quarter-right.png",
+          "sha": "3ce08995029f720de6527da47c0d14daf2684f17f46027e870891f43ced6a782",
+          "rgb_sha": "47e57f9e3cd1f8fe63235b280b20502427cabd62e6473c3c165f49fdb2938fc8",
+          "embedded_Cycles_samples": 24,
+          "embedded_camera": "03 Face R",
+          "embedded_source_name_match": true
+        },
+        "clipped_pixels": 0,
+        "rendered_srgb8_medians": {
+          "forehead": [
+            202,
+            189,
+            185
+          ],
+          "cheek_left_image": [
+            195,
+            180,
+            176
+          ],
+          "nose": [
+            189,
+            173,
+            170
+          ],
+          "upper_lip": [
+            140.5,
+            103,
+            103.5
+          ],
+          "lower_lip": [
+            179,
+            153,
+            153
+          ],
+          "chin": [
+            181,
+            164,
+            159
+          ]
+        }
+      }
+    },
+    "source_atlas_probe_medians": {
+      "cheek_left_image": [
+        215,
+        170,
+        142
+      ],
+      "upper_lip": [
+        183,
+        110,
+        94
+      ],
+      "lower_lip": [
+        210,
+        141,
+        127
+      ],
+      "nose": [
+        202,
+        154,
+        128
+      ],
+      "nostril_left_image": [
+        172,
+        93,
+        75
+      ]
+    },
+    "measurement_limit": "Read-only authenticity, matched studio, angular comparisons, and rendered on-screen colour measurements. Skin landmarks follow projected approximate E01 image patches, so oblique hair and cast shadows may change the sampled values. No grading, restoration, new image or inferred pore/specular map."
+  },
+  "evidence_receipt_hashes": {
+    "F01.json": "8bfff786c268da7b11a445189ba018c6d24c0068063e7319509fc1d9566b8c5e",
+    "F01-invariants.json": "60ba07707d44b8bfaf4ba22238535fd01b2204138e0e051672d451159e26d62c",
+    "F01-form.json": "a77da940f82aacaf95be17d3d4521ccd22eb49e71e50fa6a887adf441aa38326",
+    "F01-eyes.json": "e6e4b4c5159847c05d1609264eca620806bc6deb4b46b8fc9ce7ed574d8c2d3e",
+    "F01-sweep.json": "6206cc90f9b8f0d95e50390bcf203c7f72c86fb8ec7575867794d08dded65ff6",
+    "F01-hair.json": "86c6efd6d2dc6b01b534d275097de6fd5a93a369939ef4fe70d944f4592b297c",
+    "F01-crown.json": "601132711fceacce2a8f6c0a8f8acac6546d29993e40be98ce45b1fc83e5f042",
+    "F01-frames.json": "f8bf4997cd335fe0e4a1efd3c0ac404d767e3e73ab55c65bd4dc08c95c7f4463"
+  },
+  "stage": "COHERENT_HEAD_FIRST_DCC_WIP",
+  "dispatch": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "persistent",
+    "native_subagents": 2,
+    "backend_model_readback": "UNVERIFIED",
+    "users_local_computer_connected": false,
+    "started_Work_or_Codex_tasks": false
+  },
+  "archive_sha256": "5f35d77894a6a2a69b60ad36fc4e1f476393ac97fb543f8c5478309a0f7e4f98"
+}
