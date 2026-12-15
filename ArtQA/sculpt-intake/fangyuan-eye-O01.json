@@ -1,0 +1,39 @@
+{
+  "round": "O01",
+  "state": "Blender Cycles appearance study; independently verified; not game integration",
+  "baseline": "N01",
+  "asset": "FangYuan_Eye_O01.blend",
+  "sha256": "42f1187550cd670e2d14eea391b6218eb21f6a6e4949da6613de7ef7036b60fe",
+  "method": "Artist-authored editable native Blender material graphs for original cornea and iris/sclera. No geometry, eye placement, animation, lights or UV changes. Camera rays use the optical appearance branches; secondary rays do not establish render-engine parity.",
+  "audit": {
+    "comparison_sha256": "791f13d4bf849f94502cf5cb49a46a50f67abd9d2b2f55eef1b4add9344f8e7f",
+    "primary_pair_sha256": "95cab10e57d6a81805b2bf5bc371614668c8c90aab6e8c5da5f2fb7947ba2801",
+    "matched_evaluated_object_states": "840/840",
+    "poses": 42,
+    "raw_meshes_unchanged": 190,
+    "non_eye_visible_materials_unchanged": 16,
+    "main_pair_spp": 40,
+    "main_pairs_verified": 6,
+    "profile_strip_rgb_median": {
+      "N01": [
+        145,
+        121,
+        119
+      ],
+      "O01": [
+        55,
+        45,
+        41
+      ],
+      "n": 1925
+    },
+    "gaze_height_delta_mm_max": 0.03
+  },
+  "revert": "Set both top O01 material Mix factors to zero; preserve original sockets/face geometry.",
+  "limits": [
+    "Original socket intersections and hard eyelid edges remain",
+    "Inherited tiny M01 closure sliver at extreme angles",
+    "Not physical-eyeball simulation, no game/glTF or Windows verification",
+    "Not ART APPROVED"
+  ]
+}
