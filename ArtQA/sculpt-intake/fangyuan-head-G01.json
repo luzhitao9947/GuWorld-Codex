@@ -1,0 +1,91 @@
+{
+  "scope": "DCC_PROPORTION_CORRECTION_WIP_ONLY",
+  "sha256": "657e5ccf65d5e4bdf10cf649f9bfadc3c674566610f2f16ca14de3592c5b8bb1",
+  "baseline_sha256": "7504aa2b80cbce0f9d164ba5f030ffa7bd16cb35a3cad738bb52568ebde2a751",
+  "checkpoint_zip_sha256": "8ccfb2463317f5b30d33f7a530359f094acdebcaf302ccf537c70c5658b260d2",
+  "dispatch": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "persistent",
+    "native_subagents": 2,
+    "backend_readback": "UNVERIFIED"
+  },
+  "decision": "User rejected F01 eye size and balance; moving head milestone deferred while holding geometry, skin, hair, and material history.",
+  "changes": {
+    "method": "Blender GUI sculpt and paired pivots",
+    "eye_shape": "Balance_G01",
+    "contour_shape": "Contour_G01",
+    "modified_cage_vertices": [
+      684,
+      1286
+    ],
+    "unchanged": "Original four keys, topology, UV, texture, hairstyle and pivot centers; paired globe transverse fit +7.4%, depth retained"
+  },
+  "neutral_independent_projection": {
+    "method": "Nearly orthographic 0.075 mm frontal rays, visible inner eye surface; not eye diameter",
+    "eye_width_mm_before_after": [
+      23.775,
+      26.25
+    ],
+    "eye_height_through_pupil_mm_before_after": [
+      7.35,
+      9.525
+    ],
+    "eye_area_mm2_before_after": [
+      137.08,
+      190.95
+    ],
+    "percent_change": [
+      10.4,
+      29.6,
+      39.3
+    ],
+    "interpupil_distance_mm_before_after": [
+      61.05,
+      61.02
+    ],
+    "nose_width_mm_before_after": [
+      31.78,
+      29.14
+    ],
+    "mouth_width_mm_before_after": [
+      48.76,
+      44.14
+    ],
+    "jaw_width_mm_before_after": [
+      101.1,
+      96.9
+    ]
+  },
+  "closed_diagnostics": {
+    "stored_driver": false,
+    "review_only": "Blink_B01=b; Neutral_D01=Balance_G01=1-b; Form_F01 and Contour_G01 fixed 1",
+    "weight_samples": 42,
+    "combined_ray_probes": 216,
+    "max_frontal_residual_mm2": 0,
+    "max_near_oblique_residual_mm2": 1.008,
+    "max_far_oblique_residual_mm2": 0.0864,
+    "pupil_open_cases_clean": 54,
+    "blink_only_frontal_residual_mm2_each_eye": 35.61
+  },
+  "images": {
+    "renderer": "Blender 4.3.2 Cycles",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "samples": 24,
+    "verified_whole_head_angles": [
+      "front",
+      "left 45",
+      "right 45"
+    ],
+    "tight_matched_front": true,
+    "private_message_count": 6,
+    "chat_png_decoded_pixels_equal_to_source": true
+  },
+  "remaining": [
+    "Dark outer canthus and one mouth-corner angular shading remain; face look not user-approved",
+    "Actual blended driver remains unbound, slit remnants oblique",
+    "No runtime import, Windows, or artistic signoff"
+  ]
+}

@@ -860,5 +860,11 @@
     "users_local_computer_connected": false,
     "started_Work_or_Codex_tasks": false
   },
-  "archive_sha256": "5f35d77894a6a2a69b60ad36fc4e1f476393ac97fb543f8c5478309a0f7e4f98"
+  "archive_sha256": "5f35d77894a6a2a69b60ad36fc4e1f476393ac97fb543f8c5478309a0f7e4f98",
+  "appearance_feedback": {
+    "state": "REJECTED_PROPORTIONS_REFERENCE_ONLY",
+    "reported": "2026-12-15 15:45 +08",
+    "summary": "Eyes too small and overall facial features out of proportion",
+    "subsequent_evidence": "ArtQA/sculpt-intake/fangyuan-head-G01.json"
+  }
 }
