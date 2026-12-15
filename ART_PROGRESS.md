@@ -39,3 +39,8 @@
 
 - 保留 B01 眨眼及中性形态，交互装配双眼、原始 CC0 虹膜贴图和分层角膜。前后正面与斜侧原图以 Blender Cycles 同光同机位拍摄。[独立复查](./ArtQA/sculpt-intake/fangyuan-eyefit-C01.json)。
 - 未清除眼角及眼窝贴合问题；游戏角色、全表情、Windows 实机及美术批准未变。
+
+## 2026-12-15 方源 D01：视线和睑缘纠偏
+
+- C01 观感不采用。D01 把瞳心、角膜反光与真实眼睑形状一起调整；Blender Cycles 同窗光正面前后已发图。[独立复核](./ArtQA/sculpt-intake/fangyuan-expression-D01.json)。
+- 原 A01/B01/C01 冻结件不动。侧视与眉睫未达标，眨眼淡出只是评审配权，未绑定或接入游戏。

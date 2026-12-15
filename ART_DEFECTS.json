@@ -59,6 +59,13 @@
         "change": "C01 用 Blender 界面拟合 CC0 高模眼球、独立角膜层和共用支点；保留 B01 中性体与眨眼键。",
         "retest": "Cycles 同光同机位前后对照；斜视漏光、虹膜偏差和藏于表层下的眼球／眼窝交叠未解决，不作游戏验收。",
         "next": "保留冻结 C01；另存，先修眼角与视线再核对表情、偏视和受击叠加。"
+      },
+      "dcc_expression_checkpoint": {
+        "status": "WIP_NOT_INTEGRATED",
+        "evidence": "ArtQA/sculpt-intake/fangyuan-expression-D01.json",
+        "change": "纠正 C01 瞳心与角膜反光观感，交互雕刻独立 D01 上下睑。",
+        "retest": "同一窗口灯前后对照，正面有改进；斜眼角缝、眉睫缺失、侧面反光和完整形态联动未验收。",
+        "next": "保持 D01 冻结，从眉眼结构和角部过渡入手，实证再考虑绑定。"
       }
     },
     {

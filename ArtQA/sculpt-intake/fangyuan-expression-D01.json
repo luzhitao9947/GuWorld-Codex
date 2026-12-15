@@ -1,0 +1,239 @@
+{
+  "scope": "DCC QA only, Blender 4.3.2. No runtime, rig, engine, movement or visual approval. Signs are screen X. Opaque inner shell via texture coordinates through ideal transparent cornea. No lighting/refraction in geometry estimates. Eyes compared at saved shape positions. Fade means review-only weight = 1−Blink_B01, not a saved binding.",
+  "asset": "FangYuan_Expression_D01.blend",
+  "asset_sha256": "267f18d31f3268d787f899a1009d3a0414e7931ccb843b19acd1757463cc29c5",
+  "baseline_sha256": "c3197b4f3494744a1435f1ed3958231a51bb219f2b687a809577c3b1a6319107",
+  "original_B01_unchanged_fields": {
+    "object_matrix": true,
+    "polygons": true,
+    "uv": true,
+    "basis": true,
+    "blink": true
+  },
+  "first_two_shapes_unchanged": true,
+  "saved_sliders": {
+    "Basis": 0,
+    "Blink_B01": 0,
+    "Neutral_D01": 1
+  },
+  "delta": {
+    "Blink_B01": {
+      "relative_key": "Basis",
+      "n_changed": 532,
+      "max_delta_mm": 6.834290641130357,
+      "muted": false,
+      "vertex_group": "",
+      "extents_mm": [
+        [
+          -46.9226867,
+          -144.3136809,
+          1528.2289834
+        ],
+        [
+          46.9226867,
+          -111.9427553,
+          1553.781763
+        ]
+      ],
+      "outside_eye_zone": 0,
+      "n_screen_left": 266,
+      "n_screen_right": 266
+    },
+    "Neutral_D01": {
+      "relative_key": "Basis",
+      "n_changed": 510,
+      "max_delta_mm": 1.8913228078184685,
+      "muted": false,
+      "vertex_group": "",
+      "extents_mm": [
+        [
+          -49.2273217,
+          -144.3136809,
+          1532.3330527
+        ],
+        [
+          49.2273217,
+          -108.4152797,
+          1553.781763
+        ]
+      ],
+      "outside_eye_zone": 0,
+      "n_screen_left": 255,
+      "n_screen_right": 255
+    }
+  },
+  "local_skin_self_crossing": {
+    "full": {
+      "steps": 41,
+      "affected": 0,
+      "max_pairs": 0
+    },
+    "blendout": {
+      "steps": 41,
+      "affected": 0,
+      "max_pairs": 0
+    }
+  },
+  "baseline": {
+    "1": {
+      "origin_displacement_mm": [
+        -7e-7,
+        0.0000064,
+        -0.0000109
+      ],
+      "pupil_displacement_mm": [
+        -0.1482958,
+        -11.0457447,
+        -1.1066908
+      ],
+      "aperture_height_at_pupil_mm": 6.2375,
+      "pupil_height_from_lower_lid_fraction": 0.3837,
+      "iris_cut_by_lower_lid_mm": 3.1125,
+      "iris_cut_by_upper_lid_mm": 1.75,
+      "pupil_shortest_vertical_margin_mm": 0.55,
+      "horizontal_iris_aperture_ratio_at_pupil": 0.52066
+    },
+    "-1": {
+      "origin_displacement_mm": [
+        7e-7,
+        0.0000064,
+        -0.0000109
+      ],
+      "pupil_displacement_mm": [
+        0.138183,
+        -11.0654097,
+        -0.5481543
+      ],
+      "aperture_height_at_pupil_mm": 6.2375,
+      "pupil_height_from_lower_lid_fraction": 0.47324,
+      "iris_cut_by_lower_lid_mm": 2.675,
+      "iris_cut_by_upper_lid_mm": 2.225,
+      "pupil_shortest_vertical_margin_mm": 1.175,
+      "horizontal_iris_aperture_ratio_at_pupil": 0.51252
+    }
+  },
+  "candidate": {
+    "1": {
+      "origin_displacement_mm": [
+        -7e-7,
+        0.0000064,
+        -0.0000109
+      ],
+      "pupil_displacement_mm": [
+        -0.1482958,
+        -11.1009151,
+        0.053967
+      ],
+      "aperture_height_at_pupil_mm": 7.3625,
+      "pupil_height_from_lower_lid_fraction": 0.53704,
+      "iris_cut_by_lower_lid_mm": 1.4625,
+      "iris_cut_by_upper_lid_mm": 2.3125,
+      "pupil_shortest_vertical_margin_mm": 1.6125,
+      "horizontal_iris_aperture_ratio_at_pupil": 0.49494
+    },
+    "-1": {
+      "origin_displacement_mm": [
+        7e-7,
+        0.0000064,
+        -0.0000109
+      ],
+      "pupil_displacement_mm": [
+        0.138183,
+        -11.0788605,
+        0.0510518
+      ],
+      "aperture_height_at_pupil_mm": 7.3625,
+      "pupil_height_from_lower_lid_fraction": 0.53665,
+      "iris_cut_by_lower_lid_mm": 1.625,
+      "iris_cut_by_upper_lid_mm": 2.175,
+      "pupil_shortest_vertical_margin_mm": 1.6625,
+      "horizontal_iris_aperture_ratio_at_pupil": 0.49522
+    }
+  },
+  "atlas_pupil_center_vertical_difference_mm": {
+    "C01": -0.558536,
+    "candidate": 0.002915
+  },
+  "both_key_weights_one": {
+    "1": {
+      "front_mm2": 0.3072,
+      "oblique_near_mm2": 0.9472,
+      "oblique_far_mm2": 0.128
+    },
+    "grid_mm": 0.16,
+    "cases": 6,
+    "max_frontal_visible_inner_mm2": 0.3072,
+    "max_frontal_iris_mm2": 0.2304,
+    "max_any_iris_mm2": 0.2304,
+    "max_any_pupil_mm2": 0,
+    "-1": {
+      "front_mm2": 0.3072,
+      "oblique_near_mm2": 0.9472,
+      "oblique_far_mm2": 0.128
+    }
+  },
+  "faded_neutral_at_peak": {
+    "1": {
+      "front_mm2": 0,
+      "oblique_near_mm2": 0.988281,
+      "oblique_far_mm2": 0.058594
+    },
+    "grid_mm": 0.0625,
+    "cases": 36,
+    "max_frontal_visible_inner_mm2": 0,
+    "max_frontal_iris_mm2": 0,
+    "max_any_iris_mm2": 0.003906,
+    "max_any_pupil_mm2": 0,
+    "-1": {
+      "front_mm2": 0,
+      "oblique_near_mm2": 0.988281,
+      "oblique_far_mm2": 0.058594
+    }
+  },
+  "faded_six_poses": {
+    "six_pose_eye_tests": 40,
+    "minimum_outer_rim_cornea_axial_margin_mm": 0.955144,
+    "cornea_head_pair_counts_open": {
+      "1": 138,
+      "-1": 146
+    },
+    "cornea_head_pair_counts_peak": {
+      "1": 186,
+      "-1": 195
+    },
+    "note": "These are triangle crossings between cornea/surround; not skin self-crossings. A positive exterior margin alone is not a tissue-contact pass."
+  },
+  "art_sign_off": false,
+  "both_eye_pivot_positions_preserved": true,
+  "has_shape_animation_data": false,
+  "evidence_sha256": {
+    "C01-anatomy": "266255f710c7a2a0e17d65e06d2aabc208f8c387f2e62706e9b9ab7ecc90ae27",
+    "D01-anatomy": "b101bc27e369e393d5b4260af8e7b3e5232c33b2b194b25d69535ec94a166764",
+    "D01-eyelids": "4c6885670811a91c51fe4ba72587cfeff6fcc86926e9e41b6cba0c51c032640c",
+    "D01-fixed-quick": "180c024501ee15aad7ed92c89d481549707e69a888cf88cb973ab42238d6cbf1",
+    "D01-fade-sweep": "cab0c3dd54b49948cddbfb17d76a4fa2b12fbf9a092d21cd120b96ca646af822",
+    "D01-fade-detail": "18e417f544e9c21ea9b5d419aa030a3f2335b6e442fdea1f1ed0d2081642c5e4",
+    "texture": "199791acfbb4174099b6073ff0e165ed7f74b0072505d529cdf3485db87086ea"
+  },
+  "dispatch": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "ultra",
+    "backend": "UNVERIFIED"
+  },
+  "verified_checkpoint_archive_sha256": "c95757ce7f79ff4b55154643e1029c44d816a79b7ec21b6db29f48f2f216063c",
+  "stage": "DCC_LOOKDEV_WIP_NOT_INTEGRATED",
+  "renders": {
+    "engine": "Blender 4.3.2 Cycles",
+    "samples": 24,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "matched_angles": [
+      "front",
+      "three-quarter-left"
+    ],
+    "chat_sent_angle": "front only",
+    "rig": "shared single upper off-axis window plus world fill"
+  }
+}

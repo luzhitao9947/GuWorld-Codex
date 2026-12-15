@@ -210,5 +210,10 @@
     "model": "gpt-6.3-astra",
     "reasoning_effort": "ultra",
     "effective": "For newly dispatched work per Lu, 2026-12-15 13:58 UTC+08. This checkpoint was already dispatched with max."
+  },
+  "look_decision": {
+    "state": "REJECTED_LOOK_REFERENCE_ONLY",
+    "date": "2026-12-15",
+    "subsequent_evidence": "ArtQA/sculpt-intake/fangyuan-expression-D01.json"
   }
 }
