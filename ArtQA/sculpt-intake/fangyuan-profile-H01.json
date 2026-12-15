@@ -1962,5 +1962,10 @@
     ],
     "matching_pixels": true,
     "render_path_metadata_removed": true
+  },
+  "appearance_feedback": {
+    "state": "EYE_DIRECTION_ACCEPTED_OVERALL_CONTOUR_NOT_ACCEPTED",
+    "date": "2026-12-15",
+    "next": "ArtQA/sculpt-intake/fangyuan-contour-I01.json"
   }
 }

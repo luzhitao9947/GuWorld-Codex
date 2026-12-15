@@ -1,0 +1,114 @@
+{
+  "scope": "Cloud Blender 4.3.2 native GUI sculpture; frozen open-pose DCC checkpoint only. No engine substitution, animation validation, Windows, or artistic approval.",
+  "baseline": {
+    "name": "FangYuan_Head_H01.blend",
+    "sha256": "0834cef4e3bd7480b7a70bcd4c5e4c1e8badc81f3c60232040a3c147307ae22f"
+  },
+  "candidate": {
+    "name": "FangYuan_Head_I01.blend",
+    "sha256": "aa9d05c53b46a4785e64e46f0380d62ba7b3e6b9a6c71cc368f5a29b6eb42542",
+    "archive_sha256": "1799baf67b16ed828ecf91d9491d68be8ff1ee0f0837c3909f30b2f6e1700a33",
+    "new_keys": {
+      "head": [
+        "Jaw_I01",
+        "Cheek_I01",
+        "Auricle_I01"
+      ],
+      "long01": [
+        "Tuck_I01",
+        "Fall_I01"
+      ]
+    }
+  },
+  "art_direction": {
+    "initial": "User rejected overall contour and asked whether ear or cheeks were at fault; retain H01 eyes.",
+    "root_cause": "Hair-off and hair-on show the jaw running directly from ear to chin and an over-continuous cheek; ear-hair overlap is a real separate defect. Prioritize the posterior jaw and cheek planes, then auricle fit and local hair clearance.",
+    "option_rejected": "Lifting the auricle without correcting the hair increased exposed-side strict crossings to 126 in staged 09 (baseline 62); avoid whole-ear translation and do not shave the jaw back to fit old hair."
+  },
+  "frozen_measurements": {
+    "units": "world millimeters unless otherwise specified; local contour samples, not population norms",
+    "posterior_jaw_width_at_z1460": [
+      93.9659,
+      104.6682
+    ],
+    "menton_delta_z": 5.2758,
+    "auricle_top_above_pupil": [
+      6.3401,
+      12.1917
+    ],
+    "auricle_outer_extent": [
+      87.6191,
+      85.5726
+    ],
+    "changed_head_vertices": 1313,
+    "max_lid_rim_delta": 0,
+    "eye_mesh_placement_uv_and_center_unchanged": true,
+    "old_topology_uv_and_keys_verified": true,
+    "new_keys_zero_recovers_evaluated_H01_visible_components": 8,
+    "local_changed_triangles_tested": 2846,
+    "strict_self_crossings_introduced": 0,
+    "local_flipped_triangles": 0,
+    "hair_cap_transverse_triangle_pairs": {
+      "ear_core": [
+        62,
+        0
+      ],
+      "right_cheek": [
+        22,
+        0
+      ],
+      "right_mandible": [
+        14,
+        0
+      ],
+      "forehead": [
+        46,
+        46
+      ],
+      "other": [
+        4,
+        4
+      ]
+    },
+    "projected_eye_compare_28_exact": true
+  },
+  "dispatch": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "persistent",
+    "native_subagents": 2,
+    "backend_readback": "UNVERIFIED",
+    "environment": "Dot cloud only"
+  },
+  "remaining": [
+    "Hairline/crown seams and old under-hair contact remain; hair-off polygonal crown is unchanged.",
+    "Lids and lower-face expression surfaces remain from prior stages. Actual blink coupling, rig, game import and Windows are not validated.",
+    "Art approval remains open."
+  ],
+  "chat_delivery": {
+    "engine": "Blender Cycles CPU 4.3.2",
+    "matched_light_and_cameras": true,
+    "image_transform": "Private text and EXIF removed; decoded pixels unchanged.",
+    "pairs": [
+      {
+        "view": "−60° original materials, hair on, neutral soft light",
+        "resolution": [
+          1920,
+          1080
+        ],
+        "samples": 24,
+        "before_sha256": "af85747e8528125c3e8846d5aa07a1603c75ebdbf27b80b0470f70a3939b30d0",
+        "after_sha256": "ac87a341b67adad175ed6cf2c2f7af40b1b942c985310dbe8bf8da41dc820ce7"
+      },
+      {
+        "view": "−90° neutral matte, hair off",
+        "resolution": [
+          1286,
+          723
+        ],
+        "samples": 12,
+        "before_sha256": "1eadd1b3550b91af0c9ace51471a86ae904cdac0b025dcebbcba5b962acc7f15",
+        "after_sha256": "b8a24d6c90cd33402672e7c5b4923fc4e443a7786af09c8f76637c958b482df9"
+      }
+    ]
+  }
+}
