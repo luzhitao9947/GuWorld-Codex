@@ -1,0 +1,60 @@
+{
+  "round": "N01",
+  "state": "Blender WIP; independently verified local checks",
+  "base": "M01",
+  "asset": "FangYuan_Hair_N01.blend",
+  "sha256": "3e5bff86761141deef0ec8ef97ad346a686c8a6981c43fa08fb02b6a477115fd",
+  "method": "Native Blender GUI editing of existing lower hair locks and editable crown alpha/material; no procedural character geometry or changes to upper head mesh.",
+  "revert": "Part_N01=0 plus FY_Hair_F01 Mix 0 reproduces original evaluated hair and effective material wiring.",
+  "audit": {
+    "manifest_sha256": "0bba8df969afd0afa51838ae4b49ce311b4541fffea15b11ff8b390e0149dc52",
+    "non_hair_object_pose_exact": "798/798",
+    "affected_triangle_flips_or_degenerates": "0/21504",
+    "layer_pairs": {
+      "before": 975,
+      "after": 974,
+      "gained": 58,
+      "lost": 59,
+      "groups_before_and_after": 23
+    },
+    "garment_hair_sampled_crossings": 0,
+    "sampled_poses": 42,
+    "inherited_root_contacts": 46,
+    "inherited_forelock_contacts": 192,
+    "belt_clearance_mm": {
+      "before": 2.19,
+      "after": 15.89
+    },
+    "rear_width_mm_near_z1000": {
+      "before": 214.1,
+      "after": 157.5
+    },
+    "luminance_step": {
+      "hairline": [
+        7.27,
+        2.32
+      ],
+      "rear_crown": [
+        12.7,
+        2.78
+      ],
+      "fall": [
+        4.46,
+        2.03
+      ]
+    }
+  },
+  "render": {
+    "engine": "Cycles 4.3.2",
+    "samples": 24,
+    "paired_views": 4,
+    "manifest_sha256": "03c4148066640539c742b3aff2739f2b3dfc83f1d16c3018076db5108ea47fcd"
+  },
+  "limits": [
+    "Residual crown ridges and localized broad highlights",
+    "Legacy layered intersections remain",
+    "No hair dynamics test",
+    "No engine integration or Windows validation",
+    "Not ART APPROVED"
+  ]
+}
