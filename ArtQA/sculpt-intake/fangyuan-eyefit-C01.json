@@ -1,0 +1,214 @@
+{
+  "scope": "READ_ONLY_C01_DCC_WIP: high-poly fit and visual QA only. No change to original B01 or game. Not integration or art approval.",
+  "platform": "Linux cloud, Blender 4.3.2",
+  "asset": {
+    "object": "FangYuan_EyeFit_C01.blend",
+    "sha256": "c3197b4f3494744a1435f1ed3958231a51bb219f2b687a809577c3b1a6319107",
+    "source_B01_sha256": "6863fe35e495539329731adc477c55cc88cd5d9aac47b5fb0f1d4b3562953e3a",
+    "upstream_obj_sha256": "da2493215b708a344c33dc72f2a9a5b8fa985dcc5a70ad3b208995cf871da8e1",
+    "body_matches_B01": {
+      "object_matrix": true,
+      "polygons": true,
+      "uv": true,
+      "basis": true,
+      "blink": true
+    },
+    "original_cameras_unchanged": true,
+    "layer_count": 4,
+    "vertices": 1064,
+    "triangles": 2040,
+    "vertices_per_eye_inner_outer": [
+      276,
+      256
+    ],
+    "uniform_fit_scale": [
+      0.087,
+      0.087,
+      0.087
+    ],
+    "uv_matches_upstream": true,
+    "eye_texture_sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+    "max_geometry_affine_residual_mm": 0.00004610343030485216,
+    "parented_in_pairs": true,
+    "max_paired_origin_delta_mm": 0.000007,
+    "max_parent_chain_world_position_error_mm": 0.00004729298062101674,
+    "max_fit_center_to_pivot_mm": 0.0031956439302618478,
+    "shell_to_shell_pairs_each_eye": [
+      0,
+      0
+    ],
+    "locked_mesh": {
+      "object": "00 | CC0 HM08 - Fang Yuan BLINK B01 (WIP)",
+      "vertices": 13380,
+      "polygons": 13378,
+      "keys": [
+        "Basis",
+        "Blink_B01"
+      ],
+      "signatures": {
+        "object_matrix": "ff825bc4c03b6f24f5e0b15f99bcc756c834e4f870f1507619e660f4f2479634",
+        "polygons": "4ebc50c6e074a3ea4a699fd927468213f2769c2c550f0672999256e082554a31",
+        "uv": "16cc1fc069f18710c12e3d0e8b75b98acf800332bbc4ca67675ba47dc0d5e835",
+        "basis": "0801010fee893dbe25a76b3c39bbaa7cc6f65c017ef02f5d74d1a45757760a73",
+        "blink": "50b1180f1209c5cc89ee5a263eb0f05d06fb1600128f4fa7c72dedb7e45599c4"
+      }
+    },
+    "saved_blink_weight": 0,
+    "both_helpers_hidden_via_collections": true,
+    "hierarchy_by_world_X_sign": {
+      "1": {
+        "inner_root": "high-poly.001",
+        "outer_child": "high-poly",
+        "origin_mm": [
+          30.6661911,
+          -124.0946352,
+          1539.711833
+        ]
+      },
+      "-1": {
+        "inner_root": "high-poly.003",
+        "outer_child": "high-poly.002",
+        "origin_mm": [
+          -30.6661911,
+          -124.0946352,
+          1539.711833
+        ]
+      }
+    },
+    "materials": {
+      "inner": {
+        "name": "C01_Iris_Brown",
+        "same_both_eyes": true,
+        "all_faces_smooth_and_assigned_per_eye": 265,
+        "links": [
+          "BSDF_PRINCIPLED.BSDF > OUTPUT_MATERIAL.Surface",
+          "HUE_SAT.Color > BSDF_PRINCIPLED.Base Color",
+          "TEX_IMAGE.Color > HUE_SAT.Color"
+        ],
+        "parameters": {
+          "BSDF_PRINCIPLED": {
+            "Roughness": 0.5,
+            "Metallic": 0,
+            "Specular IOR Level": 0.5,
+            "Transmission Weight": 0,
+            "IOR": 1.5,
+            "Alpha": 1
+          },
+          "HUE_SAT": {
+            "Saturation": 0.76,
+            "Value": 0.83,
+            "Hue": 0.5,
+            "Fac": 1
+          }
+        }
+      },
+      "outer": {
+        "name": "C01_Cornea",
+        "same_both_eyes": true,
+        "all_faces_smooth_and_assigned_per_eye": 245,
+        "links": [
+          "BSDF_PRINCIPLED.BSDF > OUTPUT_MATERIAL.Surface"
+        ],
+        "parameters": {
+          "BSDF_PRINCIPLED": {
+            "Roughness": 0.085,
+            "Metallic": 0,
+            "Specular IOR Level": 0.5,
+            "Transmission Weight": 1,
+            "IOR": 1.376,
+            "Alpha": 0.34
+          }
+        }
+      }
+    },
+    "shared_atlas": {
+      "image": "brown_eye.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true,
+      "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b"
+    }
+  },
+  "peak_coverage": {
+    "angular_probe_views": 36,
+    "peak_ray_step_mm": 0.0625,
+    "peak_max_in_frontal_projection_mm2": 0,
+    "peak_max_pupil_all_angles_mm2": 0,
+    "peak_max_iris_all_angles_mm2": 0.039062,
+    "peak_visible_iris_rois": [
+      {
+        "sign": "1",
+        "gaze": "turn_minus",
+        "angle": "-45",
+        "area_mm2": 0.039062
+      },
+      {
+        "sign": "1",
+        "gaze": "forced_hit_on_turn_-1",
+        "angle": "-45",
+        "area_mm2": 0.039062
+      }
+    ],
+    "unrotated_peak_oblique_near_far_mm2": [
+      0.988281,
+      0.058594
+    ],
+    "gaze_alignment_estimate": {
+      "pupil_core_centroid_projection_world_Z_mm": [
+        1538.6051531,
+        1539.1636896
+      ],
+      "absolute_difference_mm": 0.5585364999999456,
+      "unscaled_difference_px_at_150mm_1920": 7.149267199999303,
+      "note": "Source atlas dark-core centroid mapped to saved UVs. Not measured display pupils with refraction, occlusion or reflection."
+    }
+  },
+  "geometry": {
+    "min_outer_lid_ring_to_cornea_front_Y_mm": 0.95789,
+    "measurements_per_eye": 448,
+    "rigid_gaze_cases_both_eyes_across_six_poses": 40,
+    "unrotated_peak_head_cornea_intersection_pairs_each_eye": [
+      192,
+      192
+    ],
+    "unrotated_peak_head_cornea_contact_witnesses_exposed_in_any_angle": 0,
+    "unrotated_open_head_cornea_intersection_pairs_each_eye": [
+      158,
+      158
+    ],
+    "note": "Strict shell-to-shell crossings are separate from eye-to-head contact. A positive exterior lid margin is not the inner tissue distance. Some open contacts are at the visible junction; verify materialized lids before any export."
+  },
+  "method": "Static projection from authored Uvs; source sRGB red<120 for iris ROI and <15 for pupil core, alpha>=200, connected region per eye. Nominal rigid gaze based on old studio yaw/pitch including reflex at turn. No separate expression compression, runtime, or refracted color measurement.",
+  "not_run": [
+    "Full expression + blink rig",
+    "Runtime integration",
+    "Windows and target GPU",
+    "Art approval"
+  ],
+  "evidence_sha256": {
+    "C01-sweep.json": "ce2b272c7641b4778a27ec96d41549081159f10cc37e93ace3fb454af88d25fe",
+    "C01-peak.json": "8f35071eb1b5f0baef5abbea452d80a14f0a9bd36677609ae580e48e6eae3382",
+    "texture.json": "199791acfbb4174099b6073ff0e165ed7f74b0072505d529cdf3485db87086ea",
+    "source.json": "d8e9a7c49434eea29f73de6d4e9a7b017dc87225f8970786c740d99e8c07f497",
+    "C01-check.json": "cdec4130a44a3b333cec2008483454da06791d2e3f739f86d05dbd49b757ce71"
+  },
+  "stage": "DCC_WIP_ONLY",
+  "checkpoint_zip_sha256": "85a92d7a854de4516dd83e2c43d6d015ca63ff72b9d9f1d18600d18f221c8262",
+  "render_evidence": {
+    "renderer": "Blender 4.3.2 Cycles CPU, matched studio",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "samples": 24,
+    "delivered_open_images": 4,
+    "additional_closed_frames": 2
+  },
+  "future_dispatch": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "ultra",
+    "effective": "For newly dispatched work per Lu, 2026-12-15 13:58 UTC+08. This checkpoint was already dispatched with max."
+  }
+}

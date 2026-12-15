@@ -34,3 +34,8 @@
 
 - A01 中性稿未动。用 Blender 图形界面的雕刻笔刷另存 `Blink_B01`；正面与左右斜视同机位保留真实灰模序列。[独立复查](./ArtQA/sculpt-intake/fangyuan-blink-B01.json)。
 - 只通过了这版眼区采样内的严格皮肤自交检查；旧参考眼球的斜视漏点、眼窝内壁交叠和正式高模眼球拟合仍待处理。未替换游戏人物，未做 Windows 或美术验收，`CHAR-01` 仍为 `PARTIAL`。
+
+## 2026-12-15 方源 C01：Blender 高模眼球与角膜
+
+- 保留 B01 眨眼及中性形态，交互装配双眼、原始 CC0 虹膜贴图和分层角膜。前后正面与斜侧原图以 Blender Cycles 同光同机位拍摄。[独立复查](./ArtQA/sculpt-intake/fangyuan-eyefit-C01.json)。
+- 未清除眼角及眼窝贴合问题；游戏角色、全表情、Windows 实机及美术批准未变。

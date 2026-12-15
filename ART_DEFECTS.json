@@ -52,6 +52,13 @@
         "change": "从 A01 另存并在 Blender 中雕刻独立闭眼形态键，原中性形态保持不动。",
         "retest": "眼区 41 个采样权重未检出非邻接皮肤自交。仍存在旧辅助眼的斜视微缝与内壁交叠，不作为游戏修复或美术验收。",
         "next": "从 B01 副本拟合正式眼球、复验闭眼轨迹和表情叠加，保留现游戏角色。"
+      },
+      "dcc_eyefit_checkpoint": {
+        "status": "WIP_NOT_INTEGRATED",
+        "evidence": "ArtQA/sculpt-intake/fangyuan-eyefit-C01.json",
+        "change": "C01 用 Blender 界面拟合 CC0 高模眼球、独立角膜层和共用支点；保留 B01 中性体与眨眼键。",
+        "retest": "Cycles 同光同机位前后对照；斜视漏光、虹膜偏差和藏于表层下的眼球／眼窝交叠未解决，不作游戏验收。",
+        "next": "保留冻结 C01；另存，先修眼角与视线再核对表情、偏视和受击叠加。"
       }
     },
     {
