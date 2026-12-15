@@ -1,0 +1,53 @@
+{
+  "round": "P01",
+  "state": "Editable Blender WIP; independently verified near-view and native geometry",
+  "baseline": "O01",
+  "asset": "FangYuan_Rim_P01.blend",
+  "sha256": "212ffaaf54b555db3f49b537a5ead92b2b1682ae27b62148daeedc705f748e48",
+  "method": "Artist assigned local point attributes for eyelid rim and canthus, authored a key for eight lower-lid points, and created reversible native skin shading. Kept all original eye material paths, sockets/eyes and animation.",
+  "audit": {
+    "native_poses": 42,
+    "other_objects_unchanged": 19,
+    "changed_controls": 8,
+    "maximum_displacement_mm": 0.14,
+    "affected_triangles": 36,
+    "new_checked_crossings_or_flips": 0,
+    "original_head_body_keys": 17,
+    "original_longhair_keys": 9,
+    "eye_coverage_cases_identical": 336,
+    "eye_opening_front_mm": {
+      "width": 29.82,
+      "central_height": 9.81
+    },
+    "near_frontal_lower_edge_luma": [
+      1.65,
+      7.94
+    ],
+    "canthus_core_rgb": [
+      [
+        189,
+        172,
+        171
+      ],
+      [
+        171,
+        141,
+        141
+      ]
+    ],
+    "inherited_deep_socket_wedge": {
+      "area_mm2": 2.212,
+      "luma_median": 50.39
+    },
+    "zero_toggle_matching_pixels": 955756,
+    "matched_primary_samples": 40,
+    "rollback_manifest": "64d2ec0c3df18278057f0682a2abc4f83e84e44100093ccf582114627e157f5f"
+  },
+  "revert": "Turn off Fold_P01 and the skin master Mix to recover original geometry and material.",
+  "limits": [
+    "No lashes or global eye resizing",
+    "Inherited dark socket corner and extreme oblique closed-lid pinhole remain",
+    "Blender study, not game or Windows validation",
+    "Not ART APPROVED"
+  ]
+}

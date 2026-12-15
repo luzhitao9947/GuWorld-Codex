@@ -16,3 +16,5 @@
 - 方源 N01：保留 M01 脸型、眨眼与 L01 抬臂；Blender 手调后发及可逆发片材质，已复验并对照渲染。发顶纹路与局部高光仍需打磨，未接入游戏、未验 Windows；见 [N01 证据](../../ArtQA/sculpt-intake/fangyuan-hair-N01.json)。
 
 - 方源 O01：手工更新原眼球两种 Blender 材质，修正侧视露出粉灰色底的区域，保留眼裂、五官、眨眼和发形。旧眼窝接触与硬睑缘仍在，未接入游戏；见 [O01 证据](../../ArtQA/sculpt-intake/fangyuan-eye-O01.json)。
+
+- 方源 P01：手工调睑缘、内眼角材质和八个下睑控制点；不改变眼裂尺寸、视线或动作。旧眼窝暗角仍在，未接游戏；见 [P01 证据](../../ArtQA/sculpt-intake/fangyuan-rim-P01.json)。
