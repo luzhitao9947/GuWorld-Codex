@@ -2,7 +2,7 @@
 // Keep the stock PBR materials and static batcher; no new shader, pass or texture.
 import * as THREE from 'three';
 
-export const ACADEMY = { rotation: Math.PI * 0.42, width: 11.2, depth: 7.4, wallH: 3.3, lift: 1.5, stairRun: 1.85 } as const;
+export { ACADEMY } from '../engine/academyStairs';
 
 type Timber = THREE.MeshStandardMaterial;
 type Palette = { darkWood: Timber; pillarWood: Timber; roofTile: Timber; bronze: Timber };

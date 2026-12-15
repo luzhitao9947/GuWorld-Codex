@@ -151,6 +151,7 @@ class GuWorldApp {
     const res = engineFromSave(raw, () => new GameEngine());
     if (!res.ok) return { ok: false, reason: res.error };
     this.engine = res.engine;
+    this.world.reconcileStairRestore(this.engine);
     this.ui.setEngine(this.engine);
     this.world.clearEntities();
     this.world.titleFocus = null;
@@ -527,8 +528,10 @@ class GuWorldApp {
             this.engine.player.facing = f.facing;
           }
         }
-        // Advance live simulation
+        // Dashes are integrated during the tick, after the normal movement test.
+        const dash = f && f.dashTimer > 0 ? { x: f.x, z: f.z } : undefined;
         this.engine.tickRealtime(dt);
+        if (dash && f === this.engine.playerFighter) this.world.containStairDash(this.engine, dash.x, dash.z);
         const sparMsg = act.updateSpar(this.engine);
         if (sparMsg) this.ui.toast(sparMsg, 4);
       }

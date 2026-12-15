@@ -18,7 +18,7 @@ import { academyPaper, academyThreshold, fitAcademyPaper, paperCut, shelterLight
 import { academyGallery, dressAcademyPost } from './academyGallery';
 import { DOOR_POEM } from '../engine/inheritance';
 import { Rng } from '../engine/rng';
-import { LANDMARKS, PLAZA_STEPS, heightAt, streamSurfaceAt } from '../engine/terrain';
+import { ACADEMY_STAIRS, LANDMARKS, PLAZA_STEPS, heightAt, streamSurfaceAt } from '../engine/terrain';
 import { createGlowPoints } from './glowPoints';
 import { markOverlay } from './layers';
 import { mergeStaticMeshes } from './mergeStatic';
@@ -33,6 +33,7 @@ export interface BoxCollider {
   hz: number;
   rot: number;
   deck?: { halfWidth: number; halfDepth: number };
+  stairRails?: boolean;
 }
 
 export interface ArchitectureRig {
@@ -333,7 +334,7 @@ function makeBanner(
  * and post grid; all pieces use the same timber/stone batches as the main house. */
 function addAcademyPorch(g: THREE.Group, mats: Mats, deckW: number, deckD: number, lift: number, wallH: number): number {
   const front = deckD * 0.5;
-  const deckY = lift + 0.13;
+  const deckY = ACADEMY_STAIRS.deckY;
   const eaveY = deckY + wallH - 0.24;
   const piece = (mat: THREE.Material, w: number, h: number, d: number, x: number, y: number, z: number) => {
     const part = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -395,27 +396,22 @@ function addAcademyPorch(g: THREE.Group, mats: Mats, deckW: number, deckD: numbe
   }
 
   const run = ACADEMY.stairRun;
-  const foot = new THREE.Vector3(0, 0, front + run).applyEuler(g.rotation).add(g.position);
-  const bottomY = heightAt(foot.x, foot.z) - g.position.y + 0.08;
-  const rise = deckY - bottomY;
-  const steps = Math.max(5, Math.round(rise / 0.22));
-  const tread = run / steps;
-  const riser = rise / steps;
-  piece(mats.stoneWall, 2.66, 0.28, 0.61, 0, bottomY - 0.14, front + run + 0.11);
+  const { bottomY, rise, steps, tread, riser, stone, width, nose, rail, post } = ACADEMY_STAIRS;
+  piece(mats.stoneWall, stone.width, 0.28, stone.depth, 0, bottomY - 0.14, stone.z);
   for (let i = 0; i < steps; i++) {
     const z = front + run - (i + 0.5) * tread;
     const top = bottomY + (i + 1) * riser;
-    piece(mats.woodFloor, 2.24, 0.087, tread + 0.05, 0, top - 0.0435, z);
+    piece(mats.woodFloor, width, 0.087, tread + 2 * nose, 0, top - 0.0435, z);
     piece(mats.pillarWood, 2.12, riser, 0.052, 0, top - riser / 2, z + tread * 0.5 - 0.039);
   }
-  for (const x of [-1.09, 1.09]) {
+  for (const x of [-rail, rail]) {
     const length = Math.hypot(run, rise);
     const angle = Math.atan2(rise, run);
     piece(mats.darkWood, 0.14, 0.23, length, x, bottomY + rise / 2 - 0.076, front + run / 2).rotation.x = angle;
     piece(mats.pillarWood, 0.096, 0.095, length, x, bottomY + rise / 2 + 0.78, front + run / 2).rotation.x = angle;
     for (let j = 0; j <= 4; j++) {
       const t = j / 4;
-      const width = j === 0 || j === 4 ? 0.13 : 0.063;
+      const width = j === 0 || j === 4 ? post : 0.063;
       piece(mats.darkWood, width, 0.88, width, x, bottomY + rise * t + 0.39, front + run * (1 - t));
     }
   }
@@ -490,7 +486,7 @@ function buildStiltHouse(
   const d = opts.depth;
   const floors = opts.floors ?? 1;
   const deckW = w + 1.5;
-  const deckD = d + 1.9;
+  const deckD = opts.academy ? ACADEMY_STAIRS.deckDepth : d + 1.9;
 
   if (opts.academy) {
     // Lift the heavy second tint on the scanned lumber, especially below the deep roof.
@@ -546,7 +542,7 @@ function buildStiltHouse(
     }
   }
 
-  const deck = new THREE.Mesh(new THREE.BoxGeometry(deckW, 0.26, deckD), mats.woodFloor);
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(deckW, opts.academy ? ACADEMY_STAIRS.deckThickness : 0.26, deckD), mats.woodFloor);
   deck.position.y = lift;
   deck.castShadow = true;
   deck.receiveShadow = true;
@@ -722,8 +718,8 @@ function buildStiltHouse(
       }
     });
   }
-  colliders.push({ kind: 'box', cx: opts.x, cz: opts.z, hx: w * 0.52, hz: d * 0.52, rot,
-    deck: { halfWidth: deckW / 2, halfDepth: deckD / 2 } });
+  colliders.push({ kind: 'box', cx: opts.x, cz: opts.z, hx: w * 0.52, hz: opts.academy ? ACADEMY_STAIRS.wall : d * 0.52, rot,
+    deck: { halfWidth: deckW / 2, halfDepth: deckD / 2 }, ...(opts.academy && { stairRails: true }) });
   return g;
 }
 

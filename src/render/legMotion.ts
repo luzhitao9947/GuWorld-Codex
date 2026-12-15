@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { ACADEMY, type academyStairs } from '../engine/academyStairs';
 
 export interface LegRig {
   hip: THREE.Group;
@@ -50,6 +51,52 @@ export function planStep(cycle: number, stride: number, gait: number, sprint: nu
 
 type Step = ReturnType<typeof planStep>;
 
+export type StairFlight = ReturnType<typeof academyStairs>;
+
+/** Place the actual boot on a board, not just its ankle. The normal stride
+ * reaches well across two risers. Shorten its reach near the flight and seat
+ * the midsole, sliding a planted toe back from the higher nosing if needed.
+ * The renderer opts in at the existing school only; no change to flat gait. */
+function fitBoot(
+  root: THREE.Group, hip: THREE.Vector3, target: Step, flight: StairFlight,
+  ground: (x: number, z: number) => number,
+) {
+  const at = flight.local(root.position.x, root.position.z);
+  const yaw = root.rotation.y - ACADEMY.rotation;
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  const sx = root.scale.x, sz = root.scale.z;
+  const blend = 1 - THREE.MathUtils.smoothstep(at.z, flight.foot + flight.nose, flight.lip + 0.32);
+  const swing = target.y - ankleHeight(target.pitch);
+  target.pitch *= 1 - 0.70 * blend;
+  const cp = Math.cos(target.pitch), sp = Math.sin(target.pitch);
+  const centre = (sole.toe + sole.heel) * 0.5 * cp - sole.depth * sp;
+  target.z = target.z * (1 - 0.70 * blend) - centre * blend;
+  const midZ = at.z - s * hip.x * sx + c * (target.z + centre) * sz;
+  const nose = flight.foot + flight.nose;
+  const row = Math.floor((nose - midZ) / flight.tread);
+  const edge = row >= flight.steps - 1 ? flight.wall : nose - Math.max(0, row + 1) * flight.tread;
+  const span = Math.abs(s) * 0.048 * sx
+    + Math.abs(c) * ((sole.toe - sole.heel) * 0.5 * cp + Math.abs(sp) * 0.06) * sz;
+  if (Math.abs(c) > 0.65 && midZ < edge + span + 0.002) {
+    target.z += (edge + span + 0.002 - midZ) / (c * sz);
+  }
+
+  // Conservative bounds of the pitched sole and toe box. A sideways stance
+  // can straddle noses: choose the highest touched support, never the lower.
+  let support = -Infinity;
+  for (const dx of [-0.048, 0.048]) for (const dz of [sole.heel, sole.toe]) {
+    const lateral = (hip.x + dx) * sx;
+    const reach = (target.z + dz * cp - sole.depth * sp) * sz;
+    const x = at.x + c * lateral + s * reach;
+    const z = at.z - s * lateral + c * reach;
+    support = Math.max(support, flight.top(x, z) ?? ground(
+      root.position.x + Math.cos(root.rotation.y) * lateral + Math.sin(root.rotation.y) * reach,
+      root.position.z - Math.sin(root.rotation.y) * lateral + Math.cos(root.rotation.y) * reach,
+    ));
+  }
+  target.y = (support - root.position.y) / root.scale.y + ankleHeight(target.pitch) + swing * (1 - 0.5 * blend);
+}
+
 const hipToKnee = 0.44;
 const kneeToAnkle = 0.40;
 const maxReach = hipToKnee + kneeToAnkle - 0.002;
@@ -57,22 +104,30 @@ const maxReach = hipToKnee + kneeToAnkle - 0.002;
 export function animateLegs(
   root: THREE.Group, pelvis: THREE.Group, legs: readonly LegRig[], steps: Step[],
   groundHeight: ((x: number, z: number) => number) | undefined,
+  flight?: StairFlight,
 ): void {
   const offsets = legs.map(leg => leg.hip.position.clone().applyQuaternion(pelvis.quaternion));
   const yaw = root.rotation.y;
   const c = Math.cos(yaw), s = Math.sin(yaw);
+  let minimum = -Infinity, maximum = Infinity;
   for (let i = 0; i < legs.length; i++) {
     const target = steps[i];
     const hip = offsets[i];
-    if (groundHeight) {
+    if (groundHeight && flight) {
+      fitBoot(root, hip, target, flight, groundHeight);
+    } else if (groundHeight) {
       const x = root.position.x + c * hip.x * root.scale.x + s * target.z * root.scale.z;
       const z = root.position.z - s * hip.x * root.scale.x + c * target.z * root.scale.z;
       target.y += (groundHeight(x, z) - root.position.y) / root.scale.y;
     }
     target.z -= hip.z;
     const vertical = Math.sqrt(Math.max(0, maxReach ** 2 - target.z ** 2));
-    pelvis.position.y = Math.min(pelvis.position.y, target.y + vertical - hip.y);
+    maximum = Math.min(maximum, target.y + vertical - hip.y);
+    if (flight) minimum = Math.max(minimum, target.y + 0.30 - hip.y);
   }
+  // On a steep turn, respect the uphill knee's bend limit as well as the
+  // downhill leg's reach. Outside the flight this is the old upper bound.
+  pelvis.position.y = Math.min(maximum, Math.max(minimum, pelvis.position.y));
   const inverse = pelvis.quaternion.clone().invert();
   for (let i = 0; i < legs.length; i++) {
     const { hip, knee, ankle } = legs[i];

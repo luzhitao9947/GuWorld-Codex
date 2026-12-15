@@ -1,0 +1,47 @@
+{
+  "status": "WIP / NOT ART APPROVED",
+  "parent": "9dcecaa68693cc4e1fe4f185231d24679e9ab2e3",
+  "source": {
+    "version": "V2d",
+    "patchSha256": "8904ef8a17ece6b70aecfe03bcc163f180ffd002bcfe9526fc86122f8096eae1",
+    "runtimeBlobs": {
+      "src/engine/academyStairs.ts": "f30f9565f76d89996579936d364bb793c12a83af",
+      "src/engine/terrain.ts": "5e3215d8035e7e4288266118eefb84d8859ecf9c",
+      "src/main.ts": "449be4423e454887ba64681d61c8dcdcae8e7d51",
+      "src/render/academy.ts": "1fdff201cca321e6a2d95fec1ce52fd95040beae",
+      "src/render/architecture.ts": "3c0f9872ef45d7a653c2a3547449c27c3965aba1",
+      "src/render/humanoid.ts": "990f39337546f70a36793463d64a551e7496a9f4",
+      "src/render/legMotion.ts": "aed96c48751c11efc4a5ba4f1d38f5b5e50b6945",
+      "src/render/worldScene.ts": "04e643cc8b28c60b69fd609e400b1e54f11334c6",
+      "tests/academyStairs.spec.ts": "c8ae0c7e72c79f57bb677ac20ba9132c9710eb8d"
+    }
+  },
+  "build": {
+    "v2c": {
+      "patch": "ea5e6d791fa99e0fd5cd5c2dded05a1e908e24b210c400b7b70d984aa3e0606a",
+      "manifestSha256": "c66156c3b768b4a514c39328ab8c2077d270864c93f2e7b845cb3d757fc1fb61",
+      "tests": 98
+    },
+    "v2d": {
+      "distFileCount": 92,
+      "manifestSha256": "fb2efb57d576f0405eb71c8e56091896966ad650c28aa678643479edff16d94c",
+      "indexSha256": "4dc2e97c0062310066f3e32c44e9ecf94eb0389e09d2dc242368aced74dcb90a",
+      "gameSha256": "769cfed024a7b54f103bf5cd167249adf9ff1bb4547a8d14d51fda6e73b5076c",
+      "tests": 100
+    },
+    "artGateUnitTestsBoth": 6
+  },
+  "evidence": {
+    "linuxV2cIndependentArchiveSha256": "b6127bd51ac1c7ed5f3832925b270304857598122bd1eec782a6ef5c8cea2dfc",
+    "linuxV2cRouteReportSha256": "300b15bc917309eea58f23d757b5206653743d488a99f3c876bea2430f010c9a",
+    "syntheticLegacyCompareArchiveSha256": "854a58dd0352f44abada3fa8345cc6af5b5b80033c69d63e42e2b6d33d7c3413",
+    "syntheticLegacyReportSha256": "ff640494b0274eb95a6aab60c1deb4d51590797c1d58108bd8c6383fe708eb02"
+  },
+  "notRun": [
+    "V2d full visual route recapture",
+    "Windows target",
+    "target GPU performance",
+    "full A01–A17 replay"
+  ],
+  "artApproved": false
+}

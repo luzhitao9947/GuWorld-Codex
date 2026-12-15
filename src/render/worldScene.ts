@@ -19,7 +19,8 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import type { CombatEvent, Combatant } from '../engine/combat';
 import type { GameEngine } from '../engine/gameEngine';
-import { heightAt, isWalkable, walkSurfaceAt } from '../engine/terrain';
+import { ACADEMY } from '../engine/academyStairs';
+import { ACADEMY_STAIRS, heightAt, isWalkable, walkSurfaceAt } from '../engine/terrain';
 import { buildArchitecture, type ArchitectureRig, type BoxCollider, CavernSky, CameraBounds } from './architecture';
 import { GrassField } from './grassField';
 import { buildBeast, type BeastKind, type BeastRig } from './beasts';
@@ -652,12 +653,37 @@ export class WorldScene {
     }
     if (this.arch) {
       for (const box of this.arch.colliders) {
-        const res = pushOutOfBox(x, z, radius, box);
+        const moved = pushOutOfBox(x, z, radius, box);
+        const res = box.stairRails ? ACADEMY_STAIRS.guard(fromX, fromZ, moved, radius) : moved;
         x = res.x;
         z = res.z;
       }
     }
     return { x, z };
+  }
+
+  /** Only a restored player can already be standing inside the new rail.
+   * Never move an unrelated, dead or already desynchronized combat body. */
+  reconcileStairRestore(engine: GameEngine): void {
+    const f = engine.playerFighter, p = engine.player.pos;
+    if (!engine.player.alive || !f?.alive || f.state === 'dead' || f.x !== p.x || f.z !== p.z) return;
+    const safe = ACADEMY_STAIRS.restoreRailOrigin(p.x, p.z, f.radius + 0.12);
+    if (!safe) return;
+    p.x = f.x = safe.x;
+    p.z = f.z = safe.z;
+  }
+
+  /** A dodge can move the player during the simulation tick even when
+   * normal movement was rejected. Never let that motion cross the new
+   * drop at a rail or the closed door. Leave other dashes untouched. */
+  containStairDash(engine: GameEngine, fromX: number, fromZ: number): void {
+    const f = engine.playerFighter;
+    if (!f?.alive) return;
+    const radius = f.radius + 0.12; // same clearance as ordinary movement
+    if (!ACADEMY_STAIRS.crossesEntrance(fromX, fromZ, f, radius)) return;
+    const safe = this.resolveMove(fromX, fromZ, f.x, f.z, radius);
+    f.x = engine.player.pos.x = safe.x;
+    f.z = engine.player.pos.z = safe.z;
   }
 
   clearEntities(): void {
@@ -914,6 +940,7 @@ export class WorldScene {
         stealth: effects.some((e) => e.kind === 'stealth'),
         hasMoonBrand: hasMoon,
         groundHeight: walkSurfaceAt,
+        flight: ACADEMY_STAIRS.nearFlight(vis.root.position.x, vis.root.position.z) ? ACADEMY_STAIRS : undefined,
         fillLight: 0.14 + 0.4 * this.sky.lampMix + (this.insideCavern(c.pos.x, c.pos.z) ? 0.68 : 0),
       });
       const camDistToNpc = Math.hypot(vis.root.position.x - this.camera.position.x, vis.root.position.z - this.camera.position.z);
@@ -1026,11 +1053,30 @@ export class WorldScene {
       this.camInit = true;
     } else {
       const s = 1 - Math.exp(-dt * 12);
-      this.camPosCur.lerp(safePos, s);
+      if (!this.titleFocus && supportedSchool(pivot)) {
+        // A post can release metres of camera arm at once. Bound that
+        // travel to a half orbit per second, twice that on a full reversal.
+        const opposed = (this.camPosCur.x - pivot.x) * (safePos.x - pivot.x)
+          + (this.camPosCur.z - pivot.z) * (safePos.z - pivot.z) < 0;
+        const span = dt * Math.PI * this.camDist * (opposed ? 2 : 1);
+        const distance = this.camPosCur.distanceTo(safePos);
+        const next = this.camPosCur.clone().lerp(safePos, distance * s > span ? span / distance : s);
+        keepOutsideSchool(pivot, next);
+        if (next.distanceTo(this.camPosCur) > span + 1e-6) {
+          // A corner lies across the chord. Retract on the old clear ray
+          // first instead of cutting through a post to follow the mouse.
+          this.camPosCur.lerp(pivot, Math.min(1, span / Math.max(1e-6, this.camPosCur.distanceTo(pivot))));
+        } else {
+          this.camPosCur.copy(next);
+        }
+      } else {
+        this.camPosCur.lerp(safePos, s);
+      }
       // A quick backstep can leave the damped camera behind a railing for several frames.
       if (!this.titleFocus && this.camPosCur.distanceToSquared(pivot) > safePos.distanceToSquared(pivot)) {
-        this.camPosCur.copy(this.clipCamera(pivot, this.camPosCur));
+        this.camPosCur.copy(this.clipCamera(pivot, this.camPosCur, true));
       }
+      if (!this.titleFocus) keepOutsideSchool(pivot, this.camPosCur);
       this.camLookCur.lerp(pivot, s);
     }
 
@@ -1038,11 +1084,18 @@ export class WorldScene {
     const sx = (Math.random() - 0.5) * this.shakeAmp;
     const sy = (Math.random() - 0.5) * this.shakeAmp;
     this.camera.position.set(this.camPosCur.x + sx, this.camPosCur.y + sy, this.camPosCur.z);
+    // A turn can leave the damped/shaken eye behind the wall, even if both
+    // requested endpoints were valid. Only the supported entrance opts in.
+    if (!this.titleFocus) keepOutsideSchool(pivot, this.camera.position, true);
     this.camera.lookAt(this.camLookCur.x, this.camLookCur.y + 0.12, this.camLookCur.z);
   }
 
-  private clipCamera(pivot: THREE.Vector3, desired: THREE.Vector3): THREE.Vector3 {
+  private clipCamera(pivot: THREE.Vector3, desired: THREE.Vector3, damped = false): THREE.Vector3 {
     const out = desired.clone();
+    // Only the original orbit samples the school's padded overhang. Sampling
+    // it twice applies the 24% floor to an already shortened ray at Z=5 m.
+    // The actual door, post and lamp are checked on both passes below.
+    const stair = damped && !this.titleFocus && supportedSchool(pivot);
     const steps = 8;
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
@@ -1054,6 +1107,7 @@ export class WorldScene {
       if (this.arch) {
         let blocked = false;
         for (const b of this.arch.colliders) {
+          if (stair && b.stairRails) continue;
           if (pointInBox(sx, sz, b, 0.35) && !(b.deck && pointInBox(pivot.x, pivot.z, b, 0.35))) {
             blocked = true;
             break;
@@ -1063,7 +1117,7 @@ export class WorldScene {
           const safeT = Math.max(0.24, (i - 1) / steps);
           out.lerpVectors(pivot, desired, safeT);
           out.y = Math.max(out.y, heightAt(out.x, out.z) + 0.6);
-          return out;
+          return this.titleFocus ? out : keepOutsideSchool(pivot, out);
         }
       }
     }
@@ -1071,8 +1125,53 @@ export class WorldScene {
     if (out.y < gEnd) out.y = gEnd;
     // Caverns: the camera stays on the inside of the walls while the player is within
     for (const b of this.arch?.cameraBounds ?? []) out.copy(keepInsideVolume(pivot, out, b));
-    return out;
+    return this.titleFocus ? out : keepOutsideSchool(pivot, out);
   }
+}
+
+/** The camera overhang intentionally exempts a pivot on the porch. That
+ * exemption must not put a camera behind the *solid* school door when the
+ * player turns around on the flight. Do not raise the adjacent ground lane
+ * or change the camera exception at any other building. */
+function supportedSchool(pivot: THREE.Vector3): boolean {
+  const y = ACADEMY_STAIRS.surface(pivot.x, pivot.z);
+  return y !== undefined && pivot.y >= y + 0.5 && pivot.y <= y + 2.2;
+}
+
+function keepOutsideSchool(pivot: THREE.Vector3, eye: THREE.Vector3, final = false): THREE.Vector3 {
+  if (!supportedSchool(pivot)) return eye;
+  const a = ACADEMY_STAIRS.local(pivot.x, pivot.z), b = ACADEMY_STAIRS.local(eye.x, eye.z);
+  // Door slab, wood trim and projecting rings finish 0.265 m past the wall.
+  const limit = ACADEMY.depth / 2 + 0.34;
+  if (a.z <= limit) return eye;
+  let t = b.z < limit ? (a.z - limit) / (a.z - b.z) : 1;
+  // At either side of the aperture the two existing porch posts block the
+  // sightline. Stop just inside the nearer post, not the whole gallery.
+  const inner = (ACADEMY.width + 1.5) * 0.14 - 0.20;
+  if (Math.abs(b.x) > inner) {
+    const cross = (Math.sign(b.x) * inner - a.x) / (b.x - a.x);
+    const z = a.z + cross * (b.z - a.z);
+    if (Math.abs(z - ACADEMY_STAIRS.deckDepth * 0.48) <= 0.32) t = Math.min(t, cross);
+  }
+  // A side-on orbit at the top pair of steps can also run directly
+  // through a pendant. Clip only rays reaching its swept shade volume.
+  const lamp = ACADEMY.width * 0.36 - 0.34;
+  if (Math.abs(b.x) > lamp) {
+    const cross = (Math.sign(b.x) * lamp - a.x) / (b.x - a.x);
+    const z = a.z + cross * (b.z - a.z);
+    const h = pivot.y + cross * (eye.y - pivot.y) - ACADEMY_STAIRS.originY;
+    if (Math.abs(z - (ACADEMY.depth / 2 + 1.1)) <= 0.36 && h > 3.5 && h < 4.85) t = Math.min(t, cross);
+  }
+  const clipped = t < 1 - 1e-9;
+  if (clipped) eye.lerpVectors(pivot, eye, t);
+  // A fast reverse can sweep across the skull even on a clear chord.
+  // Keep this final near-plane correction out of the damping state.
+  if (clipped || final) {
+    const distance = Math.hypot(eye.x - pivot.x, eye.z - pivot.z);
+    const lift = 1 - THREE.MathUtils.smoothstep(distance, 0.31, clipped ? 1.15 : 0.68);
+    if (lift > 0) eye.y = Math.max(eye.y, pivot.y + lift * 0.55);
+  }
+  return eye;
 }
 
 function classifyBeast(f: Combatant): BeastKind {

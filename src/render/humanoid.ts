@@ -14,7 +14,7 @@ import { makeEar, makePortrait } from './humanPortrait';
 import { makeFittedPortrait } from './fittedPortrait';
 import { dressHair, dressTail } from './portraitHair';
 import { makeFittedHand, makeRobeJacket, makeRobeSkirt } from './robeJacket';
-import { animateLegs, ankleHeight, planStep, settleFall, sole as soleDimensions } from './legMotion';
+import { type StairFlight, animateLegs, ankleHeight, planStep, settleFall, sole as soleDimensions } from './legMotion';
 import { markOverlay } from './layers';
 import { MotionTrail } from './motionTrail';
 import { applySurfaceAttribute, bakeRigidSkinned } from './rigidSkin';
@@ -25,6 +25,7 @@ export interface HumanoidAnimInput {
   speed: number;
   turnRate: number;
   groundHeight?: (x: number, z: number) => number;
+  flight?: StairFlight;
   combatState: CombatState;
   stateTimer: number;
   actionLabel: string;
@@ -1322,7 +1323,7 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
           right.pitch = THREE.MathUtils.lerp(right.pitch, 0.68, dodgeWeight);
           right.y = Math.max(ankleHeight(right.pitch), THREE.MathUtils.lerp(right.y, ankleHeight(0.68) + 0.024, dodgeWeight));
         }
-        animateLegs(root, pelvis, [legL, legR], [left, right], inp.groundHeight);
+        animateLegs(root, pelvis, [legL, legR], [left, right], inp.groundHeight, inp.flight);
       } else {
         dampRot(legL.hip, lHipRx, 0, 0, 16, dt);
         dampRot(legL.knee, lKneeRx, 0, 0, 16, dt);

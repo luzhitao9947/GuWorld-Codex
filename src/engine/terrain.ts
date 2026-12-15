@@ -7,6 +7,7 @@
 // x grows east, z grows south. Units are metres.
 
 import type { Vec2 } from '../data/types';
+import { academyStairs } from './academyStairs';
 
 export const WORLD = {
   minX: -250,
@@ -259,7 +260,11 @@ export const PLAZA_STEPS = [
   { radius: 12.2, height: 0.20 },
 ] as const;
 
+export const ACADEMY_STAIRS = academyStairs(LANDMARKS.academy, heightAt);
+
 export function walkSurfaceAt(x: number, z: number): number {
+  const stair = ACADEMY_STAIRS.surface(x, z);
+  if (stair !== undefined) return stair;
   const floor = heightAt(x, z);
   const { x: cx, z: cz } = LANDMARKS.plaza;
   const dx = Math.abs(x - cx), dz = Math.abs(z - cz);
