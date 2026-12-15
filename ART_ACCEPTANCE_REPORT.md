@@ -1,5 +1,9 @@
 # 美术验收记录 · R3g
 
+## 2026-12-15 后续候选说明
+
+本文件的 R3g 数值和旧艺术结论仍仅适用于历史构建。当前工作分支的[学堂侧廊候选](docs/art-recovery/ACADEMY_YARD_PASS_ZH.md)属于 **WIP／局部技术验证**，不是正式 Windows 候选，也不是 `READY FOR ART REVIEW` 或 `ART APPROVED`。方源 [闭眼诊断](docs/art-recovery/SCULPT_INTAKE_ZH.md)是检查室复现，未提交新的头模、绑定或运行时角色。`CHAR-01` 仍为 `PARTIAL`；`ANIM-01`、`ENV-01` 与 `GOLD-01` 原状态不变。Windows 新构建启动、目标 GPU 帧时间、完整 A01–A17、最终审批均未执行。
+
 **人物 PARTIAL，黄金场景 FAIL。** 以 [R3g 实机报告](docs/art-recovery/R3_DESKTOP_ZH.md)、[缺陷清单](ART_DEFECTS.json) 与 [构建证据](ArtQA/candidate/run-E0ujj7/gate.json) 为准。本次四个 GLB 均完成导入校验。实机与棚拍共 700 张，另有桌面交互截图 4 张。各包版本及文件可按 [构建身份](ArtQA/recovery-r3g/build-id.json) 追溯。
 
 ## 历史记录 · R1

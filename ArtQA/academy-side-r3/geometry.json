@@ -1,0 +1,153 @@
+{
+  "type": "static geometry probe, isolated gallery with stock material identities and repeats; not game timing",
+  "THREE": "172",
+  "unit": "metres",
+  "bounds": {
+    "isBox3": true,
+    "min": {
+      "x": -6.40000000178814,
+      "y": -2.38418573772492e-9,
+      "z": -4.65000009536743
+    },
+    "max": {
+      "x": 6.40000000178814,
+      "y": 4.674766592237629,
+      "z": 4.650000095367433
+    }
+  },
+  "size": {
+    "x": 12.80000000357628,
+    "y": 4.674766594621815,
+    "z": 9.300000190734863
+  },
+  "wings": [
+    {
+      "isBox3": true,
+      "min": {
+        "x": -6.40000000178814,
+        "y": -2.38418573772492e-9,
+        "z": -4.65000009536743
+      },
+      "max": {
+        "x": -5.377500001192093,
+        "y": 4.674766592237629,
+        "z": 4.650000095367433
+      }
+    },
+    {
+      "isBox3": true,
+      "min": {
+        "x": 5.377500001192093,
+        "y": -2.38418573772492e-9,
+        "z": -4.65000009536743
+      },
+      "max": {
+        "x": 6.40000000178814,
+        "y": 4.674766592237629,
+        "z": 4.650000095367433
+      }
+    }
+  ],
+  "belowDeck": {
+    "isBox3": true,
+    "min": {
+      "x": -5.697999999403954,
+      "y": -2.38418573772492e-9,
+      "z": -1.1900000572204577
+    },
+    "max": {
+      "x": 5.697999999403954,
+      "y": 1.3764999991059303,
+      "z": 2.854999942779542
+    }
+  },
+  "location_XZ": [
+    -45,
+    -35
+  ],
+  "rotationY": 1.319468914507713,
+  "unmerged": {
+    "meshes": 94,
+    "vertices": 2488,
+    "triangles": 1304,
+    "index_and_vertex_array_bytes": 87440,
+    "shadow_cast_triangles": 1296,
+    "shadow_receive_triangles": 1304,
+    "breakdown": {
+      "old_wood_floor": {
+        "meshes": 32,
+        "vertices": 768,
+        "triangles": 384,
+        "arrayBytes": 26880
+      },
+      "dark_planks": {
+        "meshes": 28,
+        "vertices": 880,
+        "triangles": 480,
+        "arrayBytes": 31040
+      },
+      "lattice-paper / lattice-emission": {
+        "meshes": 4,
+        "vertices": 16,
+        "triangles": 8,
+        "arrayBytes": 560
+      },
+      "wood_floor_worn": {
+        "meshes": 28,
+        "vertices": 776,
+        "triangles": 408,
+        "arrayBytes": 27280
+      },
+      "bamboo_wall_02": {
+        "meshes": 2,
+        "vertices": 48,
+        "triangles": 24,
+        "arrayBytes": 1680
+      }
+    }
+  },
+  "merged": {
+    "meshes": 5,
+    "vertices": 2488,
+    "triangles": 1304,
+    "index_and_vertex_array_bytes": 87440,
+    "shadow_cast_triangles": 1296,
+    "shadow_receive_triangles": 1304,
+    "breakdown": {
+      "old_wood_floor": {
+        "meshes": 1,
+        "vertices": 768,
+        "triangles": 384,
+        "arrayBytes": 26880
+      },
+      "dark_planks": {
+        "meshes": 1,
+        "vertices": 880,
+        "triangles": 480,
+        "arrayBytes": 31040
+      },
+      "lattice-paper / lattice-emission": {
+        "meshes": 1,
+        "vertices": 16,
+        "triangles": 8,
+        "arrayBytes": 560
+      },
+      "wood_floor_worn": {
+        "meshes": 1,
+        "vertices": 776,
+        "triangles": 408,
+        "arrayBytes": 27280
+      },
+      "bamboo_wall_02": {
+        "meshes": 1,
+        "vertices": 48,
+        "triangles": 24,
+        "arrayBytes": 1680
+      }
+    }
+  },
+  "replacedTriangles": 52,
+  "replacedVertices": 104,
+  "net_base_triangles": 1252,
+  "net_base_vertices": 2384
+}

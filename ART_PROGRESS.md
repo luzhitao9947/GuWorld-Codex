@@ -1,5 +1,11 @@
 # 美术返工进度
 
+## 2026-12-15 · 方源 P0 只读复现与学堂侧廊 WIP
+
+- **方源睑缘：复现，未修复。** 同机位中性光 1080p 检查室中，闭眼峰值每眼 55 对分离三角面相交，旧闭眼行程超过新眼裂；回开中央分离后周边仍相交。保留原图、量测与复现，不以统一减速或改暗灯光冒充修复。待真实手雕源或可交互 Blender；不替换现用角色。见[人物入场与根因](docs/art-recovery/SCULPT_INTAKE_ZH.md)。
+- **学堂：局部技术验证，仍为 WIP。** 双翼纸窗移到柱间，补檐下遮帘和木构支撑；统一吊脚楼碰撞的世界到局部坐标变换，不改变可走面或任务。生产构建、81 项 Vitest 和 6 项证据门禁用例通过。[学堂报告](docs/art-recovery/ACADEMY_YARD_PASS_ZH.md)及[素材清单](ASSET_MANIFEST.csv)记录独立产物、环境与限制。
+- 当前阶段的管理与交接在 [`docs/dot/STATE.md`](docs/dot/STATE.md) 和 [`MODULE_BACKLOG.md`](docs/dot/MODULE_BACKLOG.md)。目标 Windows 上的新预览启动、稳定帧率、完整 A01–A17、美术批准均 `NOT RUN`。旧版 R3g 报告不证明本构建。
+
 ## 2026-12-14 · R3g Windows 实机复验
 
 [本轮报告与未关闭项](docs/art-recovery/R3_DESKTOP_ZH.md) · [资产身份](ArtQA/recovery-r3g/build-id.json) · [原始场景](ArtQA/candidate/run-E0ujj7/capture.json) · [棚拍与 GLB 回读](ArtQA/candidate/run-FVgRF7/studio.json)

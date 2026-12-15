@@ -137,7 +137,15 @@
         "ArtQA/candidate/run-E0ujj7/A03.png",
         "ArtQA/candidate/run-E0ujj7/A12.png"
       ],
-      "r3_report": "docs/art-recovery/R3_DESKTOP_ZH.md"
+      "r3_report": "docs/art-recovery/R3_DESKTOP_ZH.md",
+      "latest_side_gallery_pass": {
+        "status": "TECHNICAL_WIP",
+        "evidence": "ArtQA/academy-side-r3/review-summary.json",
+        "report": "docs/art-recovery/ACADEMY_YARD_PASS_ZH.md",
+        "change": "侧廊纸窗移到柱间，补遮雨竹帘、檐角斜撑与檐下竹储；既有平台、青石路、地形高度及任务保持原样。",
+        "movement": "吊脚楼走行和相机共用原相机局部轴，旧版左厢实按 W 后相对理论路径偏约 1.25 米。实际游戏 A/B 与场景扫描属于不同复验。",
+        "remaining": "夜间下梁和人物的可读性、样板战斗完整环、目标 Windows 性能及艺术审批；不把局部验证结成场景合格。"
+      }
     },
     {
       "id": "VFX-01",

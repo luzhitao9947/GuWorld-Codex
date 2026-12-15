@@ -1122,11 +1122,16 @@ function keepInsideVolume(pivot: THREE.Vector3, desired: THREE.Vector3, b: Camer
   return out;
 }
 
+// Stilt houses use THREE's +Y yaw; other boxes store planar (X,Z) rotation.
+// Camera and movement share the frame, but test different footprints.
+function worldToBoxAngle(box: BoxCollider): number {
+  return box.deck ? box.rot : -box.rot;
+}
+
 function pointInBox(x: number, z: number, box: BoxCollider, pad: number): boolean {
   const dx = x - box.cx;
   const dz = z - box.cz;
-  // Stilt houses use THREE's positive rotation about Y. Undo it before checking the deck footprint.
-  const angle = box.deck ? box.rot : -box.rot;
+  const angle = worldToBoxAngle(box);
   const c = Math.cos(angle);
   const s = Math.sin(angle);
   const lx = dx * c - dz * s;
@@ -1137,8 +1142,9 @@ function pointInBox(x: number, z: number, box: BoxCollider, pad: number): boolea
 function pushOutOfBox(x: number, z: number, r: number, box: BoxCollider): { x: number; z: number } {
   const dx = x - box.cx;
   const dz = z - box.cz;
-  const c = Math.cos(-box.rot);
-  const s = Math.sin(-box.rot);
+  const angle = worldToBoxAngle(box);
+  const c = Math.cos(angle);
+  const s = Math.sin(angle);
   let lx = dx * c - dz * s;
   let lz = dx * s + dz * c;
   const hx = box.hx + r;
@@ -1148,10 +1154,9 @@ function pushOutOfBox(x: number, z: number, r: number, box: BoxCollider): { x: n
   const penZ = hz - Math.abs(lz);
   if (penX < penZ) lx += lx >= 0 ? penX : -penX;
   else lz += lz >= 0 ? penZ : -penZ;
-  const c2 = Math.cos(box.rot);
-  const s2 = Math.sin(box.rot);
+  // Invert the same rotation after resolving the nearest wall in local space.
   return {
-    x: box.cx + lx * c2 - lz * s2,
-    z: box.cz + lx * s2 + lz * c2,
+    x: box.cx + lx * c + lz * s,
+    z: box.cz - lx * s + lz * c,
   };
 }

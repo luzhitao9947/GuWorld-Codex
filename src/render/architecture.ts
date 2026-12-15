@@ -14,6 +14,7 @@
 import * as THREE from 'three';
 import { academyRoof, dressTimber, ACADEMY } from './academy';
 import { academyPaving } from './academyYard';
+import { academyGallery, dressAcademyPost } from './academyGallery';
 import { DOOR_POEM } from '../engine/inheritance';
 import { Rng } from '../engine/rng';
 import { LANDMARKS, PLAZA_STEPS, heightAt, streamSurfaceAt } from '../engine/terrain';
@@ -490,6 +491,7 @@ function buildStiltHouse(
   for (const sx of stiltX) {
     for (const sz of stiltZ) {
       const col = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, lift + 4.4, 8), mats.pillarWood);
+      if (opts.academy) dressAcademyPost(col.geometry, mats.pillarWood);
       col.position.set(sx, lift * 0.5 - 2.2, sz);
       col.castShadow = true;
       col.receiveShadow = true;
@@ -571,6 +573,7 @@ function buildStiltHouse(
     for (const sx of [-fw * 0.5, fw * 0.5]) {
       for (const sz of [-fd * 0.5, fd * 0.5]) {
         const post = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, fh, 8), mats.pillarWood);
+        if (opts.academy) dressAcademyPost(post.geometry, mats.pillarWood);
         post.position.set(sx, curY + fh * 0.5, sz);
         post.castShadow = true;
         g.add(post);
@@ -596,6 +599,11 @@ function buildStiltHouse(
       g.add(counter);
     } else {
       const box = new THREE.Mesh(new THREE.BoxGeometry(fw, fh, fd), opts.wallMat);
+      if (opts.academy) {
+        // Keep the plaster scan at the same physical scale around the corners.
+        const uv = box.geometry.getAttribute('uv');
+        for (let i = 0; i < 8; i++) uv.setX(i, uv.getX(i) * fd / fw); // +/-X faces
+      }
       box.position.y = curY + fh * 0.5;
       box.castShadow = true;
       box.receiveShadow = true;
@@ -621,8 +629,12 @@ function buildStiltHouse(
       } else if (f > 0) {
         addWindow(g, mats, 0, winY, fd * 0.5 + 0.04, 0, 1.5, 1.15);
       }
-      addWindow(g, mats, fw * 0.5 + 0.04, winY, 0, Math.PI * 0.5, 1.4, 1.15);
-      addWindow(g, mats, -fw * 0.5 - 0.04, winY, 0, -Math.PI * 0.5, 1.4, 1.15);
+      if (opts.academy) {
+        g.add(academyGallery(mats));
+      } else {
+        addWindow(g, mats, fw * 0.5 + 0.04, winY, 0, Math.PI * 0.5, 1.4, 1.15);
+        addWindow(g, mats, -fw * 0.5 - 0.04, winY, 0, -Math.PI * 0.5, 1.4, 1.15);
+      }
     }
 
     if (f < floors - 1) {

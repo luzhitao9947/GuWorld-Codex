@@ -1,0 +1,104 @@
+{
+  "status": "WIP_TECHNICALLY_VERIFIED",
+  "combined_index_sha256": "684633666b4f7d2fd34619d3e596ac8b93f0ae1ec58f604f57ebb591df9482dc",
+  "previous_index_sha256": "39e58a50a0593b0900f7b0533fddc27f2a05b4732e9d4d84a9aed84bfc5f87c9",
+  "windows_wip_zip_sha256": "63426dfb2626a2b56086eec7faca7ab31a3c513cb869e656c0aa968d2a8621ef",
+  "tested_os": "Linux Chromium + SwiftShader; Windows execution/GPU frame times NOT RUN",
+  "scene": [
+    {
+      "view": "left-day",
+      "params": [
+        15,
+        -8,
+        7,
+        -0.77,
+        -0.11,
+        4.8
+      ],
+      "camera": {
+        "position": [
+          -38.02930912444865,
+          23.31575158863287,
+          -21.950384985626023
+        ],
+        "rotation": [
+          0.06650480450052387,
+          0.2706429783547023,
+          -0.01874517420407802,
+          0.9601969108936469
+        ],
+        "fov": 52,
+        "buffer": [
+          1920,
+          1080
+        ]
+      },
+      "before_png_sha256": "e1c8c02996476e6ca191802e8a3b4205e936ba96869437a351889797718318ea",
+      "combined_png_sha256": "0e87ca1100c4533eacfbf3474d19628a8823e02ddbc99b1aa76a8247500888eb"
+    },
+    {
+      "view": "left-night",
+      "params": [
+        21.5,
+        -8,
+        7,
+        -0.77,
+        -0.11,
+        4.8
+      ],
+      "camera": {
+        "position": [
+          -38.02930912444865,
+          23.31575158863287,
+          -21.950384985626023
+        ],
+        "rotation": [
+          0.06650480450052387,
+          0.2706429783547023,
+          -0.01874517420407802,
+          0.9601969108936469
+        ],
+        "fov": 52,
+        "buffer": [
+          1920,
+          1080
+        ]
+      },
+      "before_png_sha256": "873a8a2bc8f90d098c8653da16bf965f76601ac161a75230729928f814d449fe",
+      "combined_png_sha256": "b3837f0dedab46a54123aa844361890b22b79852c34f29631e8852de4947bd85"
+    }
+  ],
+  "textures": {
+    "request_path_count": 75,
+    "hashes_match": true
+  },
+  "walk": {
+    "resolution": [
+      960,
+      540
+    ],
+    "input": "held W after one initial placement then 7 rendered steps",
+    "before_miss_m": 1.2495893862854792,
+    "combined_miss_m": 7.160723346098895e-15,
+    "combined_walk_m": 1.959999999999996,
+    "target_local": [
+      -3.1,
+      5.24
+    ],
+    "build_has_18_decked_colliders": true,
+    "note": "Building collision only; pressure line approaches the old NPC position; no actor–actor collision claim."
+  },
+  "coverage": {
+    "vitest_pass": 81,
+    "art_gate_unit_pass": 6,
+    "known_unrun": [
+      "target Windows launch",
+      "target GPU frame timing",
+      "full A01–A17",
+      "art approval"
+    ],
+    "matched_1080p_camera_count": 6,
+    "two_step_m": 0.5599999999999985,
+    "raw_archive_visual_selection": "original left-day and left-night both builds; full rendering metadata all six matched views"
+  }
+}
