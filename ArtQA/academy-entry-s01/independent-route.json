@@ -1,0 +1,352 @@
+{
+  "baseline": {
+    "entry_sha256": "684633666b4f7d2fd34619d3e596ac8b93f0ae1ec58f604f57ebb591df9482dc",
+    "report_sha256": "68718ab3c85d3b89c9996f19290e529beac55ddc92aa5c69d6eb3f28125dbdfc",
+    "night_sha256": "f1c2806b6f5a9fc8ee627747226998f7e5490f48d80d6f477e4983bb8b80adb4",
+    "observed_clock_hours": [
+      17,
+      17.1875,
+      17.2125
+    ],
+    "native_lamp_mix": [
+      0.26226698697977535,
+      0.5070837516158154,
+      0.5410446023368359
+    ],
+    "natural_dawn_dusk_input": "17:00 from title. Mist set by native seed. Time was not assigned in this route.",
+    "spawnXZ": [
+      -16,
+      3
+    ],
+    "landingXZ": [
+      -38.21426144715499,
+      -33.39569927205589
+    ],
+    "landingLocal": [
+      0.13364588456416482,
+      6.971525465117958
+    ],
+    "finalLocal": [
+      -3.227245865173932,
+      5.293310149211677
+    ],
+    "toLanding": 49.67199999999995,
+    "total": 54.711999999999954,
+    "maxStepError": 3.757268488191713e-15,
+    "speaker": "academy_elder",
+    "restored": true,
+    "cameraDrag": [
+      {
+        "action": "RMB drag",
+        "dx": -203,
+        "dy": -37,
+        "result": [
+          1.1164999999999998,
+          0.17350000000000007,
+          15
+        ],
+        "frame": 35
+      },
+      {
+        "action": "RMB drag",
+        "dx": 40,
+        "dy": -9,
+        "result": [
+          0.8965,
+          0.1330000000000001,
+          15
+        ],
+        "frame": 64
+      },
+      {
+        "action": "RMB drag",
+        "dx": -77,
+        "dy": 12,
+        "result": [
+          1.32,
+          0.18700000000000008,
+          15
+        ],
+        "frame": 83
+      }
+    ],
+    "drawCallsRange": [
+      480,
+      852
+    ],
+    "loadedAssets": 75,
+    "httpOK": 89,
+    "warnings": [
+      "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+    ],
+    "errors": [],
+    "titleAnimation": 0.5740000000000002,
+    "naturalScreens": [
+      "gate-to-plaza-13.png",
+      "gate-to-plaza-35.png",
+      "plaza-to-stones-17.png",
+      "stones-12.png",
+      "approach-10.png",
+      "approach-19.png",
+      "dialogue.png",
+      "across-left-12.png",
+      "left-bay-06.png"
+    ],
+    "turnScreens": [
+      "side-06.png",
+      "side-12.png",
+      "side-14.png",
+      "side-16.png"
+    ]
+  },
+  "candidate": {
+    "entry_sha256": "23c8160fa122d80ee3c059315ad217cf4fa5ad3a7894b5981afa40a5cdedce8a",
+    "report_sha256": "e1efa0d994659d1f5bbbf43fe9f2b64de7fe5dd9bc755a3ff8795e598a98b2e3",
+    "night_sha256": "462b1c08aa3aa93bb6f91b38e7205e789ab1bef0ccd775ac438018691ba25af9",
+    "observed_clock_hours": [
+      17,
+      17.1875,
+      17.2125
+    ],
+    "native_lamp_mix": [
+      0.26226698697977535,
+      0.5070837516158154,
+      0.5410446023368359
+    ],
+    "natural_dawn_dusk_input": "17:00 from title. Mist set by native seed. Time was not assigned in this route.",
+    "spawnXZ": [
+      -16,
+      3
+    ],
+    "landingXZ": [
+      -38.21426144715499,
+      -33.39569927205589
+    ],
+    "landingLocal": [
+      0.13364588456416482,
+      6.971525465117958
+    ],
+    "finalLocal": [
+      -3.227245865173932,
+      5.293310149211677
+    ],
+    "toLanding": 49.67199999999995,
+    "total": 54.711999999999954,
+    "maxStepError": 3.757268488191713e-15,
+    "speaker": "academy_elder",
+    "restored": true,
+    "cameraDrag": [
+      {
+        "action": "RMB drag",
+        "dx": -203,
+        "dy": -37,
+        "result": [
+          1.1164999999999998,
+          0.17350000000000007,
+          15
+        ],
+        "frame": 35
+      },
+      {
+        "action": "RMB drag",
+        "dx": 40,
+        "dy": -9,
+        "result": [
+          0.8965,
+          0.1330000000000001,
+          15
+        ],
+        "frame": 64
+      },
+      {
+        "action": "RMB drag",
+        "dx": -77,
+        "dy": 12,
+        "result": [
+          1.32,
+          0.18700000000000008,
+          15
+        ],
+        "frame": 83
+      }
+    ],
+    "drawCallsRange": [
+      480,
+      852
+    ],
+    "loadedAssets": 75,
+    "httpOK": 89,
+    "warnings": [
+      "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+    ],
+    "errors": [],
+    "titleAnimation": 0.7440000000000002,
+    "naturalScreens": [
+      "gate-to-plaza-13.png",
+      "gate-to-plaza-35.png",
+      "plaza-to-stones-17.png",
+      "stones-12.png",
+      "approach-10.png",
+      "approach-19.png",
+      "dialogue.png",
+      "across-left-12.png",
+      "left-bay-06.png"
+    ],
+    "turnScreens": [
+      "side-06.png",
+      "side-12.png",
+      "side-14.png",
+      "side-16.png"
+    ]
+  },
+  "base": "cd4fa959ae657f46d90ea2bdf47497b57ea8ac4e",
+  "candidateSourceZip": "3b5bf50a0dc6dc7b2ccc70c828581a267230ad5ecabd38c29c0e7ffa67d00b3d",
+  "candidatePatch": "f672a525a200bb238253704b2513660e449dd253e0acefe1817c1c418aca77c0",
+  "matchedVisualReport": "8f2575c272c35f41dd8b5a175c352e09b564759d94c9b97ad978a5afea912573",
+  "protocol": "Actual menu and browser keyboard/mouse. Debug hold and step for deterministic simulation; no teleports. Dusk route is distinct from the optional moving slice (debug hour jump only after complete route). No upstairs movement, no art or GPU sign-off.",
+  "sameInputs": true,
+  "sameClock": true,
+  "sameCollision": true,
+  "nonidenticalNaturalFields": {
+    "prompt": [
+      4,
+      12,
+      20,
+      29,
+      51,
+      52,
+      58,
+      62,
+      64
+    ]
+  },
+  "sameNightControls": true,
+  "probes": {
+    "radius": 0.5,
+    "approach": {
+      "steps": 160,
+      "maxCorrection": 0,
+      "bad": 0
+    },
+    "frontGrid": {
+      "samples": 4095,
+      "corrected": 0,
+      "maxSchool": 0
+    },
+    "deckCount": 18,
+    "stairsWalkableNotAssessed": true
+  },
+  "stairDiagnostic": {
+    "frame": {
+      "kind": "box",
+      "cx": -45,
+      "cz": -35,
+      "hx": 5.824,
+      "hz": 3.8480000000000003,
+      "rot": 1.319468914507713,
+      "deck": {
+        "halfWidth": 6.35,
+        "halfDepth": 4.65
+      }
+    },
+    "originY": 22.196820452149,
+    "radius": 0.5,
+    "sampleCount": 21,
+    "flatTriangleCountIncludingCaps": 28,
+    "broadTreadTriangleCount": 14,
+    "coincidentRiserCapArea": 0.771675998323186,
+    "maxHorizontalCorrection": 0,
+    "heightGaps": [
+      0.30142860180607656,
+      1.6299999213861547
+    ],
+    "analyticWallStopLocalZ": 4.348000000000003
+  },
+  "supportInterpretation": "Pre-existing tread support mismatch confirmed by read-only mesh/collision query in both builds. Not caused or fixed by S01. No observed traversal above the first step.",
+  "fixtureSamples": 8,
+  "fixtureLowestBoxBound": 0.018678548489662994,
+  "fixtureIgnoredInstances": 0,
+  "fixtureNote": "Measured only at the captured poses, not all characters/motions or between steps. No collision logic was changed.",
+  "nightPoolDifferencesOver1m": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "nightNewReceiverMaterials": {
+    "instancesPerFrame": [
+      7
+    ],
+    "readableUniformsPerFrame": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ],
+    "uniformSignatureCount": 1,
+    "allReadableNightValuesMatch": true,
+    "first": {
+      "night": 1,
+      "inverse": [
+        0.24868988716485513,
+        0,
+        0.9685831611286312,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -0.9685831611286312,
+        0,
+        0.24868988716485513,
+        0,
+        -22.70936571708361,
+        -22.196820452149,
+        52.29038830155834,
+        1
+      ],
+      "post": [
+        1.144,
+        1.07,
+        6.5
+      ],
+      "eave": [
+        4.032,
+        4.14,
+        4.800000000000001
+      ]
+    }
+  },
+  "comparisonFiles": {
+    "matched-route.json": "bf1a79f0c79a59d1f02e645784f9aa91c1c1e7dc967a2be1c9b53ab302ec549e",
+    "matched-nightturn.json": "6d5b9cd076fe2f5b66ccdfab3f98569dd392465691e37cc13824e7312c2c276f",
+    "stair-support.json": "0c6301ebbe1e2083e954b1f130ed36e90d0b7b30e6da62747aa97d524bedde66",
+    "fixture-clearance.json": "d2ff7e0b1e8c99c3cafc52c2d3f6f67caac5da628b40805fee838e72bc59580d",
+    "fixture-envelope.json": "29a24dea5573909ec6284fea34164b69acc6d64ee1cc7d48c37c149b943f9a4a",
+    "walk-dynamics.json": "611641f13914a44b5144a4420c99911b75dc49d0346f8a19430b90f4881de3b9"
+  }
+}

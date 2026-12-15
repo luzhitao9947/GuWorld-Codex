@@ -42,7 +42,21 @@ export function academyRoof(width: number, depth: number, height: number, mats: 
   const beam = (a: THREE.Vector3, b: THREE.Vector3, w: number, h: number, mat: Timber) => {
     const delta = b.clone().sub(a);
     const geometry = new THREE.BoxGeometry(w, h, delta.length() + 0.016);
-    if (mat !== mats.roofTile) dressTimber(geometry, mat, root.children.length);
+    if (mat !== mats.roofTile) {
+      dressTimber(geometry, mat, root.children.length);
+    } else {
+      // Cut the edge and ridge from the same 2.4 m scan as the slopes.
+      // Default box UVs formerly squeezed two full scans onto every 9 cm lip.
+      const axis = Math.abs(delta.x) > Math.abs(delta.z) ? 'x' : 'z';
+      const origin = (a[axis] + b[axis]) / 2, sign = Math.sign(delta[axis]) || 1;
+      const uv = geometry.getAttribute('uv'), pos = geometry.getAttribute('position');
+      for (let i = 0; i < uv.count; i++) {
+        const face = Math.floor(i / 8); // +/-X, +/-Y, +/-Z
+        const along = face === 2 ? pos.getX(i) : sign * pos.getZ(i);
+        const across = face === 1 ? pos.getX(i) : pos.getY(i);
+        uv.setXY(i, (origin + along) / 4.8, 0.125 + across / 4.8);
+      }
+    }
     const mesh = new THREE.Mesh(geometry, mat);
     mesh.position.lerpVectors(a, b, 0.5);
     mesh.lookAt(b);

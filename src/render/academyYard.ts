@@ -27,7 +27,10 @@ export function academyGrassAt(x: number, z: number): number {
   const court = Math.max(Math.abs(u + 0.15) - 5.83, front - v, v - apron,
     Math.abs(u + 0.15) + v - apron - 4.8);
   const lane = Math.max(Math.abs(u - bend(v)) - 1.51, foot - v, v - end);
-  return THREE.MathUtils.smoothstep(Math.min(house, court, lane), 0.09, 0.97);
+  // Foot traffic turns under the gallery from the west apron. Only trim
+  // the existing seeded fringe; neither the elevation nor route changes.
+  const turn = Math.hypot((u + 6.6) * 0.84, (v - 6.02) * 0.66) - 1.42;
+  return THREE.MathUtils.smoothstep(Math.min(house, court, lane, turn), 0.09, 0.97);
 }
 
 /** Authored courses, in metres. Large transverse flags at the stair, two loose
@@ -112,7 +115,7 @@ export function academyFlagstones(): THREE.BufferGeometry {
   return geometry;
 }
 
-export function academyPaving(tex: TextureLibrary): THREE.Mesh {
+export function academyPaving(tex: TextureLibrary): THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial> {
   // One opaque batch; reuse the cliff scan rather than printing a second
   // pattern of grout lines across the dressed faces.
   const material = tex.pbrMaterial('rock_face_03', 1, 1, {

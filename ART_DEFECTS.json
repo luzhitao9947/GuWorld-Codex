@@ -215,6 +215,17 @@
         "change": "侧廊纸窗移到柱间，补遮雨竹帘、檐角斜撑与檐下竹储；既有平台、青石路、地形高度及任务保持原样。",
         "movement": "吊脚楼走行和相机共用原相机局部轴，旧版左厢实按 W 后相对理论路径偏约 1.25 米。实际游戏 A/B 与场景扫描属于不同复验。",
         "remaining": "夜间下梁和人物的可读性、样板战斗完整环、目标 Windows 性能及艺术审批；不把局部验证结成场景合格。"
+      },
+      "academy_entry_s01": {
+        "status": "TECHNICAL_WIP",
+        "report": "docs/art-recovery/ACADEMY_ENTRY_S01_ZH.md",
+        "evidence": "ArtQA/academy-entry-s01/review-summary.json",
+        "observed": "稳定夜景下，进路机位的六个实照灯位均未分给学堂。门口、踏步和廊下横托暗，纸窗重复，悬灯近景有方形光晕边界。",
+        "change": "学堂门扇透窗、木收边、同柱脚灯、分区窗纸及局部材质反光；瓦缘物理 UV 与西侧草边。保留原走行结构与灯池。",
+        "retest": "同生产包 7 组 768×432 同条件画面；1 个转角采样多 6 调用，另 6 组不变。亮度变化仅用于定位。",
+        "remaining": "梁后和人物暗部、正式 Windows 与目标硬件帧时间以及全场景验收仍未完成。 另记录原学堂七级木梯站高未跟随实际踏面，S01 未调整碰撞，不算登阶验收。",
+        "independent_visual": "ArtQA/academy-entry-s01/independent-visual.json",
+        "independent_walk": "ArtQA/academy-entry-s01/independent-route.json"
       }
     },
     {

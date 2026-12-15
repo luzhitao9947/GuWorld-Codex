@@ -1,0 +1,523 @@
+{
+  "base": "cd4fa959ae657f46d90ea2bdf47497b57ea8ac4e",
+  "branch_at_intake": "art/academy-pass-20261215",
+  "candidate": "S01 v2b",
+  "patch_sha256": "f672a525a200bb238253704b2513660e449dd253e0acefe1817c1c418aca77c0",
+  "source_zip_sha256": "3b5bf50a0dc6dc7b2ccc70c828581a267230ad5ecabd38c29c0e7ffa67d00b3d",
+  "manifest_sha256": "1452ebe98a1b78e4ea6ba12f6df6af87581780b586ef00eec5fc5fa6143db0d7",
+  "dist_sha256_manifest": "56b8db05e63febe69b4da73fce229ce665aa54ec0bebd89eeb35e42de4088740",
+  "dist_equal_to_artist": true,
+  "dist_entry_sha256": [
+    "684633666b4f7d2fd34619d3e596ac8b93f0ae1ec58f604f57ebb591df9482dc",
+    "23c8160fa122d80ee3c059315ad217cf4fa5ad3a7894b5981afa40a5cdedce8a"
+  ],
+  "source_counts": [
+    186,
+    188
+  ],
+  "public_assets": 80,
+  "requests": [
+    89,
+    89
+  ],
+  "texture_paths": 75,
+  "active_light_slots_capacity": 6,
+  "matched_colliders": 27,
+  "camera_and_clock_ab_identical": true,
+  "art_pairs": [
+    {
+      "shot": "entry-night",
+      "params": [
+        21.5,
+        -2,
+        12,
+        -0.17,
+        -0.106,
+        5.6
+      ],
+      "draws": [
+        547,
+        547
+      ],
+      "triangle_submissions": [
+        2920898,
+        2922124
+      ],
+      "materials": [
+        178,
+        183
+      ],
+      "memory": [
+        {
+          "geometries": 389,
+          "textures": 171
+        },
+        {
+          "geometries": 391,
+          "textures": 169
+        }
+      ],
+      "active_school_pool_count": 0,
+      "pixelMaxChannelDeltaGt10Pct": 9.3929,
+      "idat": [
+        "3c9d8956853a43f24a4d58775df6243041f146c8a35ea7dc987f9a69591ca88d",
+        "d1d03a34948862cc692dd4cfb189fdcba8fa65b3211e5aef6507a4784c8749a1"
+      ]
+    },
+    {
+      "shot": "left-night",
+      "params": [
+        21.5,
+        -8,
+        7,
+        -0.77,
+        -0.11,
+        4.8
+      ],
+      "draws": [
+        500,
+        500
+      ],
+      "triangle_submissions": [
+        2906740,
+        2907930
+      ],
+      "materials": [
+        178,
+        183
+      ],
+      "memory": [
+        {
+          "geometries": 389,
+          "textures": 171
+        },
+        {
+          "geometries": 391,
+          "textures": 169
+        }
+      ],
+      "active_school_pool_count": 1,
+      "pixelMaxChannelDeltaGt10Pct": 19.4889,
+      "idat": [
+        "187b183ae11175e76ce6bbcc0431c4059e1de211d2fe3d0dffb8f52a996eb19d",
+        "732c2c30d29c481c53079fccc3f0fa4281eac33ce3ddab73a0b9afbb139e2ca4"
+      ]
+    },
+    {
+      "shot": "gate-night",
+      "params": [
+        21.5,
+        -0.8,
+        7.8,
+        -0.082,
+        -0.19,
+        3.85
+      ],
+      "draws": [
+        549,
+        549
+      ],
+      "triangle_submissions": [
+        2920830,
+        2922020
+      ],
+      "materials": [
+        178,
+        183
+      ],
+      "memory": [
+        {
+          "geometries": 389,
+          "textures": 173
+        },
+        {
+          "geometries": 391,
+          "textures": 171
+        }
+      ],
+      "active_school_pool_count": 1,
+      "pixelMaxChannelDeltaGt10Pct": 29.8529,
+      "idat": [
+        "ec26773609d434b1842b844ece186d80b8ee507a6d88777a530eaa67a3cce12d",
+        "6183dac883f96eea3a94073842c85277cdd162c26c96d7136139b5ecb22bb7b5"
+      ]
+    },
+    {
+      "shot": "path-night",
+      "params": [
+        21.5,
+        -1.15,
+        10,
+        -0.15,
+        0.165,
+        4.4
+      ],
+      "draws": [
+        549,
+        549
+      ],
+      "triangle_submissions": [
+        2920926,
+        2922122
+      ],
+      "materials": [
+        178,
+        183
+      ],
+      "memory": [
+        {
+          "geometries": 389,
+          "textures": 173
+        },
+        {
+          "geometries": 391,
+          "textures": 171
+        }
+      ],
+      "active_school_pool_count": 0,
+      "pixelMaxChannelDeltaGt10Pct": 18.684,
+      "idat": [
+        "b36a611685f407d988f890dd91df8c063ab832079744f4083e883b5f6307e260",
+        "598997e9f98b729d299599944db8853faaeda3ec628ac7061a2b1fbb67135276"
+      ]
+    },
+    {
+      "shot": "left-close-night",
+      "params": [
+        21.5,
+        -7.4,
+        1.1,
+        -1.39,
+        -0.19,
+        3.65
+      ],
+      "draws": [
+        543,
+        543
+      ],
+      "triangle_submissions": [
+        2894016,
+        2895206
+      ],
+      "materials": [
+        178,
+        183
+      ],
+      "memory": [
+        {
+          "geometries": 389,
+          "textures": 173
+        },
+        {
+          "geometries": 391,
+          "textures": 171
+        }
+      ],
+      "active_school_pool_count": 1,
+      "pixelMaxChannelDeltaGt10Pct": 24.4273,
+      "idat": [
+        "e314583cf5d8d4cf28285e76199705935e2ccce329dd36d212d0a367b75292bc",
+        "2ce9d568f968dbb80abe703d271cb0c450c2339b840e26a657d945b4c6c835b0"
+      ]
+    },
+    {
+      "shot": "right-night",
+      "params": [
+        21.5,
+        7.9,
+        4.4,
+        1.1,
+        -0.092,
+        3.8
+      ],
+      "draws": [
+        543,
+        543
+      ],
+      "triangle_submissions": [
+        2912302,
+        2913816
+      ],
+      "materials": [
+        178,
+        183
+      ],
+      "memory": [
+        {
+          "geometries": 389,
+          "textures": 173
+        },
+        {
+          "geometries": 391,
+          "textures": 171
+        }
+      ],
+      "active_school_pool_count": 1,
+      "pixelMaxChannelDeltaGt10Pct": 15.5703,
+      "idat": [
+        "56007d0b66afa98689fc6d4eee7232e5300d4c8b11e9fca44a48582ee00bc868",
+        "5d405b30d292a8cc80f838fcd61375bc0be14b6d06667273b8392e2adacf6402"
+      ]
+    },
+    {
+      "shot": "entry-day",
+      "params": [
+        15,
+        -2,
+        12,
+        -0.17,
+        -0.106,
+        5.6
+      ],
+      "draws": [
+        436,
+        436
+      ],
+      "triangle_submissions": [
+        2883760,
+        2884986
+      ],
+      "materials": [
+        178,
+        183
+      ],
+      "memory": [
+        {
+          "geometries": 391,
+          "textures": 173
+        },
+        {
+          "geometries": 393,
+          "textures": 171
+        }
+      ],
+      "active_school_pool_count": 0,
+      "pixelMaxChannelDeltaGt10Pct": 5.2663,
+      "idat": [
+        "3fba6051a999066b81c23595fa6427919fabeb5ec0767511beee292ae1995b70",
+        "96d46ee03c359a6ab76e32f6824694b9191e893e19d288101cf209f39c014f7c"
+      ]
+    },
+    {
+      "shot": "left-day",
+      "params": [
+        15,
+        -8,
+        7,
+        -0.77,
+        -0.11,
+        4.8
+      ],
+      "draws": [
+        397,
+        397
+      ],
+      "triangle_submissions": [
+        2876570,
+        2877760
+      ],
+      "materials": [
+        178,
+        183
+      ],
+      "memory": [
+        {
+          "geometries": 391,
+          "textures": 173
+        },
+        {
+          "geometries": 393,
+          "textures": 171
+        }
+      ],
+      "active_school_pool_count": 0,
+      "pixelMaxChannelDeltaGt10Pct": 13.6048,
+      "idat": [
+        "a7e214491b2c061718f68d5a27055bfed83c366af45a16aacea57458abee3281",
+        "0b6514f47ab0c6834e4a74c11ab0e855a6c0e3d326b68b971ec5be6926d4f836"
+      ]
+    },
+    {
+      "shot": "gate-day",
+      "params": [
+        15,
+        -0.8,
+        7.8,
+        -0.082,
+        -0.19,
+        3.85
+      ],
+      "draws": [
+        434,
+        434
+      ],
+      "triangle_submissions": [
+        2830802,
+        2831992
+      ],
+      "materials": [
+        178,
+        183
+      ],
+      "memory": [
+        {
+          "geometries": 391,
+          "textures": 173
+        },
+        {
+          "geometries": 393,
+          "textures": 171
+        }
+      ],
+      "active_school_pool_count": 0,
+      "pixelMaxChannelDeltaGt10Pct": 14.2464,
+      "idat": [
+        "81eada647a0cd040965bcb2dd83c182c199f6d064932187df0a50a5d167706f2",
+        "7f129d54d92c59e3f771f79764535c2b8ce9d58a578745727764f907dbe70e1c"
+      ]
+    }
+  ],
+  "control_regions_name_maxDelta_nonidentical_pixels": [
+    [
+      "entry-night",
+      "sky-control",
+      1,
+      644,
+      20640
+    ],
+    [
+      "entry-night",
+      "adjacent-paper-control",
+      1,
+      13,
+      2950
+    ],
+    [
+      "left-night",
+      "green-control",
+      0,
+      0,
+      42670
+    ],
+    [
+      "gate-night",
+      "sky-control",
+      0,
+      0,
+      15022
+    ],
+    [
+      "path-night",
+      "adjacent-control",
+      1,
+      80,
+      2162
+    ],
+    [
+      "right-night",
+      "sky-control",
+      1,
+      1077,
+      54450
+    ],
+    [
+      "entry-day",
+      "sky-control",
+      0,
+      0,
+      20640
+    ],
+    [
+      "entry-day",
+      "adjacent-paper-control",
+      0,
+      0,
+      2950
+    ],
+    [
+      "left-day",
+      "green-control",
+      0,
+      0,
+      42670
+    ],
+    [
+      "gate-day",
+      "sky-control",
+      0,
+      0,
+      15022
+    ]
+  ],
+  "sprite_edge_Yp": {
+    "day": {
+      "left": [
+        36.495,
+        4.072
+      ],
+      "right": [
+        42.205,
+        12.178
+      ]
+    },
+    "night": {
+      "left": [
+        20.209,
+        1.186
+      ],
+      "right": [
+        18.005,
+        -0.964
+      ]
+    }
+  },
+  "test_cases": {
+    "baseline_vitest": 81,
+    "candidate_vitest": 88,
+    "baseline_and_candidate_node_gate_each": 6
+  },
+  "recommended_pairs": [
+    [
+      "06-入口夜景-调整前.png",
+      "e8b5aea13805c85c6bd28fd71caf6e5ca538de396dbb9ee5f770cc251eaefb01"
+    ],
+    [
+      "06-入口夜景-调整后.png",
+      "c6430e2fbb50b731a9951736d134e2dc1f20f2a1fcc71e51bd2f1fdbffa1599c"
+    ],
+    [
+      "02-左廊夜景-调整前.png",
+      "c6e93ef3fa7cc51802a40c49ec72b3b83b032229aab66cc55c276bbd07e59697"
+    ],
+    [
+      "02-左廊夜景-调整后.png",
+      "b8fc099ed8262d6c82a6bdc0366a52b46aba714d61b116e50e8b83da9bee99cd"
+    ],
+    [
+      "04-近门日景-调整前.png",
+      "34d112fe8c913c989c3cfccb98727fffcf96b8a71fb30cf393c54c21bb3ee1e7"
+    ],
+    [
+      "04-近门日景-调整后.png",
+      "c3874d8904faab547d4e1cef382af110951d353a043dbaa376d35277830a5609"
+    ]
+  ],
+  "comparison_sha256": "91f60e4d38086ff98678d31a50b8474de26778e3ee2e96c6bcc82a89d89ac4b5",
+  "geometry_sha256": "6557a6a673efd3f7c11ab86c8d79f6a70d2b8a89b3a5dd0c9f8aee324cd31607",
+  "geometry_threshold_triangles": 420,
+  "geometry_original_stair_clearance_m": 2.0500000000000003,
+  "local_trim_clearance_m": 2.0599999998807905,
+  "errors": [
+    [],
+    []
+  ],
+  "warnings": [
+    [
+      "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+    ],
+    [
+      "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+    ]
+  ],
+  "notes": "No GPU or FPS validation. Linux Chromium SwiftShader. Controlled debug portrait positions in full production renderer, not traversal. Triangles are multi-pass submissions in matched views only; no assertion about other views. No user approval implied."
+}

@@ -1,0 +1,590 @@
+{
+  "status": "Pre-existing tread support mismatch confirmed by read-only mesh/collision query in both builds. Not caused or fixed by S01. No observed traversal above the first step.",
+  "method": "After actual UI route, before night diagnostic. Inspect visible merged horizontal upward-facing geometry. Nominal ACADEMY dimensions are only selection hints. Three points per tread resolve forward .04 m with player radius plus clearance .50 m. Live world-space geometry and returned g.heightAt (walkSurfaceAt) recorded. No time or position change before vs after query. Across the diagonal, coincident heights from two hits count once. No claim of full contact, IK or character clearance. Degenerate projected faces below 1e-10 m² double area are skipped. Positive winding and 2e-5 tolerances. Remaining faces are the 14 up-facing broad tread triangles, plus 14 much narrower riser cap triangles. The latter sit in the same plane and overlap the treads; cap area is not counted again as support. All sample hits are on the broad faces. Coplanarity is not direct evidence of rendered flicker.",
+  "evidence": [
+    "a5d8997e778b2fc0eceaea936bbd0f538be146e9903ab26d8f94885834fbc7dc",
+    "b44aee63f8f4720e756a495acb2dd85a0c4c82614fe59fbe88d7d1dd9f954d4b"
+  ],
+  "sameFacePositionsAt1MicrometrePrecision": true,
+  "sameNumbers": true,
+  "sourceReferences": [
+    "src/render/architecture.ts:addAcademyPorch",
+    "src/render/worldScene.ts:resolveMove, syncEntities, pushOutOfBox",
+    "src/engine/terrain.ts:walkSurfaceAt",
+    "src/main.ts:debug bridge heightAt"
+  ],
+  "measurements": {
+    "frame": {
+      "kind": "box",
+      "cx": -45,
+      "cz": -35,
+      "hx": 5.824,
+      "hz": 3.8480000000000003,
+      "rot": 1.319468914507713,
+      "deck": {
+        "halfWidth": 6.35,
+        "halfDepth": 4.65
+      }
+    },
+    "originY": 22.196820452149,
+    "radius": 0.5,
+    "sampleCount": 21,
+    "flatTriangleCountIncludingCaps": 28,
+    "broadTreadTriangleCount": 14,
+    "coincidentRiserCapArea": 0.771675998323186,
+    "maxHorizontalCorrection": 0,
+    "heightGaps": [
+      0.30142860180607656,
+      1.6299999213861547
+    ],
+    "analyticWallStopLocalZ": 4.348000000000003,
+    "rows": [
+      {
+        "number": 1,
+        "localZ": 6.367857142857143,
+        "actualTopArea": 0.7040024234302109,
+        "coplanarRiserCapArea": 0.11023825468146223,
+        "measuredVerticalSpread": 0.0,
+        "samples": [
+          {
+            "local": [
+              -0.7,
+              6.367857142857143
+            ],
+            "worldFromXZ": [
+              -38.96754039352615,
+              -32.72842251738431
+            ],
+            "worldToXZ": [
+              -39.00628371997129,
+              -32.7383701128709
+            ],
+            "resolvedWorldXZ": [
+              -39.00628371997129,
+              -32.7383701128709
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 22.498249053955078,
+            "heightGap": 0.30142860180607656,
+            "hitCount": 1
+          },
+          {
+            "local": [
+              0,
+              6.367857142857143
+            ],
+            "worldFromXZ": [
+              -38.79345747251075,
+              -33.40643073017435
+            ],
+            "worldToXZ": [
+              -38.832200798955895,
+              -33.41637832566094
+            ],
+            "resolvedWorldXZ": [
+              -38.832200798955895,
+              -33.41637832566094
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 22.498249053955078,
+            "heightGap": 0.30142860180607656,
+            "hitCount": 2
+          },
+          {
+            "local": [
+              0.7,
+              6.367857142857143
+            ],
+            "worldFromXZ": [
+              -38.619374551495355,
+              -34.08443894296439
+            ],
+            "worldToXZ": [
+              -38.6581178779405,
+              -34.09438653845098
+            ],
+            "resolvedWorldXZ": [
+              -38.6581178779405,
+              -34.09438653845098
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 22.498249053955078,
+            "heightGap": 0.30142860180607656,
+            "hitCount": 1
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "localZ": 6.103571428571429,
+        "actualTopArea": 0.7039972730344759,
+        "coplanarRiserCapArea": 0.11024200375686563,
+        "measuredVerticalSpread": 0.0,
+        "samples": [
+          {
+            "local": [
+              -0.7,
+              6.103571428571429
+            ],
+            "worldFromXZ": [
+              -39.22352308611014,
+              -32.794147701849305
+            ],
+            "worldToXZ": [
+              -39.26226641255529,
+              -32.8040952973359
+            ],
+            "resolvedWorldXZ": [
+              -39.26226641255529,
+              -32.8040952973359
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 22.719676971435547,
+            "heightGap": 0.5228565192865453,
+            "hitCount": 1
+          },
+          {
+            "local": [
+              0,
+              6.103571428571429
+            ],
+            "worldFromXZ": [
+              -39.049440165094744,
+              -33.472155914639345
+            ],
+            "worldToXZ": [
+              -39.088183491539894,
+              -33.48210351012594
+            ],
+            "resolvedWorldXZ": [
+              -39.088183491539894,
+              -33.48210351012594
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 22.719676971435547,
+            "heightGap": 0.5228565192865453,
+            "hitCount": 2
+          },
+          {
+            "local": [
+              0.7,
+              6.103571428571429
+            ],
+            "worldFromXZ": [
+              -38.875357244079346,
+              -34.150164127429385
+            ],
+            "worldToXZ": [
+              -38.9141005705245,
+              -34.16011172291598
+            ],
+            "resolvedWorldXZ": [
+              -38.9141005705245,
+              -34.16011172291598
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 22.719676971435547,
+            "heightGap": 0.5228565192865453,
+            "hitCount": 1
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "localZ": 5.839285714285714,
+        "actualTopArea": 0.7039984342700341,
+        "coplanarRiserCapArea": 0.11023825468146221,
+        "measuredVerticalSpread": 0.0,
+        "samples": [
+          {
+            "local": [
+              -0.7,
+              5.839285714285714
+            ],
+            "worldFromXZ": [
+              -39.47950577869414,
+              -32.8598728863143
+            ],
+            "worldToXZ": [
+              -39.51824910513928,
+              -32.86982048180089
+            ],
+            "resolvedWorldXZ": [
+              -39.51824910513928,
+              -32.86982048180089
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 22.94110679626465,
+            "heightGap": 0.7442863441156469,
+            "hitCount": 1
+          },
+          {
+            "local": [
+              0,
+              5.839285714285714
+            ],
+            "worldFromXZ": [
+              -39.30542285767874,
+              -33.53788109910434
+            ],
+            "worldToXZ": [
+              -39.344166184123885,
+              -33.54782869459093
+            ],
+            "resolvedWorldXZ": [
+              -39.344166184123885,
+              -33.54782869459093
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 22.94110679626465,
+            "heightGap": 0.7442863441156469,
+            "hitCount": 2
+          },
+          {
+            "local": [
+              0.7,
+              5.839285714285714
+            ],
+            "worldFromXZ": [
+              -39.131339936663345,
+              -34.21588931189438
+            ],
+            "worldToXZ": [
+              -39.17008326310849,
+              -34.22583690738097
+            ],
+            "resolvedWorldXZ": [
+              -39.17008326310849,
+              -34.22583690738097
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 22.94110679626465,
+            "heightGap": 0.7442863441156469,
+            "hitCount": 1
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "localZ": 5.575,
+        "actualTopArea": 0.7040012621873767,
+        "coplanarRiserCapArea": 0.11023916421254451,
+        "measuredVerticalSpread": 0.0,
+        "samples": [
+          {
+            "local": [
+              -0.7,
+              5.575
+            ],
+            "worldFromXZ": [
+              -39.73548847127813,
+              -32.9255980707793
+            ],
+            "worldToXZ": [
+              -39.77423179772328,
+              -32.935545666265895
+            ],
+            "resolvedWorldXZ": [
+              -39.77423179772328,
+              -32.935545666265895
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 23.162534713745117,
+            "heightGap": 0.9657142615961156,
+            "hitCount": 1
+          },
+          {
+            "local": [
+              0,
+              5.575
+            ],
+            "worldFromXZ": [
+              -39.561405550262734,
+              -33.60360628356934
+            ],
+            "worldToXZ": [
+              -39.600148876707884,
+              -33.613553879055935
+            ],
+            "resolvedWorldXZ": [
+              -39.600148876707884,
+              -33.613553879055935
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 23.162534713745117,
+            "heightGap": 0.9657142615961156,
+            "hitCount": 2
+          },
+          {
+            "local": [
+              0.7,
+              5.575
+            ],
+            "worldFromXZ": [
+              -39.387322629247336,
+              -34.28161449635938
+            ],
+            "worldToXZ": [
+              -39.426065955692486,
+              -34.291562091845975
+            ],
+            "resolvedWorldXZ": [
+              -39.426065955692486,
+              -34.291562091845975
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 23.162534713745117,
+            "heightGap": 0.9657142615961156,
+            "hitCount": 1
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "localZ": 5.310714285714286,
+        "actualTopArea": 0.7039984342700342,
+        "coplanarRiserCapArea": 0.11024200375686563,
+        "measuredVerticalSpread": 0.0,
+        "samples": [
+          {
+            "local": [
+              -0.7,
+              5.310714285714286
+            ],
+            "worldFromXZ": [
+              -39.99147116386213,
+              -32.991323255244296
+            ],
+            "worldToXZ": [
+              -40.03021449030727,
+              -33.00127085073089
+            ],
+            "resolvedWorldXZ": [
+              -40.03021449030727,
+              -33.00127085073089
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 23.383962631225586,
+            "heightGap": 1.1871421790765844,
+            "hitCount": 1
+          },
+          {
+            "local": [
+              0,
+              5.310714285714286
+            ],
+            "worldFromXZ": [
+              -39.81738824284673,
+              -33.669331468034336
+            ],
+            "worldToXZ": [
+              -39.856131569291875,
+              -33.67927906352093
+            ],
+            "resolvedWorldXZ": [
+              -39.856131569291875,
+              -33.67927906352093
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 23.383962631225586,
+            "heightGap": 1.1871421790765844,
+            "hitCount": 2
+          },
+          {
+            "local": [
+              0.7,
+              5.310714285714286
+            ],
+            "worldFromXZ": [
+              -39.643305321831335,
+              -34.347339680824376
+            ],
+            "worldToXZ": [
+              -39.68204864827648,
+              -34.35728727631097
+            ],
+            "resolvedWorldXZ": [
+              -39.68204864827648,
+              -34.35728727631097
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 23.383962631225586,
+            "heightGap": 1.1871421790765844,
+            "hitCount": 1
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "localZ": 5.046428571428572,
+        "actualTopArea": 0.7039972730344739,
+        "coplanarRiserCapArea": 0.11023825468146128,
+        "measuredVerticalSpread": 0.0,
+        "samples": [
+          {
+            "local": [
+              -0.7,
+              5.046428571428572
+            ],
+            "worldFromXZ": [
+              -40.24745385644613,
+              -33.05704843970929
+            ],
+            "worldToXZ": [
+              -40.28619718289127,
+              -33.066996035195885
+            ],
+            "resolvedWorldXZ": [
+              -40.28619718289127,
+              -33.066996035195885
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 23.605392456054688,
+            "heightGap": 1.408572003905686,
+            "hitCount": 1
+          },
+          {
+            "local": [
+              0,
+              5.046428571428572
+            ],
+            "worldFromXZ": [
+              -40.07337093543073,
+              -33.73505665249933
+            ],
+            "worldToXZ": [
+              -40.112114261875874,
+              -33.745004247985925
+            ],
+            "resolvedWorldXZ": [
+              -40.112114261875874,
+              -33.745004247985925
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 23.605392456054688,
+            "heightGap": 1.408572003905686,
+            "hitCount": 2
+          },
+          {
+            "local": [
+              0.7,
+              5.046428571428572
+            ],
+            "worldFromXZ": [
+              -39.89928801441533,
+              -34.41306486528937
+            ],
+            "worldToXZ": [
+              -39.938031340860476,
+              -34.423012460775965
+            ],
+            "resolvedWorldXZ": [
+              -39.938031340860476,
+              -34.423012460775965
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 23.605392456054688,
+            "heightGap": 1.408572003905686,
+            "hitCount": 1
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "localZ": 4.782142857142857,
+        "actualTopArea": 0.7040024234302109,
+        "coplanarRiserCapArea": 0.1102380625525245,
+        "measuredVerticalSpread": 0.0,
+        "samples": [
+          {
+            "local": [
+              -0.7,
+              4.782142857142857
+            ],
+            "worldFromXZ": [
+              -40.50343654903012,
+              -33.12277362417429
+            ],
+            "worldToXZ": [
+              -40.54217987547526,
+              -33.13272121966089
+            ],
+            "resolvedWorldXZ": [
+              -40.54217987547526,
+              -33.13272121966089
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 23.826820373535156,
+            "heightGap": 1.6299999213861547,
+            "hitCount": 1
+          },
+          {
+            "local": [
+              0,
+              4.782142857142857
+            ],
+            "worldFromXZ": [
+              -40.32935362801472,
+              -33.80078183696433
+            ],
+            "worldToXZ": [
+              -40.368096954459865,
+              -33.81072943245093
+            ],
+            "resolvedWorldXZ": [
+              -40.368096954459865,
+              -33.81072943245093
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 23.826820373535156,
+            "heightGap": 1.6299999213861547,
+            "hitCount": 2
+          },
+          {
+            "local": [
+              0.7,
+              4.782142857142857
+            ],
+            "worldFromXZ": [
+              -40.155270706999325,
+              -34.47879004975437
+            ],
+            "worldToXZ": [
+              -40.19401403344447,
+              -34.48873764524097
+            ],
+            "resolvedWorldXZ": [
+              -40.19401403344447,
+              -34.48873764524097
+            ],
+            "xzError": 0,
+            "supportY": 22.196820452149,
+            "measuredTreadY": 23.826820373535156,
+            "heightGap": 1.6299999213861547,
+            "hitCount": 1
+          }
+        ]
+      }
+    ]
+  }
+}

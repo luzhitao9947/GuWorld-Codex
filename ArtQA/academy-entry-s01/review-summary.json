@@ -1,0 +1,740 @@
+{
+  "kind": "S01 v2b engineering WIP. Day/night image comparison in the live game; not Windows desktop, FPS, or formal A01-A17 acceptance.",
+  "base": "cd4fa959ae657f46d90ea2bdf47497b57ea8ac4e",
+  "files_verified_against_git_blobs": 212,
+  "source_patch_sha256": "f672a525a200bb238253704b2513660e449dd253e0acefe1817c1c418aca77c0",
+  "entry_sha256": [
+    "684633666b4f7d2fd34619d3e596ac8b93f0ae1ec58f604f57ebb591df9482dc",
+    "23c8160fa122d80ee3c059315ad217cf4fa5ad3a7894b5981afa40a5cdedce8a"
+  ],
+  "game_js": {
+    "assets/game-C6g8qKZv.js": "176a14d221182f845124af269c221ef9ea59ec4bea99a6c8c63a21d8536e0253"
+  },
+  "os": "linux",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "browser": "158.0.8127.0",
+  "viewport": {
+    "width": 768,
+    "height": 432
+  },
+  "warnings": [
+    "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+  ],
+  "errors": [],
+  "capture_script_sha256": "bb268c441be20fd245d7adbab7909c46abc9d43e2c7deb48969688b320894b09",
+  "settling": {
+    "LerpWarmupSeconds": [
+      0.4,
+      0.4
+    ],
+    "settledPoseSeconds": [
+      0.2,
+      0.2,
+      0.03333333333333333
+    ],
+    "capturedStepSeconds": 0.03333333333333333,
+    "engineNote": "Light interpolation advanced by debug g.step; tickRealtime independently caps each gameplay increment to 0.1 s. Neither elapsed real time nor performance evidence."
+  },
+  "matched": [
+    "exposure",
+    "toneMapping",
+    "space",
+    "passes",
+    "sun",
+    "dayWeight",
+    "lampMix",
+    "lights",
+    "emitters",
+    "animation",
+    "clock",
+    "weather",
+    "player",
+    "projection",
+    "dpi",
+    "gl_lost",
+    "position",
+    "rotation",
+    "fov",
+    "mode",
+    "gl_error",
+    "buffer"
+  ],
+  "same_web_textures": 75,
+  "same_physical_bounds": 27,
+  "native_HUD": true,
+  "reported_cases": "7 of the matching pilot angles (night: entry, left, gate, path, turn and left-close; day: entry). This set is not the separate full-HD review.",
+  "checks": {
+    "vite_build": true,
+    "vitest": 88,
+    "art_gate_unit": 6,
+    "formal_acceptance": "NOT RUN",
+    "target_windows_gpu": "NOT RUN"
+  },
+  "frames": [
+    {
+      "name": "entry-night",
+      "pose": [
+        [
+          21.5,
+          -2,
+          12,
+          -0.17,
+          -0.106,
+          5.6
+        ],
+        [
+          -28.792801952949205,
+          23.18433144274411,
+          -27.80116560145933
+        ],
+        [
+          0.05336966154637291,
+          0.5425118732734925,
+          -0.034565848564409474,
+          0.8376381967751554
+        ],
+        52
+      ],
+      "lampMix": 1,
+      "exposure": 0.98,
+      "gl_error": 0,
+      "pool_slots": 6,
+      "before_after_png_sha256": [
+        "e2625dfc57304e19c4c8699e3a1d359e037e5e8b6a597ea5f307c833bad4e988",
+        "c49dbb37fbea49ca2d4c47f5f412293e548790b3a60ff67ba2a0041bdbdefdd0"
+      ],
+      "calls_before_after": [
+        547,
+        547
+      ],
+      "triangles_before_after": [
+        2920898,
+        2922124
+      ]
+    },
+    {
+      "name": "left-night",
+      "pose": [
+        [
+          21.5,
+          -8,
+          7,
+          -0.77,
+          -0.11,
+          4.8
+        ],
+        [
+          -38.02930912444865,
+          23.31575158863287,
+          -21.950384985626023
+        ],
+        [
+          0.06650480450052387,
+          0.2706429783547023,
+          -0.01874517420407802,
+          0.9601969108936469
+        ],
+        52.49062968067445
+      ],
+      "lampMix": 1,
+      "exposure": 0.98,
+      "gl_error": 0,
+      "pool_slots": 6,
+      "before_after_png_sha256": [
+        "cb9c9ab3328b91d6126e57533fa84110cf220a297ec13a78e6a12008d3e3d0bf",
+        "2552be888f099832c1ed1fb8e3538d440aa178951519bd6e24ef7691562a50e8"
+      ],
+      "calls_before_after": [
+        500,
+        500
+      ],
+      "triangles_before_after": [
+        2906740,
+        2907930
+      ]
+    },
+    {
+      "name": "gate-night",
+      "pose": [
+        [
+          21.5,
+          -0.8,
+          7.8,
+          -0.082,
+          -0.19,
+          3.85
+        ],
+        [
+          -34.071381793832,
+          23.049713706489477,
+          -31.048343179693404
+        ],
+        [
+          0.08959664263632927,
+          0.5764858406979996,
+          -0.06379282597876196,
+          0.8096709161484449
+        ],
+        52.50056096322335
+      ],
+      "lampMix": 1,
+      "exposure": 0.98,
+      "gl_error": 0,
+      "pool_slots": 6,
+      "before_after_png_sha256": [
+        "118ac9548f587e3d5b3fdcf6eb545535399fc83f43bc5caba403b4dbaf7aceed",
+        "781a927d777cb3fad80d74637262afbb890c0858b879f9fd8854302e6844437f"
+      ],
+      "calls_before_after": [
+        549,
+        549
+      ],
+      "triangles_before_after": [
+        2920830,
+        2922020
+      ]
+    },
+    {
+      "name": "path-night",
+      "pose": [
+        [
+          21.5,
+          -1.15,
+          10,
+          -0.15,
+          0.165,
+          4.4
+        ],
+        [
+          -31.604782359966684,
+          24.49953070850712,
+          -29.70375612182039
+        ],
+        [
+          -0.05748361858246521,
+          0.550664833944731,
+          0.038051640996279085,
+          0.831874958673945
+        ],
+        52.500761991365245
+      ],
+      "lampMix": 1,
+      "exposure": 0.98,
+      "gl_error": 0,
+      "pool_slots": 6,
+      "before_after_png_sha256": [
+        "e21dac89ea7521b749dd7bd94d992b9758aa2026568a16c515e6193af243bd5c",
+        "ee4b2aaafde661d109d5f6347c49f0636b1c1129ab12ba470495d68c3a2afe1a"
+      ],
+      "calls_before_after": [
+        549,
+        549
+      ],
+      "triangles_before_after": [
+        2920926,
+        2922122
+      ]
+    },
+    {
+      "name": "turn-night",
+      "pose": [
+        [
+          21.5,
+          -4.3,
+          6.6,
+          0.27,
+          -0.06,
+          3.75
+        ],
+        [
+          -35.934118179121455,
+          23.551955427851087,
+          -29.26363129196038
+        ],
+        [
+          0.03216512924982139,
+          0.7129248107491503,
+          -0.03277141351102694,
+          0.6997354165219307
+        ],
+        52.50076606055909
+      ],
+      "lampMix": 1,
+      "exposure": 0.98,
+      "gl_error": 0,
+      "pool_slots": 6,
+      "before_after_png_sha256": [
+        "7f5a7baa2297d860158f8635f0e8934879f487825819821bb7e8f359cb5febdb",
+        "b8df65e0bf26450948b1d5e91a1f71cf3588c51666ef9876f7c280a496e7e4e5"
+      ],
+      "calls_before_after": [
+        537,
+        543
+      ],
+      "triangles_before_after": [
+        2922402,
+        2923644
+      ]
+    },
+    {
+      "name": "left-close-night",
+      "pose": [
+        [
+          21.5,
+          -7.4,
+          1.1,
+          -1.39,
+          -0.19,
+          3.65
+        ],
+        [
+          -46.027459797313,
+          23.087485485484777,
+          -23.983521907136343
+        ],
+        [
+          0.11074049601486902,
+          -0.03504110188432731,
+          0.00390694346473195,
+          0.9932237409133333
+        ],
+        52.500766142927354
+      ],
+      "lampMix": 1,
+      "exposure": 0.98,
+      "gl_error": 0,
+      "pool_slots": 6,
+      "before_after_png_sha256": [
+        "44e3be415cb5b5b5d5aadb1676703c19c802e6bbcea8bad9972ba3f437bfb448",
+        "63030f85d2676d0d1c599d9fea956340e26d55b72768c8baf80d4d69cf1a30ac"
+      ],
+      "calls_before_after": [
+        543,
+        543
+      ],
+      "triangles_before_after": [
+        2894016,
+        2895206
+      ]
+    },
+    {
+      "name": "entry-day",
+      "pose": [
+        [
+          15,
+          -2,
+          12,
+          -0.17,
+          -0.106,
+          5.6
+        ],
+        [
+          -28.792801952949205,
+          23.18433144274411,
+          -27.80116560145933
+        ],
+        [
+          0.05336966154637291,
+          0.5425118732734925,
+          -0.034565848564409474,
+          0.8376381967751554
+        ],
+        52.09478333588991
+      ],
+      "lampMix": 0,
+      "exposure": 0.98,
+      "gl_error": 0,
+      "pool_slots": 6,
+      "before_after_png_sha256": [
+        "8492c97d3107e110b4268f1312df69c5103c4c5f9f8a320c2efb8cdeae5e01bf",
+        "c0ea5b83bd1a01eafa47ccdfce3178813d41179c33f7b61a9b3dfcd215366402"
+      ],
+      "calls_before_after": [
+        436,
+        436
+      ],
+      "triangles_before_after": [
+        2883760,
+        2884986
+      ]
+    }
+  ],
+  "pixels": {
+    "method": "8-bit display screenshot samples, Y-prime=.2126R+.7152G+.0722B. Coordinates [x0,y0,x1,y1), no exposure or image changes. They localise changes, not physical luminance or a visual pass score.",
+    "regions": [
+      {
+        "shot": "entry-night",
+        "region": "right door leaf",
+        "xyxy": [
+          417,
+          194,
+          434,
+          222
+        ],
+        "before": {
+          "rgb_mean": [
+            11.39,
+            9.01,
+            7.46
+          ],
+          "display_luma_mean": 9.4,
+          "red_p95": 17.0
+        },
+        "iteration_1": {
+          "rgb_mean": [
+            30.01,
+            16.3,
+            10.39
+          ],
+          "display_luma_mean": 18.79,
+          "red_p95": 46.0
+        },
+        "candidate": {
+          "rgb_mean": [
+            31.88,
+            18.03,
+            11.31
+          ],
+          "display_luma_mean": 20.49,
+          "red_p95": 49.0
+        }
+      },
+      {
+        "shot": "entry-night",
+        "region": "shaded paper",
+        "xyxy": [
+          472,
+          183,
+          511,
+          212
+        ],
+        "before": {
+          "rgb_mean": [
+            169.05,
+            135.16,
+            89.53
+          ],
+          "display_luma_mean": 139.07,
+          "red_p95": 228.0
+        },
+        "iteration_1": {
+          "rgb_mean": [
+            165.42,
+            113.62,
+            76.56
+          ],
+          "display_luma_mean": 121.96,
+          "red_p95": 214.0
+        },
+        "candidate": {
+          "rgb_mean": [
+            138.6,
+            94.55,
+            63.95
+          ],
+          "display_luma_mean": 101.71,
+          "red_p95": 199.0
+        }
+      },
+      {
+        "shot": "entry-night",
+        "region": "treads",
+        "xyxy": [
+          414,
+          254,
+          448,
+          302
+        ],
+        "before": {
+          "rgb_mean": [
+            25.18,
+            15.68,
+            10.32
+          ],
+          "display_luma_mean": 17.31,
+          "red_p95": 49.0
+        },
+        "iteration_1": {
+          "rgb_mean": [
+            50.65,
+            22.96,
+            11.94
+          ],
+          "display_luma_mean": 28.05,
+          "red_p95": 99.0
+        },
+        "candidate": {
+          "rgb_mean": [
+            49.32,
+            24.23,
+            12.76
+          ],
+          "display_luma_mean": 28.74,
+          "red_p95": 98.4
+        }
+      },
+      {
+        "shot": "entry-day",
+        "region": "treads",
+        "xyxy": [
+          414,
+          254,
+          448,
+          302
+        ],
+        "before": {
+          "rgb_mean": [
+            52.5,
+            35.77,
+            23.63
+          ],
+          "display_luma_mean": 38.45,
+          "red_p95": 91.0
+        },
+        "iteration_1": {
+          "rgb_mean": [
+            50.34,
+            33.85,
+            21.73
+          ],
+          "display_luma_mean": 36.48,
+          "red_p95": 88.0
+        },
+        "candidate": {
+          "rgb_mean": [
+            66.9,
+            42.74,
+            26.06
+          ],
+          "display_luma_mean": 46.68,
+          "red_p95": 116.0
+        }
+      },
+      {
+        "shot": "left-night",
+        "region": "return rail",
+        "xyxy": [
+          260,
+          220,
+          350,
+          243
+        ],
+        "before": {
+          "rgb_mean": [
+            5.96,
+            4.49,
+            3.58
+          ],
+          "display_luma_mean": 4.74,
+          "red_p95": 16.0
+        },
+        "iteration_1": {
+          "rgb_mean": [
+            10.93,
+            6.97,
+            4.86
+          ],
+          "display_luma_mean": 7.66,
+          "red_p95": 34.0
+        },
+        "candidate": {
+          "rgb_mean": [
+            16.31,
+            10.84,
+            7.71
+          ],
+          "display_luma_mean": 11.77,
+          "red_p95": 46.0
+        }
+      },
+      {
+        "shot": "left-night",
+        "region": "lower board",
+        "xyxy": [
+          313,
+          244,
+          349,
+          256
+        ],
+        "before": {
+          "rgb_mean": [
+            11.75,
+            7.45,
+            3.75
+          ],
+          "display_luma_mean": 8.1,
+          "red_p95": 32.0
+        },
+        "iteration_1": {
+          "rgb_mean": [
+            12.99,
+            8.39,
+            4.16
+          ],
+          "display_luma_mean": 9.06,
+          "red_p95": 34.0
+        },
+        "candidate": {
+          "rgb_mean": [
+            15.29,
+            10.04,
+            5.24
+          ],
+          "display_luma_mean": 10.81,
+          "red_p95": 37.0
+        }
+      },
+      {
+        "shot": "path-night",
+        "region": "stone past the right foot of the stair",
+        "xyxy": [
+          409,
+          278,
+          490,
+          291
+        ],
+        "before": {
+          "rgb_mean": [
+            27.6,
+            31.22,
+            33.45
+          ],
+          "display_luma_mean": 30.61,
+          "red_p95": 43.0
+        },
+        "iteration_1": {
+          "rgb_mean": [
+            33.47,
+            30.88,
+            29.45
+          ],
+          "display_luma_mean": 31.33,
+          "red_p95": 53.0
+        },
+        "candidate": {
+          "rgb_mean": [
+            56.4,
+            45.88,
+            37.29
+          ],
+          "display_luma_mean": 47.49,
+          "red_p95": 85.0
+        }
+      },
+      {
+        "shot": "path-night",
+        "region": "right post lamp area",
+        "xyxy": [
+          473,
+          216,
+          484,
+          230
+        ],
+        "before": {
+          "rgb_mean": [
+            47.31,
+            36.63,
+            27.71
+          ],
+          "display_luma_mean": 38.26,
+          "red_p95": 59.0
+        },
+        "iteration_1": {
+          "rgb_mean": [
+            154.53,
+            85.92,
+            48.91
+          ],
+          "display_luma_mean": 97.83,
+          "red_p95": 252.0
+        },
+        "candidate": {
+          "rgb_mean": [
+            117.29,
+            82.6,
+            57.18
+          ],
+          "display_luma_mean": 88.14,
+          "red_p95": 210.3
+        }
+      }
+    ]
+  },
+  "stock_960": {
+    "kind": "fixed-camera game render, not a frame-rate or artistic sign-off",
+    "build_index_sha256": "23c8160fa122d80ee3c059315ad217cf4fa5ad3a7894b5981afa40a5cdedce8a",
+    "viewport": {
+      "width": 960,
+      "height": 540
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "frames": [
+      {
+        "name": "day",
+        "camera": {
+          "h": 15,
+          "position": [
+            -28.792801952949205,
+            23.18433144274411,
+            -27.80116560145933
+          ],
+          "rotation": [
+            0.05336966154637291,
+            0.5425118732734925,
+            -0.034565848564409474,
+            0.8376381967751554
+          ],
+          "fov": 52,
+          "mode": "playing",
+          "gl_error": 0
+        },
+        "pixels": {
+          "ridge_pixels_rgb_max_le_4": 0,
+          "ridge_sample_pixels": 4680,
+          "frame_pixels_r_g_gt_225": 133,
+          "frame_sample_pixels": 518400
+        },
+        "sha256": "cb3fab115ab6a06313ad03b6ade033639dc4fc6fd78427554df0abe0c75d0ce4"
+      },
+      {
+        "name": "night",
+        "camera": {
+          "h": 21.5,
+          "position": [
+            -28.792801952949205,
+            23.18433144274411,
+            -27.80116560145933
+          ],
+          "rotation": [
+            0.05336966154637291,
+            0.5425118732734925,
+            -0.034565848564409474,
+            0.8376381967751554
+          ],
+          "fov": 52,
+          "mode": "playing",
+          "gl_error": 0
+        },
+        "pixels": {
+          "ridge_pixels_rgb_max_le_4": 0,
+          "ridge_sample_pixels": 4680,
+          "frame_pixels_r_g_gt_225": 123,
+          "frame_sample_pixels": 518400
+        },
+        "sha256": "218018e2800e6bf1022a28414119e24811dd6b52735045103327a4aafb143d5e"
+      }
+    ],
+    "walk": {
+      "from": {
+        "x": -33.874381840786135,
+        "z": -30.078555031764477
+      },
+      "to": {
+        "x": -34.38540808787062,
+        "z": -30.307579429571224
+      },
+      "meters": 0.5599999999999985
+    },
+    "errors": []
+  }
+}

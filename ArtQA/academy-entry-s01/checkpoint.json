@@ -1,0 +1,112 @@
+{
+  "base": "cd4fa959ae657f46d90ea2bdf47497b57ea8ac4e",
+  "candidate": "S01 v2b",
+  "source_archive_sha256": "3b5bf50a0dc6dc7b2ccc70c828581a267230ad5ecabd38c29c0e7ffa67d00b3d",
+  "branch_scope": "Existing private art iteration branch only; main unchanged. Technical WIP; no formal Windows/GPU or artistic approval.",
+  "production": {
+    "os": "Linux",
+    "renderer": "Chromium 158.0.8127.0 with ANGLE / Vulkan SwiftShader",
+    "baseline_entry_sha256": "684633666b4f7d2fd34619d3e596ac8b93f0ae1ec58f604f57ebb591df9482dc",
+    "candidate_entry_sha256": "23c8160fa122d80ee3c059315ad217cf4fa5ad3a7894b5981afa40a5cdedce8a",
+    "candidate_main_script_sha256": "176a14d221182f845124af269c221ef9ea59ec4bea99a6c8c63a21d8536e0253",
+    "candidate_dist_files_identical_after_independent_rebuild": 92,
+    "vitest_candidate": 88,
+    "art_gate_unit_candidate": 6,
+    "untouched_public_asset_files": 80,
+    "matched_runtime_texture_requests": 75,
+    "matching_colliders": 27
+  },
+  "visual": {
+    "original_nine_pairs": [
+      1920,
+      1080
+    ],
+    "device_pixel_ratio": 1,
+    "environment_times": [
+      "15:00",
+      "21:30"
+    ],
+    "lighting_stabilized": true,
+    "night_entry_display_luma_median": {
+      "door_panel": [
+        10.38,
+        23.07
+      ],
+      "under_eaves": [
+        0.21,
+        8.54
+      ],
+      "stair": [
+        11.78,
+        18.55
+      ]
+    },
+    "external_color_control_max_channel_difference": 1,
+    "draw_counts_scope": "9 fixed 1080p views equal; separate 7 artist 768×432 pilots show six equal and one +6. Real walking views recorded 95/101 equal, 2 +4, 4 +6, none of these is FPS or guarantee for every view.",
+    "multisubmitted_triangle_increase_per_1080p_sample_range": [
+      1190,
+      1514
+    ],
+    "material_count_example": [
+      178,
+      183
+    ],
+    "engine_original_camera_shots_only": true,
+    "delivery_pairs": [
+      "06-入口夜景",
+      "02-左廊夜景",
+      "04-近门日景"
+    ],
+    "visual_receipt_sha256": "8f2575c272c35f41dd8b5a175c352e09b564759d94c9b97ad978a5afea912573",
+    "complete_matching_receipt_sha256": "91f60e4d38086ff98678d31a50b8474de26778e3ee2e96c6bcc82a89d89ac4b5",
+    "archived_review_bundle_sha256": "11ab43dbf9e5e872f5042458e997be3ab78217509fd7a76f2e7c4e360d307a4e"
+  },
+  "route": {
+    "mode": "Normal new-game menus, original fog/day-start and production controls. Real W/A/Shift, camera rotation, E/Escape; no teleport, manual camera setup or movement injection for traversal.",
+    "seed": 6027136,
+    "viewport": [
+      960,
+      540
+    ],
+    "steps_each": 101,
+    "distance_each_m": 54.712,
+    "actual_stair_front_at_step": 83,
+    "distance_to_stair_front_m": 49.672,
+    "clock_range": [
+      "17:00",
+      "17:12:45"
+    ],
+    "interaction": "E opened academy_elder dialogue; Escape dismissed and real A worked; no story options chosen.",
+    "route_scope": "Old and new recorded camera and movement/clock coordinates agree. HUD redraw/phases may differ; route screenshots are not a pixel A/B comparison. Reached stair foot and left corridor, no stair-climb claim.",
+    "original_stair_support_gap": "Seven actual wooden treads across 21 sampled points sit 0.301429–1.630000 m above engine walkSurfaceAt in both builds. Existing issue; horizontal house resolver at sampled points applies zero fix and center probe stops against wall at local z4.348. S01 did not change navigation/collision.",
+    "newel_check": "Rendered character three meshes / 69,621 triangles at 8 sampled candidate poses near one newel (84–91); no strict intersection. Closest conservative lower bound 18.679 mm at sample 88, not a general swept animation collision guarantee.",
+    "independent_report_sha256": "3309b7226fd0c97bdcb01c3dfd0ef95d062335d8a475cbe169e29a6d2099a0f7",
+    "stair_probe_report_sha256": "0c6301ebbe1e2083e954b1f130ed36e90d0b7b30e6da62747aa97d524bedde66",
+    "archive_sha256": "8c7053525ac0017b0b732189279b14de1eee5d3c05ceaf7006717e112d0a7ab4",
+    "nightTurn": {
+      "steps": 16,
+      "distanceEachM": 6.72,
+      "positionHeadingAndClockMatched": true,
+      "cameraSortedPoolSometimesChanges": true,
+      "continuousReceiverUniforms": "7 candidate material variants ×16 frames; constant across the camera turn",
+      "drawDeltaCounts": {
+        "0": 2,
+        "+4": 2,
+        "+8": 2,
+        "+10": 10
+      }
+    }
+  },
+  "dispatch": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "persistent",
+    "native_agents": 2,
+    "backend_readback": "UNVERIFIED",
+    "environment": "Dot cloud only"
+  },
+  "limits": [
+    "No Windows or target GPU timing, overall art approval, complete A01–A17 or full motion/combat visual gate.",
+    "Warmth is local material indirect-light approximation, not real global illumination and not proof of dark corridor access in all camera states.",
+    "Night remains deliberately dark under remote beams and behind actors; old village-gate halo not changed."
+  ]
+}

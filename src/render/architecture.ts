@@ -14,6 +14,7 @@
 import * as THREE from 'three';
 import { academyRoof, dressTimber, ACADEMY } from './academy';
 import { academyPaving } from './academyYard';
+import { academyPaper, academyThreshold, fitAcademyPaper, paperCut, shelterLight } from './academyEntry';
 import { academyGallery, dressAcademyPost } from './academyGallery';
 import { DOOR_POEM } from '../engine/inheritance';
 import { Rng } from '../engine/rng';
@@ -197,13 +198,19 @@ function makeCurvedRoof(
 }
 
 /** Hang an oil-paper lantern with a soft warm glow halo sprite. */
-function makeLantern(mats: Mats): THREE.Group {
+function makeLantern(mats: Mats, school = false): THREE.Group {
   const g = new THREE.Group();
   const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.42, 5), mats.darkWood);
   cord.position.y = -0.21;
   g.add(cord);
 
-  const body = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), mats.lanternMat);
+  const shade = school
+    ? paperCut(new THREE.LatheGeometry([
+      [0.13, -0.222], [0.205, -0.18], [0.232, -0.11], [0.246, 0],
+      [0.232, 0.11], [0.205, 0.18], [0.13, 0.222],
+    ].map(([r, y]) => new THREE.Vector2(r, y)), 16, Math.PI), 3)
+    : new THREE.SphereGeometry(0.24, 12, 10);
+  const body = new THREE.Mesh(shade, mats.lanternMat);
   body.scale.set(1, 1.28, 1);
   body.position.y = -0.58;
   g.add(body);
@@ -218,6 +225,13 @@ function makeLantern(mats: Mats): THREE.Group {
   tassel.position.y = -1.0;
   g.add(tassel);
 
+  // The porch has close-up paper diffusion, not a large intersecting halo card.
+  if (school) {
+    // Cord and caps move together. Batch inside the pivot, not into the
+    // fixed house: wind rotation and local light coordinates remain intact.
+    mergeStaticMeshes(g, () => false);
+    return g;
+  }
   const halo = new THREE.Sprite(mats.lanternHaloMat);
   halo.position.y = -0.58;
   halo.scale.set(1.8, 1.8, 1);
@@ -317,7 +331,7 @@ function makeBanner(
 
 /** The school porch is viewed at eye level from the training yard. Tie its exposed ends into the stair
  * and post grid; all pieces use the same timber/stone batches as the main house. */
-function addAcademyPorch(g: THREE.Group, mats: Mats, deckW: number, deckD: number, lift: number, wallH: number): void {
+function addAcademyPorch(g: THREE.Group, mats: Mats, deckW: number, deckD: number, lift: number, wallH: number): number {
   const front = deckD * 0.5;
   const deckY = lift + 0.13;
   const eaveY = deckY + wallH - 0.24;
@@ -405,6 +419,8 @@ function addAcademyPorch(g: THREE.Group, mats: Mats, deckW: number, deckD: numbe
       piece(mats.darkWood, width, 0.88, width, x, bottomY + rise * t + 0.39, front + run * (1 - t));
     }
   }
+  g.add(academyThreshold(mats, bottomY));
+  return bottomY;
 }
 
 /** A ventilated bamboo store, set back between the front stilts. Keep every
@@ -456,7 +472,7 @@ function buildStiltHouse(
     signText?: string;
     openFront?: boolean;
     addLanterns?: boolean;
-    academy?: boolean;
+    academy?: ReturnType<typeof academyPaper>;
   },
   mats: Mats,
   texLib: TextureLibrary,
@@ -482,7 +498,14 @@ function buildStiltHouse(
     const pillarWood = mats.pillarWood.clone(), darkWood = mats.darkWood.clone();
     pillarWood.color.setHex(0xcaa587);
     darkWood.color.setHex(0xd2b395);
-    mats = { ...mats, pillarWood, darkWood };
+    mats = {
+      ...mats, pillarWood, darkWood,
+      woodFloor: mats.woodFloor.clone(), bambooWall: mats.bambooWall.clone(),
+      windowPaper: opts.academy.windowPaper, lanternMat: opts.academy.lanternMat,
+      stoneWall: texLib.pbrMaterial('rock_face_03', 0.62, 0.28, {
+        color: 0x92a5af, roughness: 0.88, normalScale: new THREE.Vector2(0.54, 0.54),
+      }),
+    };
   }
 
   // Timber stilt legs + stone plinths + diagonal X-braces
@@ -531,8 +554,15 @@ function buildStiltHouse(
 
   // Front wooden staircase with side stringers & balusters
   if (opts.academy) {
-    addAcademyPorch(g, mats, deckW, deckD, lift, opts.wallH);
-    g.add(academyPaving(texLib), academyStore(mats));
+    const bottomY = addAcademyPorch(g, mats, deckW, deckD, lift, opts.wallH);
+    const paving = academyPaving(texLib);
+    g.add(paving, academyStore(mats));
+    g.updateMatrixWorld();
+    const toSchool = g.matrixWorld.clone().invert();
+    for (const mat of [mats.darkWood, mats.pillarWood, mats.woodFloor, mats.bambooWall,
+      mats.stoneWall, opts.wallMat, paving.material]) {
+      shelterLight(mat, toSchool, opts.academy.night, bottomY);
+    }
   } else {
     const stepCount = Math.max(4, Math.round(lift / 0.3));
     for (let s = 0; s < stepCount; s++) {
@@ -671,7 +701,7 @@ function buildStiltHouse(
 
   if (opts.addLanterns) {
     for (const sx of [-1, 1]) {
-      const l = makeLantern(mats);
+      const l = makeLantern(mats, !!opts.academy);
       l.position.set(sx * (w * 0.36), lift + opts.wallH - 0.08, d * 0.5 + 1.1);
       l.userData.phase = opts.x * 0.2 + sx;
       lanterns.push(l);
@@ -680,6 +710,7 @@ function buildStiltHouse(
   }
 
   if (opts.academy) {
+    fitAcademyPaper(g, mats.windowPaper);
     let seed = 0;
     const timber = new Set([mats.pillarWood, mats.darkWood, mats.woodFloor]);
     g.traverse((obj) => {
@@ -2123,11 +2154,12 @@ export async function buildArchitecture(texLib: TextureLibrary): Promise<Archite
 
   const ac = LANDMARKS.academy;
   const academyRotation = ACADEMY.rotation;
+  const school = academyPaper(texLib);
   const academyWall = texLib.pbrMaterial('worn_mossy_plasterwall', 3.35, 1.12,
     { color: 0xe4d9c4, roughness: 0.96 });
   group.add(
     buildStiltHouse(
-      { x: ac.x, z: ac.z, rot: academyRotation, width: ACADEMY.width, depth: ACADEMY.depth, wallH: ACADEMY.wallH, deckLift: ACADEMY.lift, floors: 1, wallMat: academyWall, signText: '古月学堂', addLanterns: true, academy: true },
+      { x: ac.x, z: ac.z, rot: academyRotation, width: ACADEMY.width, depth: ACADEMY.depth, wallH: ACADEMY.wallH, deckLift: ACADEMY.lift, floors: 1, wallMat: academyWall, signText: '古月学堂', addLanterns: true, academy: school },
       mats, texLib, lanterns, colliders,
     ),
   );
@@ -2284,6 +2316,7 @@ export async function buildArchitecture(texLib: TextureLibrary): Promise<Archite
       flameUniforms.uTime.value = animTime;
 
       const k = Math.min(1, dt * 2.5);
+      school.update(sky.lampMix);
       mats.windowPaper.emissiveIntensity = THREE.MathUtils.lerp(mats.windowPaper.emissiveIntensity, 0.08 + 1.1 * sky.lampMix, k);
       mats.lanternMat.emissiveIntensity = THREE.MathUtils.lerp(mats.lanternMat.emissiveIntensity, 0.24 + 1.61 * sky.lampMix, k);
       mats.lanternHaloMat.opacity = THREE.MathUtils.lerp(mats.lanternHaloMat.opacity, 0.06 + 0.52 * sky.lampMix, k);

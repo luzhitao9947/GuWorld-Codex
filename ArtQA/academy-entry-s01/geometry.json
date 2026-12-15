@@ -1,0 +1,263 @@
+{
+  "kind": "Private buildStiltHouse and game batching in isolation with same material identities and repeats, not a screenshot, GPU timing or whole-scene memory estimate.",
+  "unit": "m",
+  "triangleComparison": "Per-triangle multiset in house frame, coordinates rounded to 0.01 mm, vertex order ignored",
+  "removed": {
+    "SphereGeometry/pendant/": 432
+  },
+  "added": {
+    "BoxGeometry/darkWood/GuWorld.AcademyThreshold": 192,
+    "BoxGeometry/ffaa68/GuWorld.AcademyThreshold": 24,
+    "CylinderGeometry/pillarWood/GuWorld.AcademyThreshold": 32,
+    "PlaneGeometry/ffaa68/GuWorld.AcademyThreshold": 4,
+    "BoxGeometry/pillarWood/GuWorld.AcademyThreshold": 168,
+    "LatheGeometry/ffae5b/": 384
+  },
+  "collidersEqual": true,
+  "baseline": {
+    "raw": {
+      "meshes": 523,
+      "triangles": 11972,
+      "verts": 17476,
+      "bytes": 657464,
+      "sprites": 2,
+      "nonFinite": 0,
+      "degenerate": 0
+    },
+    "merged": {
+      "meshes": 26,
+      "triangles": 11972,
+      "verts": 17476,
+      "bytes": 657464,
+      "sprites": 2,
+      "nonFinite": 0,
+      "degenerate": 0
+    },
+    "bounds": [
+      {
+        "kind": "box",
+        "cx": -45,
+        "cz": -35,
+        "hx": 5.824,
+        "hz": 3.8480000000000003,
+        "rot": 1.319468914507713,
+        "deck": {
+          "halfWidth": 6.35,
+          "halfDepth": 4.65
+        }
+      }
+    ],
+    "panels": [
+      {
+        "centre": [
+          -3.136,
+          3.478,
+          3.76
+        ],
+        "size": [
+          1.54,
+          1.24,
+          0
+        ]
+      },
+      {
+        "centre": [
+          3.136,
+          3.478,
+          3.76
+        ],
+        "size": [
+          1.54,
+          1.24,
+          0
+        ]
+      },
+      {
+        "centre": [
+          -5.66,
+          3.478,
+          -1.85
+        ],
+        "size": [
+          0,
+          1.19,
+          1.44
+        ]
+      },
+      {
+        "centre": [
+          -5.66,
+          3.478,
+          1.85
+        ],
+        "size": [
+          0,
+          1.19,
+          1.44
+        ]
+      },
+      {
+        "centre": [
+          5.66,
+          3.478,
+          1.85
+        ],
+        "size": [
+          0,
+          1.19,
+          1.44
+        ]
+      },
+      {
+        "centre": [
+          5.66,
+          3.478,
+          -1.85
+        ],
+        "size": [
+          0,
+          1.19,
+          1.44
+        ]
+      }
+    ],
+    "altered": [],
+    "revision": "172",
+    "architecture": "3762ae3920feab9e8ca235f7cca48febe5248556799886c6bb70d4a1fcaea8a4"
+  },
+  "candidate": {
+    "raw": {
+      "meshes": 555,
+      "triangles": 12344,
+      "verts": 18260,
+      "bytes": 684784,
+      "sprites": 0,
+      "nonFinite": 0,
+      "degenerate": 0
+    },
+    "merged": {
+      "meshes": 22,
+      "triangles": 12344,
+      "verts": 18260,
+      "bytes": 684784,
+      "sprites": 0,
+      "nonFinite": 0,
+      "degenerate": 0
+    },
+    "bounds": [
+      {
+        "kind": "box",
+        "cx": -45,
+        "cz": -35,
+        "hx": 5.824,
+        "hz": 3.8480000000000003,
+        "rot": 1.319468914507713,
+        "deck": {
+          "halfWidth": 6.35,
+          "halfDepth": 4.65
+        }
+      }
+    ],
+    "panels": [
+      {
+        "centre": [
+          -0.46,
+          3.68,
+          3.91
+        ],
+        "size": [
+          0.77,
+          0.35,
+          0
+        ]
+      },
+      {
+        "centre": [
+          0.46,
+          3.68,
+          3.91
+        ],
+        "size": [
+          0.77,
+          0.35,
+          0
+        ]
+      },
+      {
+        "centre": [
+          -3.136,
+          3.478,
+          3.76
+        ],
+        "size": [
+          1.54,
+          1.24,
+          0
+        ]
+      },
+      {
+        "centre": [
+          3.136,
+          3.478,
+          3.76
+        ],
+        "size": [
+          1.54,
+          1.24,
+          0
+        ]
+      },
+      {
+        "centre": [
+          -5.66,
+          3.478,
+          -1.85
+        ],
+        "size": [
+          0,
+          1.19,
+          1.44
+        ]
+      },
+      {
+        "centre": [
+          -5.66,
+          3.478,
+          1.85
+        ],
+        "size": [
+          0,
+          1.19,
+          1.44
+        ]
+      },
+      {
+        "centre": [
+          5.66,
+          3.478,
+          1.85
+        ],
+        "size": [
+          0,
+          1.19,
+          1.44
+        ]
+      },
+      {
+        "centre": [
+          5.66,
+          3.478,
+          -1.85
+        ],
+        "size": [
+          0,
+          1.19,
+          1.44
+        ]
+      }
+    ],
+    "altered": [],
+    "revision": "172",
+    "architecture": "8650e5d09918c0a8acc384e4e9079fc990727e5e740f452dc3c67ff1e8c32f5f"
+  }
+}
