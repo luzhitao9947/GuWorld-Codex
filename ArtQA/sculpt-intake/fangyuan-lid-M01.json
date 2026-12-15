@@ -1,0 +1,59 @@
+{
+  "status": "DCC WORK IN PROGRESS / NOT ART APPROVED",
+  "input": {
+    "asset": "L01",
+    "sha256": "208aee27686813afaf6c450f2f8b45b55568aa418e9fa7d8332698b72cb3e335"
+  },
+  "output": {
+    "asset": "FangYuan_Lid_M01.blend",
+    "sha256": "0c33069967249117818991c50792767de970177a4bea9d9e2e6d8b3f5d6c9a4d",
+    "sourceZipSha256": "9851db0f8c00d796b57f8c8f12b39794b39c9cfed8e7f139a848e41ca3add346",
+    "action": "FY_M01_LidAction",
+    "control": "LidSeal_M01",
+    "restReference": "LidRest_M01",
+    "fps": 24,
+    "authoring": "Manual GUI Blender deformation; no runtime import"
+  },
+  "verification": {
+    "samplesNative": 53,
+    "retainedArmFrames": 41,
+    "movingFrameSpan": [
+      2,
+      8
+    ],
+    "originalAnatomyBlocksUnchanged": 15,
+    "lidVerticesAnimated": 532,
+    "restFramesEqual": [
+      1,
+      9,
+      41
+    ],
+    "halfFramesEqual": [
+      2.5,
+      7
+    ],
+    "closedFramesEqual": [
+      4,
+      5
+    ],
+    "frontalOldToNewEachEyeProjectedHelperAreaMm2": [
+      34.5,
+      0
+    ],
+    "centralMedianLidSeparationMm": [
+      2.15,
+      0.127
+    ],
+    "measuredLowExtremeMaxMm2": 0.934,
+    "independentQaZipSha256": "f6de8d978be0d075c4e9da538392e6f3c7ef883527cd43c19415eedf6e08f7be",
+    "independentReportSha256": "f408c40257645a9f18c3b3387ddc06a91c05335f06e98126540ae720e10f15c9",
+    "render": "Blender 4.3.2 Cycles 24 spp, f4, authentic locked views, L01 B01=1 as an old Blender reference, not the old game blink."
+  },
+  "limitations": [
+    "No sampled strict eyelid self crossings; inherited cornea helper/wall overlaps and lower extreme-view aperture remain",
+    "Original eyebrow shrinkwrap naturally follows the pose",
+    "Old live engine overshoot not fixed or retested",
+    "Any future export needs the explicit new relative rest and named channels, not original Basis or old ordinal slots",
+    "No Windows, performance, or final artistic approval"
+  ]
+}
