@@ -124,8 +124,10 @@ const ATMOSPHERE_SHADER = {
         // Open sky: the height-fog integral along a half-infinite upward ray converges
         optical = rhoCam / (falloff * max(ray.y, 0.02)) + uFog.x * 220.0;
       } else {
-        float viewZ = -uDepthParams.y * uDepthParams.x / ((uDepthParams.y - uDepthParams.x) * depth - uDepthParams.y);
-        float path = -viewZ * length(viewRay);
+        // Positive eye-space distance. Negating an already positive value turns haze
+        // into amplification: dark ridges clip to black and night highlights bloom.
+        float distanceZ = uDepthParams.x * uDepthParams.y / mix(uDepthParams.y, uDepthParams.x, depth);
+        float path = distanceZ * length(viewRay);
         float a = falloff * ray.y * path;
         // ∫ exp(-falloff · Δy(t)) dt along the straight path; the limit of (1 - e^-a)/a at a → 0 is 1
         float integral = abs(a) < 1e-4 ? 1.0 : (1.0 - exp(-a)) / a;
