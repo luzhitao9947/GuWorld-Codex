@@ -107,7 +107,7 @@
         "evidence": "ArtQA/sculpt-intake/fangyuan-upperbody-J01.json",
         "change": "I01 面部暂定原样，手雕圆顺颈肩、锁骨、肩背与胸廓，独立梳开发束后颈接触。",
         "retest": "28 组眼投影不变，后颈严格穿皮 4→0，三对实拍已发。局部未见新自穿，未测试动作用服装。",
-        "next": "在 J01 副本核对实际衣领与头发接触，再做转头/抬臂和可回退导出。"
+        "next": "静态原衣贴合已另做 K01B（见 CHAR-02）；保持面部，后续按真实绑定检查衣领与发束、独立转头/抬臂。"
       }
     },
     {
@@ -138,7 +138,14 @@
         "ArtQA/candidate/run-FVgRF7/fangyuan/bodyBack.png",
         "ArtQA/candidate/run-E0ujj7/A06.png"
       ],
-      "r3_report": "docs/art-recovery/R3_DESKTOP_ZH.md"
+      "r3_report": "docs/art-recovery/R3_DESKTOP_ZH.md",
+      "dcc_drape_checkpoint": {
+        "status": "WIP_NOT_INTEGRATED",
+        "evidence": "ArtQA/sculpt-intake/fangyuan-drape-K01.json",
+        "change": "以同一方源衣身在 Blender 静态重做交领、肩背、袖口、腰带、后发束。",
+        "retest": "12 件严格对皮肤与发束零交叉；有领口微缝和层叠，静态而非绑定。",
+        "next": "先观察衣领松量及发冠表面；仅在正确绑定后检查转头和抬臂。"
+      }
     },
     {
       "id": "ANIM-01",

@@ -1,0 +1,158 @@
+{
+  "stage": "STATIC_DRESSED_BLENDER_K01B_WIP_NOT_INTEGRATED",
+  "scope": "Review of the project-owned dress on unchanged J01 in one sampled, registered static A pose; not runtime, rig, action clearance, or art approval.",
+  "inputs": {
+    "J01": {
+      "name": "FangYuan_Upper_J01.blend",
+      "sha256": "68980ea4cc08c1ddea709f613ed8bc0675714b0d7a416f5f39a872521843237e"
+    },
+    "wardrobe": {
+      "name": "GuWorld-FangYuan-Robe-Only-A.glb",
+      "sha256": "972cdf60f0172f3091b10538f0fcaacb03bf9f52cef883752d3c366a561be073",
+      "source_commit": "ffadc1ca12355439c2b1c3f7d52b51cc85cd9c8e",
+      "type": "Static snapshot of existing project clothing only. Twelve components, 10616 vertex records and 16580 triangle records; existing garment weights sampled at shoulder Z ±0.65 rad and elbow X −0.56 rad. No body, hair, rig or animation geometry exported.",
+      "licensing": "GuWorld project clothing; internal review only."
+    },
+    "K00": {
+      "name": "FangYuan_Drape_K00.blend",
+      "sha256": "9d34a9c0f13fb5c1bca6788131b944aa66c814c387185063f85148bf7c2ae26b",
+      "registration_blender_world_mm": [
+        0,
+        -41,
+        -35
+      ],
+      "registration_note": "Recovered byte-identical GLB, twelve imported pieces registered uniformly without local geometry change. K00 native rebuilt after transient cloud rollback; this is the actual A source for all published pairs."
+    },
+    "K01": {
+      "name": "FangYuan_Drape_K01.blend",
+      "sha256": "a2905afbe25b70d9b4e2f2d4923938c7db80c79ce35b0bd2f27c8768b78d42df",
+      "native_archive_sha256": "2a54532e8773165cc03315be7c446dda283d95a39fbc5d7f874f62f3c7996f01"
+    },
+    "K01B": {
+      "name": "FangYuan_Drape_K01B.blend",
+      "sha256": "562f4ab4a7f4537efd9fdb791da7a1ddabb14cf8e987ba54d3d84ca98954aeca",
+      "native_archive_sha256": "6a4a0efe6630338891672e5daf47705d30da57b1b9f601029be0bab0938414fd",
+      "note": "Chosen final; same authored wardrobe skin and pose as K01. Only localized Drape_K01 coordinates reshaped after side view exposed a floating arc. Only K00 and K01B are the delivered A/B."
+    }
+  },
+  "authoring": {
+    "approach": "Hand fitting in interactive Blender GUI; keep crossed lapel construction, sleeve drape, collar, sash and all prior J01 dimensions. Local reversible Drape_K01 hair adjustment. Existing wardrobe snapshotted read-only; no substitute or newly generated character.",
+    "all_twelve_object_transforms_match_K00": true,
+    "body_head_and_eyes_unchanged": true,
+    "manually_changed_cloth_piece_count": 9,
+    "outer_robe_subdivision_2_render_2": true,
+    "retained_old_shape_key_records": 23,
+    "verified_material_node_fingerprints": 18,
+    "packed_images_verified": 8
+  },
+  "checks": {
+    "note": "Counts are strict transverse triangle pairs on named evaluated mesh variants, not visible hole or strand counts. Intended inter-layer cloth overlaps are tabulated separately. These are static contacts, not animation clearance or proof of no tangencies.",
+    "new_local_static_checks": "Front and both ±36° retain continuous visible edge piping; residual direct background through collar is very small at some profile views and not claimed fully solved.",
+    "cloth_single_piece_strict_self_crossing": [
+      104,
+      0
+    ],
+    "cloth_inter_piece_layer_pairs_final": 2096,
+    "sampled_minimum_clearances_mm": {
+      "inner_collar_to_skin_approx": 0.675,
+      "rear_collar_to_hair_approx": 0.146,
+      "outer_jacket_to_hair_approx": 2.098,
+      "waist_sash_to_hair_approx": 2.187
+    },
+    "contacts_K00_K01B": {
+      "upper_jacket_and_sleeves_vs_body": [
+        1395,
+        0
+      ],
+      "all_wardrobe_vs_body": [
+        2397,
+        0
+      ],
+      "upper_jacket_and_sleeves_vs_long_hair": [
+        694,
+        0
+      ],
+      "all_wardrobe_vs_long_hair": [
+        1307,
+        0
+      ],
+      "forelock_vs_wardrobe": [
+        0,
+        0
+      ],
+      "existing_forehead_skin_vs_hair": [
+        46,
+        46
+      ]
+    },
+    "false_clearance_rejected": {
+      "scope": "95-degree orthographic projected garment-to-hair outline, not signed clearance or a measure of intersections. K01 pre-groom vs K01B (not K00).",
+      "z1050_35_mm_gap": [
+        52.27,
+        8.84
+      ],
+      "z1350_35_mm_gap": [
+        11.62,
+        -1.96
+      ],
+      "negative": "Projection overlap, strict geometric tests are separate."
+    },
+    "glide_scope": "Head, neck, torso, hands, and underlying all prior key records are untouched; K01B Drape_K01 displacements are only in rear hair axis below z1450.2 mm (13,416 evaluated points at/above z1460 mm exactly retained)."
+  },
+  "dispatch": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "persistent",
+    "native_subagents": 2,
+    "backend_readback": "UNVERIFIED",
+    "environment": "Dot cloud only"
+  },
+  "limitations": [
+    "Do not infer no cloth/cloth overlap or complete collar closure, existing crown card seam persists.",
+    "Existing game robe, skeleton and animation remain unchanged. No run/export validation, target Windows/GPU or formal art approval.",
+    "Static skirt slit intentionally exposes leg from some angles; narrow waist/hip background gap remains in one angled diagnostic. Closer rear collar clearance is insufficient evidence for any movement.",
+    "Some lower hair ends still lift away from the shell; localized drape revision is static and says nothing about animation.",
+    "A narrow gap between free skirt edges below the sash is seen at rear obliques −104° to −122°; maximum sampled continuous horizontal gap about 5.75 mm at −108°, z779–890 mm."
+  ],
+  "native_preservation_receipt_sha256": "ff0742b90e6f3d24c68422127c312a04ff60576c40cf397783e21b1c41f645cf",
+  "native_K01B_preservation_receipt_sha256": "e7e4a6aa80d779f5ea0463ce8de480120680b94411a707482c7d94ebed6f0936",
+  "render_audit": {
+    "engine": "Blender Cycles CPU 4.3.2",
+    "pair_integrity_scope": "Matching cameras, lights and source material settings. Stripped private PNG metadata; no reprojection or retouch; compressed IDAT and decoded pixels unchanged.",
+    "hero": {
+      "samples": 18,
+      "resolution": [
+        1920,
+        1620
+      ],
+      "K00_sha256": "9dffd79916a416f5aad15a109cfbac39013736042b5c327f5f16829b484c588a",
+      "K01B_sha256": "41d3c9b258354e2d9ef31f9ac31eeb76bd6cfe78f0816d6ebd62743a2a770191",
+      "delivery": "private visible milestone"
+    },
+    "side95": {
+      "samples": 18,
+      "resolution": [
+        1440,
+        1920
+      ],
+      "K00_sha256": "6b8c6309ae5e625a5970321285d2d9c0064de24b5cb79e20f1ec0c6d5847c629",
+      "K01B_sha256": "daf69f1144cc0df166d67bf55967b92a83a682aad638c357e064cc180ce4699c",
+      "delivery": "internal diagnostic, because the two unchanged hands overlap in projection"
+    },
+    "wide": {
+      "samples": 18,
+      "resolution": [
+        2160,
+        1584
+      ],
+      "K00_sha256": "eaa3c1a1820cb2084b55d7c252f682c76dc4978db6923e8064ff393e1d74c272",
+      "K01B_sha256": "ea6032d95060f5b705c74dc2b5cf39a2e190022787ae2a1d0ded8b06b0ba882d",
+      "delivery": "private matched pair"
+    }
+  },
+  "independent_receipts": {
+    "delivery_sha256": "d68e41c52d5b55f76be6dbb646c5e52b81412e9a63108f5d52cfc67f2c60b74d",
+    "audit_sha256": "8bc97f86902cf24a182f06dca8951149505d618fc14a5c17325f31916dbe26ce",
+    "qa_zip_sha256": "7a0ca84c5f882675015cd333e26783f494ce639d8b93754beae3e143fc1d254e",
+    "deterministic_measurement_records": 42
+  }
+}
