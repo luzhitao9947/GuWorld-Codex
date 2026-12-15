@@ -1,0 +1,47 @@
+{
+  "status": "Blender local motion study / NOT ART APPROVED",
+  "base": "K01B",
+  "originalSha256": "562f4ab4a7f4537efd9fdb791da7a1ddabb14cf8e987ba54d3d84ca98954aeca",
+  "asset": {
+    "file": "FangYuan_Bind_L01.blend",
+    "sha256": "208aee27686813afaf6c450f2f8b45b55568aa418e9fa7d8332698b72cb3e335",
+    "sourceZipSha256": "c9512a77ca8bc6bd109b0ed1a248f729af5bd5627f5139abe572055d65e648d0",
+    "bytes": 13632474,
+    "armaturesAdded": 1,
+    "bones": 3,
+    "weightedMeshes": [
+      "HM08 body",
+      "RobeJacketWithSleeves"
+    ],
+    "preservedShapeKeyArrays": 22
+  },
+  "verified": {
+    "frames": [
+      1,
+      41
+    ],
+    "fps": 24,
+    "side": "Blender positive X",
+    "cuffPeakVerticalMillimeters": 154.68,
+    "maxTotalHandDisplacementMillimeters": 255.67,
+    "probedWristPointsInside": [
+      42,
+      42
+    ],
+    "motionReturnExact": true,
+    "independentZipSha256": "c09d4b37bbfe853bcda8f3671077f9d362a59e07bcd72e90d8f83a2d3cf98bf7",
+    "motionReceiptSha256": "72b3c039919c1535254dfd59ac45a40d6797b879ba0e2354c1b854d103b4332c",
+    "imageReceiptSha256": "131a1a1ad1536c8c9b6fc27c5b7cf431c52686d02444ca817e4b8f00704d25fd",
+    "renderEngine": "Blender 4.3.2 Cycles 18 spp",
+    "renderFrames": [
+      1,
+      21
+    ]
+  },
+  "limitations": [
+    "One local sleeve and arm gesture, not full-body binding",
+    "Unchanged facial controls, head-top/rear hair and elbow fold not resolved",
+    "Inherited garment layer crossings remain; no claim for untested poses",
+    "No engine import, Windows test or final artistic approval"
+  ]
+}
