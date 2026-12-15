@@ -1,0 +1,24 @@
+{
+  "status": "INTERACTIVE_BRUSH_SAVE_VERIFIED",
+  "blender": "4.3.2",
+  "platform": "Linux cloud, software-rendered private graphical session",
+  "display": {
+    "width": 1440,
+    "height": 900,
+    "remote_network_service": false
+  },
+  "method": "Opened throwaway copy of GuWorld Sculpt Start; used GUI Draw brush; saved in GUI; reopened and compared mesh coordinates read-only",
+  "original_source_sha256": "99fca770caa53253fc5384c0fd60504c136738a107945b9de5d4faf8c1b92246",
+  "original_source_unchanged": true,
+  "vertices": 13380,
+  "faces": 13378,
+  "vertices_changed_on_test_copy": 674,
+  "official_archive_sha256": "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6",
+  "not_run": [
+    "new character sculpt",
+    "rigging",
+    "game import",
+    "Windows test",
+    "art approval"
+  ]
+}
