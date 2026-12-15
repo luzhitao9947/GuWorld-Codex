@@ -1,0 +1,1966 @@
+{
+  "scope": "Internal independent frozen-source, open-pose character QA. Not a game export, art approval or rig approval. No authored geometry or assets changed. All widths and areas are projected first-hit approximations at the stated pitch, not physical eye sizes.",
+  "blender": "4.3.2 CPU",
+  "sources": {
+    "G01": {
+      "file": "FangYuan_Head_G01.blend",
+      "sha256": "657e5ccf65d5e4bdf10cf649f9bfadc3c674566610f2f16ca14de3592c5b8bb1"
+    },
+    "H01": {
+      "file": "FangYuan_Head_H01.blend",
+      "sha256": "0834cef4e3bd7480b7a70bcd4c5e4c1e8badc81f3c60232040a3c147307ae22f"
+    }
+  },
+  "near_eye": {
+    "method": "Mean of left/right near eyes, same 0.075 mm orthographic grid, unlit direct atlas and clear shell separately; hair occlusion measured separately. At pure profile the forward-looking pupil is edge-on. Tiny baseline denominators inflate percentages: compare spans in mm, not percentages, at 90 degrees.",
+    "eyes_geometry_uv_and_placement_identical": true,
+    "head_prior_keys_uv_topology_identical": true,
+    "direct": {
+      "0": {
+        "opening_width_mm": {
+          "G01": 26.25,
+          "H01": 26.25,
+          "change_pct": 0
+        },
+        "opening_area_mm2": {
+          "G01": 190.951875,
+          "H01": 190.760625,
+          "change_pct": -0.1
+        },
+        "outer_cornea_span_mm": {
+          "G01": 26.25,
+          "H01": 26.325,
+          "change_pct": 0.286
+        },
+        "iris_atlas_area_mm2": {
+          "G01": 96.75,
+          "H01": 96.105938,
+          "change_pct": -0.666
+        },
+        "pupil_atlas_area_mm2": {
+          "G01": 11.764688,
+          "H01": 11.764688,
+          "change_pct": 0
+        }
+      },
+      "30": {
+        "opening_width_mm": {
+          "G01": 21.225,
+          "H01": 24,
+          "change_pct": 13.074
+        },
+        "opening_area_mm2": {
+          "G01": 155.655,
+          "H01": 171.064687,
+          "change_pct": 9.9
+        },
+        "outer_cornea_span_mm": {
+          "G01": 21.6375,
+          "H01": 24.4125,
+          "change_pct": 12.825
+        },
+        "iris_atlas_area_mm2": {
+          "G01": 84.237188,
+          "H01": 83.773125,
+          "change_pct": -0.551
+        },
+        "pupil_atlas_area_mm2": {
+          "G01": 10.299375,
+          "H01": 10.299375,
+          "change_pct": 0
+        }
+      },
+      "45": {
+        "opening_width_mm": {
+          "G01": 16.6875,
+          "H01": 20.5875,
+          "change_pct": 23.371
+        },
+        "opening_area_mm2": {
+          "G01": 119.941875,
+          "H01": 141.924375,
+          "change_pct": 18.328
+        },
+        "outer_cornea_span_mm": {
+          "G01": 16.9875,
+          "H01": 20.8875,
+          "change_pct": 22.958
+        },
+        "iris_atlas_area_mm2": {
+          "G01": 68.698125,
+          "H01": 68.41125,
+          "change_pct": -0.418
+        },
+        "pupil_atlas_area_mm2": {
+          "G01": 8.46,
+          "H01": 8.46,
+          "change_pct": 0
+        }
+      },
+      "55": {
+        "opening_width_mm": {
+          "G01": 13.4625,
+          "H01": 18.0375,
+          "change_pct": 33.983
+        },
+        "opening_area_mm2": {
+          "G01": 93.718125,
+          "H01": 119.413125,
+          "change_pct": 27.417
+        },
+        "outer_cornea_span_mm": {
+          "G01": 13.6875,
+          "H01": 18.2625,
+          "change_pct": 33.425
+        },
+        "iris_atlas_area_mm2": {
+          "G01": 55.352812,
+          "H01": 55.29375,
+          "change_pct": -0.107
+        },
+        "pupil_atlas_area_mm2": {
+          "G01": 6.921563,
+          "H01": 6.921563,
+          "change_pct": 0
+        }
+      },
+      "60": {
+        "opening_width_mm": {
+          "G01": 11.85,
+          "H01": 16.65,
+          "change_pct": 40.506
+        },
+        "opening_area_mm2": {
+          "G01": 80.44875,
+          "H01": 107.721563,
+          "change_pct": 33.901
+        },
+        "outer_cornea_span_mm": {
+          "G01": 12.0375,
+          "H01": 16.8375,
+          "change_pct": 39.875
+        },
+        "iris_atlas_area_mm2": {
+          "G01": 47.837812,
+          "H01": 48.012187,
+          "change_pct": 0.365
+        },
+        "pupil_atlas_area_mm2": {
+          "G01": 6.083438,
+          "H01": 6.083438,
+          "change_pct": 0
+        }
+      },
+      "70": {
+        "opening_width_mm": {
+          "G01": 8.4,
+          "H01": 13.575,
+          "change_pct": 61.607
+        },
+        "opening_area_mm2": {
+          "G01": 52.14375,
+          "H01": 81.756563,
+          "change_pct": 56.791
+        },
+        "outer_cornea_span_mm": {
+          "G01": 9.3375,
+          "H01": 14.5125,
+          "change_pct": 55.422
+        },
+        "iris_atlas_area_mm2": {
+          "G01": 31.412813,
+          "H01": 32.194688,
+          "change_pct": 2.489
+        },
+        "pupil_atlas_area_mm2": {
+          "G01": 4.190625,
+          "H01": 4.190625,
+          "change_pct": 0
+        }
+      },
+      "75": {
+        "opening_width_mm": {
+          "G01": 6.6375,
+          "H01": 12,
+          "change_pct": 80.791
+        },
+        "opening_area_mm2": {
+          "G01": 37.71,
+          "H01": 68.025937,
+          "change_pct": 80.392
+        },
+        "outer_cornea_span_mm": {
+          "G01": 7.9875,
+          "H01": 13.35,
+          "change_pct": 67.136
+        },
+        "iris_atlas_area_mm2": {
+          "G01": 22.733438,
+          "H01": 23.875312,
+          "change_pct": 5.023
+        },
+        "pupil_atlas_area_mm2": {
+          "G01": 2.570625,
+          "H01": 2.570625,
+          "change_pct": 0
+        }
+      },
+      "80": {
+        "opening_width_mm": {
+          "G01": 4.95,
+          "H01": 10.425,
+          "change_pct": 110.606
+        },
+        "opening_area_mm2": {
+          "G01": 24.9075,
+          "H01": 55.330313,
+          "change_pct": 122.143
+        },
+        "outer_cornea_span_mm": {
+          "G01": 6.7125,
+          "H01": 12.1875,
+          "change_pct": 81.564
+        },
+        "iris_atlas_area_mm2": {
+          "G01": 14.312812,
+          "H01": 15.803438,
+          "change_pct": 10.415
+        },
+        "pupil_atlas_area_mm2": {
+          "G01": 0.601875,
+          "H01": 0.601875,
+          "change_pct": 0
+        }
+      },
+      "85": {
+        "opening_width_mm": {
+          "G01": 3.3,
+          "H01": 8.8125,
+          "change_pct": 167.045
+        },
+        "opening_area_mm2": {
+          "G01": 13.213125,
+          "H01": 42.966562,
+          "change_pct": 225.181
+        },
+        "outer_cornea_span_mm": {
+          "G01": 5.475,
+          "H01": 10.9875,
+          "change_pct": 100.685
+        },
+        "iris_atlas_area_mm2": {
+          "G01": 6.432187,
+          "H01": 8.116875,
+          "change_pct": 26.192
+        },
+        "pupil_atlas_area_mm2": {
+          "G01": 0,
+          "H01": 0,
+          "change_pct": null
+        }
+      },
+      "90": {
+        "opening_width_mm": {
+          "G01": 1.6125,
+          "H01": 7.1625,
+          "change_pct": 344.186
+        },
+        "opening_area_mm2": {
+          "G01": 4.0725,
+          "H01": 30.898125,
+          "change_pct": 658.702
+        },
+        "outer_cornea_span_mm": {
+          "G01": 4.1625,
+          "H01": 9.7125,
+          "change_pct": 133.333
+        },
+        "iris_atlas_area_mm2": {
+          "G01": 0.50625,
+          "H01": 0.930937,
+          "change_pct": 83.889
+        },
+        "pupil_atlas_area_mm2": {
+          "G01": 0,
+          "H01": 0,
+          "change_pct": null
+        }
+      }
+    },
+    "interpretation": "Frontal eye width remains identical to grid precision. More temporal sclera reveals the wrap at oblique angles; the iris was not enlarged. No direct pupil visible at pure profile."
+  },
+  "interference": {
+    "method": "Conservative first-hit upper bounds in mm2. All hair cards treated as opaque, evaluated 4-spline native curves, near and far to 60 degrees and near-only beyond.",
+    "samples_per_source": 28,
+    "G01_nonzero_only": {
+      "1@90": {
+        "inner": 0.945,
+        "outer": 0.945,
+        "iris": 0,
+        "pupil": 0
+      }
+    },
+    "H01_nonzero_only": {}
+  },
+  "flat_cycles": {
+    "method": "Unlit native Cycles 4 spp. Atlas-bearing eye only, flat gray skin, brow & corneal shell intentionally hidden, opaque hair. Read-only 8-bit comparison. Largest connected non-gray area in a central eye window away from pure-profile black background. Per-channel max of >4 away from gray, >12 between images; see threshold sweep. Not a measure of a physical eyeball or lighting, no digital retouching.",
+    "paired_angles_per_source": 7,
+    "total_renders": 28,
+    "changed_aperture_pixels_on_vs_off": {
+      "G01": {
+        "0": 0,
+        "45": 0,
+        "60": 0,
+        "90": 190,
+        "-45": 0,
+        "-60": 0,
+        "-90": 0
+      },
+      "H01": {
+        "0": 0,
+        "45": 0,
+        "60": 0,
+        "90": 0,
+        "-45": 0,
+        "-60": 0,
+        "-90": 0
+      }
+    },
+    "H01_max_per_channel_level_change": {
+      "0": 0,
+      "45": 9,
+      "60": 0,
+      "90": 0,
+      "-45": 0,
+      "-60": 0,
+      "-90": 0
+    },
+    "verdict": "0 and both 45/60 views: no detected aperture interference on either source. One G01 forelock interrupted +90; H01 has no changes above the 12-level criterion in any view. At an 8-level criterion the H01 +45 pass has one changed antialiasing-edge pixel (295,121), lightening by 9 levels, 153 px from the nearest changed non-eye region, not a hair shadow. No conclusion about lighting from this flat pass."
+  },
+  "material_cycles_on_minus_off": {
+    "method": "Existing native Cycles window, 1286 x 723, 12 spp, same transforms and original material. Display-luma differences in geometric masks (full inner eye, prior to hair). Edge test: strongest detected local gradient near expected upper/lower borders, only columns with evidence. Missing edges are null.",
+    "G01": {
+      "deep-left": {
+        "1": {
+          "mean_display_luma_difference": -0.08,
+          "luma_abs_error": 0.212,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        },
+        "-1": {
+          "mean_display_luma_difference": 0.055,
+          "luma_abs_error": 0.274,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        }
+      },
+      "profile-left": {
+        "-1": {
+          "mean_display_luma_difference": -0.101,
+          "luma_abs_error": 0.353,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        }
+      },
+      "front": {
+        "1": {
+          "mean_display_luma_difference": 0.023,
+          "luma_abs_error": 0.144,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        },
+        "-1": {
+          "mean_display_luma_difference": 0,
+          "luma_abs_error": 0.223,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        }
+      },
+      "three-quarter-left": {
+        "1": {
+          "mean_display_luma_difference": -0.008,
+          "luma_abs_error": 0.271,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        },
+        "-1": {
+          "mean_display_luma_difference": 0.066,
+          "luma_abs_error": 0.194,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        }
+      },
+      "three-quarter-right": {
+        "1": {
+          "mean_display_luma_difference": 0.121,
+          "luma_abs_error": 0.277,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        },
+        "-1": {
+          "mean_display_luma_difference": -0.065,
+          "luma_abs_error": 0.413,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        }
+      },
+      "deep-right": {
+        "1": {
+          "mean_display_luma_difference": -0.012,
+          "luma_abs_error": 0.354,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        },
+        "-1": {
+          "mean_display_luma_difference": 0.012,
+          "luma_abs_error": 1.417,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        }
+      },
+      "profile-right": {
+        "1": {
+          "mean_display_luma_difference": -16.568,
+          "luma_abs_error": 17.764,
+          "covered_inner_centers": 9,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        }
+      }
+    },
+    "H01_pure_profile": {
+      "profile-left": {
+        "-1": {
+          "mean_display_luma_difference": -0.015,
+          "luma_abs_error": 0.259,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        }
+      },
+      "profile-right": {
+        "1": {
+          "mean_display_luma_difference": -0.03,
+          "luma_abs_error": 0.543,
+          "covered_inner_centers": 0,
+          "boundary_median_delta_px": {
+            "top": 0,
+            "bottom": 0
+          }
+        }
+      }
+    }
+  },
+  "source_delta": {
+    "key_count_and_max_delta_mm": {
+      "Orbit_H01": {
+        "count": 494,
+        "max": 5.697802,
+        "median": 1.749938
+      },
+      "Profile_H01": {
+        "count": 1989,
+        "max": 3.422116,
+        "median": 0.330402
+      },
+      "Flow_H01": {
+        "count": 498,
+        "max": 8.2072,
+        "median": 2.748669
+      },
+      "Clear_H01": {
+        "count": 5,
+        "max": 9.000003,
+        "median": 3.199995
+      }
+    },
+    "curve_center_shifts_xyz_mm": {
+      "6": [
+        0,
+        3.19999,
+        0
+      ],
+      "7": [
+        0,
+        1.7,
+        0
+      ],
+      "19": [
+        0,
+        3.7,
+        0
+      ],
+      "20": [
+        0,
+        9,
+        0
+      ],
+      "21": [
+        0,
+        2.7,
+        0
+      ]
+    },
+    "head_union_vertices_changed": 2017,
+    "positions_mm_delta_xyz": {
+      "bridge": [
+        0,
+        0,
+        0
+      ],
+      "tip": [
+        0,
+        3.2725,
+        1.0009
+      ],
+      "base_columella": [
+        0,
+        1.0262,
+        0.1174
+      ],
+      "upper_lip": [
+        0,
+        0.6387,
+        -0.1597
+      ],
+      "lower_lip": [
+        0,
+        0.3031,
+        -0.0758
+      ],
+      "chin": [
+        0,
+        1.1087,
+        1.1087
+      ],
+      "menton": [
+        0,
+        0.079,
+        0.1806
+      ],
+      "corner": [
+        0,
+        -1.2129,
+        0.2206
+      ],
+      "outer_canthus": [
+        0,
+        5.4881,
+        -0.1332
+      ],
+      "lower_rim": [
+        -0.0147,
+        1.4468,
+        0.216
+      ]
+    },
+    "axes": "Z up; +Y rearward. Vertex/landmark proxies tied to this topology, not population norms.",
+    "topology_candidate_triangulation": {
+      "triangles": 4398,
+      "strict_crossings_current": 0,
+      "introduced": 0,
+      "flipped": 0,
+      "tiny_triangles": 0
+    },
+    "topology_G01_triangulation_also_zero_crossings_flips_tiny": true,
+    "outer_corner_frontal_rays": 224000,
+    "outer_corner_rays_without_skin_or_globe": 0,
+    "brow_alpha_centers": {
+      "n": 28930,
+      "scaled_gap_min_p5_med_p95_max_mm": [
+        0.151435,
+        0.229561,
+        0.306784,
+        0.344881,
+        0.372337
+      ],
+      "mass_inside_percent": 0,
+      "mass_over_1mm_percent": 0,
+      "weighted_mean_mm": 0.301738
+    },
+    "brow_skin_crossings": 0
+  },
+  "hair": {
+    "method": "Evaluated hair cards vs skin. Normal-signed nearest gap and signed tangent-normal dot are sampling proxies; edge-adjacent signs can be ambiguous (especially behind the ear), not penetration depth; some contacts at hair roots are expected. Positive depth does not prove visible separation under alpha. Texture mask data are non-filtered camera approximations from existing packed atlas, bilinear samples at triangle centroids, same shader assumed. Closest displacement toward skin is diagnostic only.",
+    "basis_uv_topology_material_unchanged": true,
+    "max_cap_above_skin_mm": {
+      "G01": 14.0473,
+      "H01": 13.5856,
+      "change_pct": -3.287
+    },
+    "frontal_lower_geometric_card_edge_height_change_mm_by_x": {
+      "0": -0.25,
+      "10": -0.75,
+      "20": -0.5,
+      "30": 0,
+      "35": 1,
+      "42": 2,
+      "50": 0.25,
+      "60": -1,
+      "-60": 4.5,
+      "-50": 1.5,
+      "-42": 0.25,
+      "-35": -0.75,
+      "-30": -1,
+      "-20": -1.5,
+      "-10": 0.25
+    },
+    "G01": {
+      "fringe_alpha_gt_half_negative_centroids": 34,
+      "fringe_min_dot_mm": -2.31428,
+      "total_haircard_skin_pair_intersections_incl_roots_and_drape": 187
+    },
+    "H01": {
+      "fringe_alpha_gt_half_negative_centroids": 3,
+      "fringe_min_dot_mm": -0.13265,
+      "total_haircard_skin_pair_intersections_incl_roots_and_drape": 148
+    },
+    "forelock_min_signed_skin_gap_mm": 1.44992,
+    "forelock_skin_crossings": 0,
+    "forelock_brow_possible_crossings": 0,
+    "forelock_inherited_native_root_intersections_unchanged": {
+      "(1, 3)": {
+        "strict_pair_count": 224,
+        "bounds": [
+          [
+            -55.5261,
+            -137.2569,
+            1609.019
+          ],
+          [
+            -42.0138,
+            -136.1879,
+            1618.4818
+          ]
+        ]
+      }
+    },
+    "interpretation": "Slightly flatter crown, shifted lateral frame, center hairline materially stable. G01 oblique foreshortening was not from the forelocks. Root contacts remain; this is not a collision-free hair or physical simulation claim."
+  },
+  "closure_risk": {
+    "method": "Diagnostic temporary viewer blend only. Blink_B01 = b; Neutral_D01 = Balance_G01 = Orbit_H01 = 1-b. Form_F01 = Contour_G01 = Profile_H01 = 1. 42 weights include 0–1 at 0.025 steps and one extra sample. No saved player, driver, runtime rig, or gameplay. Glances are local mathematical ray queries only.",
+    "closure_step_0p1mm": {
+      "saved_geometry_exact_return": true,
+      "n_weights": 42,
+      "max_self_intersections": 0,
+      "max_brow_skin_intersections": 0,
+      "max_brow_self_intersections": 0,
+      "max_normal_turn_deg": 34.6869,
+      "reversed_triangles_peak": 0,
+      "tiny_triangles_peak": 0,
+      "peak_opening_residual_mm2": {
+        "-1@0": 0,
+        "1@0": 0,
+        "-1@-45": 1.04,
+        "1@-45": 0.06,
+        "-1@45": 0.06,
+        "1@45": 1.04
+      },
+      "peak_minus_legacy_residual_mm2": {
+        "-1@0": 0,
+        "1@0": 0,
+        "-1@-45": 0.05,
+        "1@-45": 0,
+        "-1@45": 0,
+        "1@45": 0.05
+      },
+      "lower_face_drift_max_mm": 0
+    },
+    "raw_blink_alone_peak_front_mm2": [
+      34.47,
+      34.47
+    ],
+    "rim_over_globe_min_frontal_separation_mm": {
+      "outer_straight": 0.753803,
+      "outer_glance": 0.625069,
+      "inner_straight": 1.719193,
+      "inner_glance": 1.427013
+    },
+    "rim_negative_probe_total": 0,
+    "combined_0p12mm": {
+      "view_glance_side_combinations": 108,
+      "combined_probes": 432,
+      "strict_monotone_aperture_poses": 108,
+      "peak_iris_mm2": 1.6992,
+      "peak_pupil_mm2": 0.288,
+      "max_peak_frontal_opaque_mm2": 0,
+      "max_peak_45deg_near_opaque_mm2": 1.0512,
+      "max_peak_45deg_far_opaque_mm2": 0.0576,
+      "min_rest_frontal_pupil_fraction": 1,
+      "min_rest_side_pupil_fraction": 0.998447,
+      "60_near": {
+        "max_peak_opaque_mm2": 1.6272,
+        "max_peak_iris_mm2": 0.216,
+        "min_rest_pupil_fraction": 1
+      },
+      "60_far": {
+        "max_peak_opaque_mm2": 0,
+        "max_peak_iris_mm2": 0,
+        "min_rest_pupil_fraction": 0.488281
+      },
+      "90_near": {
+        "max_peak_opaque_mm2": 1.8864,
+        "max_peak_iris_mm2": 1.6992,
+        "min_rest_pupil_fraction": null
+      }
+    },
+    "G01_comparison_0p12mm": {
+      "60_near": {
+        "max_peak_opaque_mm2": 1.5264,
+        "max_peak_iris_mm2": 0.2304,
+        "min_rest_pupil_fraction": 1
+      },
+      "90_near": {
+        "max_peak_opaque_mm2": 1.728,
+        "max_peak_iris_mm2": 1.5264,
+        "min_rest_pupil_fraction": null
+      }
+    },
+    "verdict": "Do not approve this asset for blink animation. A full raw blink leaves substantial opening. The matched fade closes the frontal window but retains a small oblique gap, slightly above baseline, and off-axis glances can expose atlas features at peak closure. No open-pose blocker in these checks."
+  },
+  "far_eye_silhouette": {
+    "method": "Far eye outer silhouette read-only probes. At each Z scanline where the transparent shell is visible above skin, seek the first pixel outside that shell in the temporal direction. Count nearest surfaces separately from atlas visibility. Camera geometry from final deep-left crop for -60; all others mirrored and/or yaw-varied around same fashion head center, 0.078125 mm. Fully opaque assumption for hair. A far eye reaching silhouette in an oblique view need not indicate a gap.",
+    "selected_views": {
+      "G01": {
+        "60": {
+          "atlas_px": 7204,
+          "cornea_px": 7495,
+          "scanlines": 123,
+          "next_pixel": {
+            "skin": 123,
+            "hair": 0,
+            "empty": 0
+          },
+          "skin_free_next_1p64mm": 0
+        },
+        "-45": {
+          "atlas_px": 17187,
+          "cornea_px": 17615,
+          "scanlines": 125,
+          "next_pixel": {
+            "skin": 125,
+            "hair": 0,
+            "empty": 0
+          },
+          "skin_free_next_1p64mm": 0
+        },
+        "-50": {
+          "atlas_px": 14299,
+          "cornea_px": 14716,
+          "scanlines": 124,
+          "next_pixel": {
+            "skin": 124,
+            "hair": 0,
+            "empty": 0
+          },
+          "skin_free_next_1p64mm": 0
+        },
+        "-55": {
+          "atlas_px": 10962,
+          "cornea_px": 11298,
+          "scanlines": 124,
+          "next_pixel": {
+            "skin": 124,
+            "hair": 0,
+            "empty": 0
+          },
+          "skin_free_next_1p64mm": 0
+        },
+        "-60": {
+          "atlas_px": 7194,
+          "cornea_px": 7499,
+          "scanlines": 123,
+          "next_pixel": {
+            "skin": 123,
+            "hair": 0,
+            "empty": 0
+          },
+          "skin_free_next_1p64mm": 0
+        }
+      },
+      "H01": {
+        "60": {
+          "atlas_px": 7140,
+          "cornea_px": 7417,
+          "scanlines": 121,
+          "next_pixel": {
+            "skin": 63,
+            "hair": 0,
+            "empty": 58
+          },
+          "skin_free_next_1p64mm": 58
+        },
+        "-45": {
+          "atlas_px": 16988,
+          "cornea_px": 17398,
+          "scanlines": 124,
+          "next_pixel": {
+            "skin": 124,
+            "hair": 0,
+            "empty": 0
+          },
+          "skin_free_next_1p64mm": 0
+        },
+        "-50": {
+          "atlas_px": 14144,
+          "cornea_px": 14544,
+          "scanlines": 123,
+          "next_pixel": {
+            "skin": 123,
+            "hair": 0,
+            "empty": 0
+          },
+          "skin_free_next_1p64mm": 0
+        },
+        "-55": {
+          "atlas_px": 10855,
+          "cornea_px": 11172,
+          "scanlines": 123,
+          "next_pixel": {
+            "skin": 82,
+            "hair": 41,
+            "empty": 0
+          },
+          "skin_free_next_1p64mm": 41
+        },
+        "-60": {
+          "atlas_px": 7130,
+          "cornea_px": 7427,
+          "scanlines": 121,
+          "next_pixel": {
+            "skin": 63,
+            "hair": 58,
+            "empty": 0
+          },
+          "skin_free_next_1p64mm": 58
+        }
+      }
+    },
+    "interpretation": "H01 after approximately 55 degrees: the far shell can form the side silhouette. At -60 the pixel immediately beyond that shell meets hair roughly 40 mm farther behind in 58 of 121 rows; at +60 it meets background in those rows. At 45 degrees the immediate neighbor is skin in every measured row. This is an external contour change, not a hair obstruction. Further unchecked temporal sweep would be a visual risk."
+  },
+  "fullcompare": {
+    "source": "FangYuan_Head_H01.blend",
+    "sha256": "0834cef4e3bd7480b7a70bcd4c5e4c1e8badc81f3c60232040a3c147307ae22f",
+    "baseline": "657e5ccf65d5e4bdf10cf649f9bfadc3c674566610f2f16ca14de3592c5b8bb1",
+    "scope": "Frozen saved material Blender Cycles 4.3.2, 1920 x 1080, 24 spp, window. Exact matching camera transforms and source digests. Pixel counts describe first-hit masks sampled at native pixel centers before corneal optics, not a segmentation of the beauty photographs. Display luma measured from unchanged 8-bit PNGs in these masks. The temporal margin can reach the silhouette at deep yaw.",
+    "grid_receipts": {
+      "G01": {
+        "grid_sha256": "9aaa9eb3c634badb15b879e344a69fbd76b4a7336649945ef710511479c8d7ff",
+        "arrays_sha256": "34b3ff872879a427b15fa7865c81188a9600d0ba6ca5b628814242f6db63375c"
+      },
+      "H01": {
+        "grid_sha256": "abee9b2623c6e7f6416a7945ed5bc706b9bd3b697d499baa9b46f0465c054005",
+        "arrays_sha256": "5ab5fd2ba4dfca166af98fea02fdc28100af938788d750ea20fb7374baae42ee"
+      }
+    },
+    "views": {
+      "front": {
+        "settings": {
+          "location": [
+            0,
+            -3.1050000190734863,
+            1.5240000486373901
+          ],
+          "rotation_euler": [
+            1.5707963705062866,
+            0,
+            0
+          ],
+          "ortho_scale": 0.5600000023841858,
+          "camera": "01 Face Front",
+          "size": [
+            1920,
+            1080
+          ],
+          "samples": 24
+        },
+        "png_G01": {
+          "dir": "guworld-fangyuan-proportion-review/G01_FROZEN_WINDOW_MATERIAL_BUST",
+          "file": "01-open-front.png",
+          "sha256": "ce267ce0e96824babb3eecc9ca3e2c8759c9c4af6492d74beb2245179edecd27"
+        },
+        "png_H01": {
+          "dir": "guworld-fangyuan-profile-review/H01_FROZEN_WINDOW_MATERIAL_BUST",
+          "file": "01-open-front.png",
+          "sha256": "e241f45dd113e12803ee2d93fc31e50ce41ec5a2a10d3e1eab7f629df26ce37a"
+        },
+        "eyes": {
+          "1": {
+            "role": "front",
+            "G01": {
+              "span_px": 90,
+              "area_px": 2237,
+              "iris_px": 1127,
+              "pupil_px": 140,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  7.85,
+                  52.62,
+                  146.15
+                ],
+                "sclera": [
+                  8.78,
+                  100,
+                  147.93
+                ],
+                "iris_excl_pupil": [
+                  5.49,
+                  45.41,
+                  75.31
+                ],
+                "pupil": [
+                  11.26,
+                  19.79,
+                  37.17
+                ]
+              }
+            },
+            "H01": {
+              "span_px": 90,
+              "area_px": 2237,
+              "iris_px": 1120,
+              "pupil_px": 140,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  7.06,
+                  52.35,
+                  146.14
+                ],
+                "sclera": [
+                  9.32,
+                  98.14,
+                  147.94
+                ],
+                "iris_excl_pupil": [
+                  3.85,
+                  45.27,
+                  75.08
+                ],
+                "pupil": [
+                  10.86,
+                  19.79,
+                  37.17
+                ]
+              }
+            },
+            "change_pct": {
+              "span_px": 0,
+              "area_px": 0,
+              "iris_px": -0.621,
+              "pupil_px": 0
+            }
+          },
+          "-1": {
+            "role": "front",
+            "G01": {
+              "span_px": 90,
+              "area_px": 2240,
+              "iris_px": 1138,
+              "pupil_px": 139,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  10,
+                  60.73,
+                  153
+                ],
+                "sclera": [
+                  7.21,
+                  129.46,
+                  155.72
+                ],
+                "iris_excl_pupil": [
+                  15.47,
+                  50.69,
+                  78.45
+                ],
+                "pupil": [
+                  13.04,
+                  25.06,
+                  104.23
+                ]
+              }
+            },
+            "H01": {
+              "span_px": 90,
+              "area_px": 2236,
+              "iris_px": 1131,
+              "pupil_px": 139,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  16.41,
+                  65.58,
+                  154.72
+                ],
+                "sclera": [
+                  21.73,
+                  137.21,
+                  155.79
+                ],
+                "iris_excl_pupil": [
+                  14.02,
+                  50.19,
+                  79
+                ],
+                "pupil": [
+                  13.05,
+                  25.06,
+                  103.33
+                ]
+              }
+            },
+            "change_pct": {
+              "span_px": 0,
+              "area_px": -0.179,
+              "iris_px": -0.615,
+              "pupil_px": 0
+            }
+          }
+        }
+      },
+      "three-quarter-left": {
+        "settings": {
+          "location": [
+            -2.1213202476501465,
+            -2.226320266723633,
+            1.5240000486373901
+          ],
+          "rotation_euler": [
+            1.5707963705062866,
+            0,
+            -0.7853981852531433
+          ],
+          "ortho_scale": 0.5600000023841858,
+          "camera": "02 Face L",
+          "size": [
+            1920,
+            1080
+          ],
+          "samples": 24
+        },
+        "png_G01": {
+          "dir": "guworld-fangyuan-proportion-review/G01_FROZEN_WINDOW_MATERIAL_BUST",
+          "file": "01-open-three-quarter-left.png",
+          "sha256": "c326237eb3256a101b7fa6429d5260408616c3c2486215aa22ed238a79f1c6ca"
+        },
+        "png_H01": {
+          "dir": "guworld-fangyuan-profile-review/H01_FROZEN_WINDOW_MATERIAL_BUST",
+          "file": "01-open-three-quarter-left.png",
+          "sha256": "9f0cbfd8b98778f0dd02e6a05fc1b80fc7b7af683881241ba3f743aa53dc2d6f"
+        },
+        "eyes": {
+          "1": {
+            "role": "far",
+            "G01": {
+              "span_px": 50,
+              "area_px": 1233,
+              "iris_px": 771,
+              "pupil_px": 96,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  8.91,
+                  51.69,
+                  146.96
+                ],
+                "sclera": [
+                  43.01,
+                  125.57,
+                  148.92
+                ],
+                "iris_excl_pupil": [
+                  16.42,
+                  45.48,
+                  88.72
+                ],
+                "pupil": [
+                  5,
+                  9.04,
+                  44.27
+                ]
+              }
+            },
+            "H01": {
+              "span_px": 50,
+              "area_px": 1216,
+              "iris_px": 762,
+              "pupil_px": 96,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  8.17,
+                  50.9,
+                  147.02
+                ],
+                "sclera": [
+                  50.18,
+                  125.11,
+                  148.93
+                ],
+                "iris_excl_pupil": [
+                  12.47,
+                  45.02,
+                  87.87
+                ],
+                "pupil": [
+                  5,
+                  8.89,
+                  44.32
+                ]
+              }
+            },
+            "change_pct": {
+              "span_px": 0,
+              "area_px": -1.379,
+              "iris_px": -1.167,
+              "pupil_px": 0
+            }
+          },
+          "-1": {
+            "role": "near",
+            "G01": {
+              "span_px": 58,
+              "area_px": 1408,
+              "iris_px": 817,
+              "pupil_px": 100,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  13.7,
+                  66.19,
+                  174.71
+                ],
+                "sclera": [
+                  68.07,
+                  147,
+                  181.32
+                ],
+                "iris_excl_pupil": [
+                  16.05,
+                  49.83,
+                  148.43
+                ],
+                "pupil": [
+                  10.07,
+                  14.5,
+                  87.65
+                ]
+              }
+            },
+            "H01": {
+              "span_px": 71,
+              "area_px": 1669,
+              "iris_px": 814,
+              "pupil_px": 100,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  14.28,
+                  96,
+                  177.03
+                ],
+                "sclera": [
+                  59.66,
+                  145.93,
+                  184.64
+                ],
+                "iris_excl_pupil": [
+                  14.34,
+                  49.51,
+                  149.76
+                ],
+                "pupil": [
+                  10,
+                  14.5,
+                  87.65
+                ]
+              }
+            },
+            "change_pct": {
+              "span_px": 22.414,
+              "area_px": 18.537,
+              "iris_px": -0.367,
+              "pupil_px": 0
+            }
+          }
+        }
+      },
+      "three-quarter-right": {
+        "settings": {
+          "location": [
+            2.1213202476501465,
+            -2.226320266723633,
+            1.5240000486373901
+          ],
+          "rotation_euler": [
+            1.5707963705062866,
+            0,
+            0.7853981852531433
+          ],
+          "ortho_scale": 0.5600000023841858,
+          "camera": "03 Face R",
+          "size": [
+            1920,
+            1080
+          ],
+          "samples": 24
+        },
+        "png_G01": {
+          "dir": "guworld-fangyuan-proportion-review/G01_FROZEN_WINDOW_MATERIAL_BUST",
+          "file": "01-open-three-quarter-right.png",
+          "sha256": "2b190097c2bfee37be939630a5c187b2fbfb9d7135ea226a9b057d7a470b2c92"
+        },
+        "png_H01": {
+          "dir": "guworld-fangyuan-profile-review/H01_FROZEN_WINDOW_MATERIAL_BUST",
+          "file": "01-open-three-quarter-right.png",
+          "sha256": "fcb2b881d99e4f8230df3cc608502df8b33df0b7143411603d280a8907a6d226"
+        },
+        "eyes": {
+          "1": {
+            "role": "near",
+            "G01": {
+              "span_px": 58,
+              "area_px": 1405,
+              "iris_px": 798,
+              "pupil_px": 100,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  12.28,
+                  62.27,
+                  135.57
+                ],
+                "sclera": [
+                  46.06,
+                  111.43,
+                  140.19
+                ],
+                "iris_excl_pupil": [
+                  6.82,
+                  51.84,
+                  91.25
+                ],
+                "pupil": [
+                  22.61,
+                  36.18,
+                  46.8
+                ]
+              }
+            },
+            "H01": {
+              "span_px": 71,
+              "area_px": 1666,
+              "iris_px": 796,
+              "pupil_px": 100,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  13.53,
+                  57.27,
+                  133.73
+                ],
+                "sclera": [
+                  21.28,
+                  89.1,
+                  137.5
+                ],
+                "iris_excl_pupil": [
+                  5.64,
+                  51.85,
+                  90.85
+                ],
+                "pupil": [
+                  21.99,
+                  36.18,
+                  48.07
+                ]
+              }
+            },
+            "change_pct": {
+              "span_px": 22.414,
+              "area_px": 18.577,
+              "iris_px": -0.251,
+              "pupil_px": 0
+            }
+          },
+          "-1": {
+            "role": "far",
+            "G01": {
+              "span_px": 50,
+              "area_px": 1232,
+              "iris_px": 775,
+              "pupil_px": 97,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  22.07,
+                  63.01,
+                  145.25
+                ],
+                "sclera": [
+                  42.78,
+                  133.28,
+                  149.34
+                ],
+                "iris_excl_pupil": [
+                  31.17,
+                  55.56,
+                  95.35
+                ],
+                "pupil": [
+                  16.24,
+                  28.28,
+                  85.97
+                ]
+              }
+            },
+            "H01": {
+              "span_px": 50,
+              "area_px": 1217,
+              "iris_px": 765,
+              "pupil_px": 97,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  23.55,
+                  64.13,
+                  147.5
+                ],
+                "sclera": [
+                  88.35,
+                  134.96,
+                  149.68
+                ],
+                "iris_excl_pupil": [
+                  29.39,
+                  55.73,
+                  94.59
+                ],
+                "pupil": [
+                  16.07,
+                  28.28,
+                  86.54
+                ]
+              }
+            },
+            "change_pct": {
+              "span_px": 0,
+              "area_px": -1.218,
+              "iris_px": -1.29,
+              "pupil_px": 0
+            }
+          }
+        }
+      },
+      "deep-left": {
+        "settings": {
+          "location": [
+            -2.598076105117798,
+            -1.6050000190734863,
+            1.5240000486373901
+          ],
+          "rotation_euler": [
+            1.5707963705062866,
+            0,
+            -1.0471975803375244
+          ],
+          "ortho_scale": 0.5600000023841858,
+          "camera": "QA deep-left matching camera",
+          "size": [
+            1920,
+            1080
+          ],
+          "samples": 24
+        },
+        "png_G01": {
+          "dir": "guworld-fangyuan-profile-review/G01_FINAL_DEEP_MATERIAL_BUST",
+          "file": "01-open-deep-left.png",
+          "sha256": "d33bd41289008815abae8673f1dabb674bbf3bd7ba01e2c5985c7fbdb34e6212"
+        },
+        "png_H01": {
+          "dir": "guworld-fangyuan-profile-review/H01_FROZEN_WINDOW_MATERIAL_BUST",
+          "file": "01-open-deep-left.png",
+          "sha256": "fd8677f1d8edd2030e29cbd290d3df75900907d114f4f848b8f952c8acb95c48"
+        },
+        "eyes": {
+          "1": {
+            "role": "far",
+            "G01": {
+              "span_px": 20,
+              "area_px": 514,
+              "iris_px": 440,
+              "pupil_px": 65,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  8.26,
+                  43.69,
+                  108.02
+                ],
+                "sclera": [
+                  24.25,
+                  98.04,
+                  121.01
+                ],
+                "iris_excl_pupil": [
+                  22.7,
+                  43.69,
+                  77.09
+                ],
+                "pupil": [
+                  6,
+                  11.5,
+                  44.77
+                ]
+              }
+            },
+            "H01": {
+              "span_px": 20,
+              "area_px": 512,
+              "iris_px": 438,
+              "pupil_px": 65,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  8.4,
+                  43.76,
+                  109.25
+                ],
+                "sclera": [
+                  35.49,
+                  95.46,
+                  126.85
+                ],
+                "iris_excl_pupil": [
+                  21.76,
+                  43.76,
+                  76.45
+                ],
+                "pupil": [
+                  5.83,
+                  11.5,
+                  44.77
+                ]
+              }
+            },
+            "change_pct": {
+              "span_px": 0,
+              "area_px": -0.389,
+              "iris_px": -0.455,
+              "pupil_px": 0
+            }
+          },
+          "-1": {
+            "role": "near",
+            "G01": {
+              "span_px": 40,
+              "area_px": 937,
+              "iris_px": 569,
+              "pupil_px": 70,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  16.61,
+                  62.47,
+                  156.57
+                ],
+                "sclera": [
+                  93.45,
+                  150.82,
+                  161.19
+                ],
+                "iris_excl_pupil": [
+                  23.01,
+                  48.98,
+                  93.14
+                ],
+                "pupil": [
+                  11,
+                  19.64,
+                  121.08
+                ]
+              }
+            },
+            "H01": {
+              "span_px": 57,
+              "area_px": 1265,
+              "iris_px": 575,
+              "pupil_px": 70,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  19.06,
+                  108.57,
+                  164.64
+                ],
+                "sclera": [
+                  78.83,
+                  148.11,
+                  178.89
+                ],
+                "iris_excl_pupil": [
+                  16.56,
+                  48.76,
+                  93.18
+                ],
+                "pupil": [
+                  11,
+                  19.68,
+                  118.25
+                ]
+              }
+            },
+            "change_pct": {
+              "span_px": 42.5,
+              "area_px": 35.005,
+              "iris_px": 1.054,
+              "pupil_px": 0
+            }
+          }
+        }
+      },
+      "deep-right": {
+        "settings": {
+          "location": [
+            2.598076105117798,
+            -1.6050000190734863,
+            1.5240000486373901
+          ],
+          "rotation_euler": [
+            1.5707963705062866,
+            0,
+            1.0471975803375244
+          ],
+          "ortho_scale": 0.5600000023841858,
+          "camera": "QA deep-right matching camera",
+          "size": [
+            1920,
+            1080
+          ],
+          "samples": 24
+        },
+        "png_G01": {
+          "dir": "guworld-fangyuan-profile-review/G01_FINAL_DEEP_MATERIAL_BUST",
+          "file": "01-open-deep-right.png",
+          "sha256": "5140eee4b54aa145ac75abb9ad8ec39c7a245d02dcd0ae4852a1705cc3a89d96"
+        },
+        "png_H01": {
+          "dir": "guworld-fangyuan-profile-review/H01_FROZEN_WINDOW_MATERIAL_BUST",
+          "file": "01-open-deep-right.png",
+          "sha256": "3e3be09f73c71da136d0936910adeeb9efd6b9ce14ccbf3336e034c1d5e0e795"
+        },
+        "eyes": {
+          "1": {
+            "role": "near",
+            "G01": {
+              "span_px": 40,
+              "area_px": 937,
+              "iris_px": 552,
+              "pupil_px": 71,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  17.45,
+                  68.7,
+                  134.79
+                ],
+                "sclera": [
+                  67.96,
+                  112.9,
+                  136.07
+                ],
+                "iris_excl_pupil": [
+                  9.78,
+                  59.27,
+                  103.35
+                ],
+                "pupil": [
+                  25.46,
+                  39.07,
+                  52.07
+                ]
+              }
+            },
+            "H01": {
+              "span_px": 57,
+              "area_px": 1263,
+              "iris_px": 557,
+              "pupil_px": 71,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  14.86,
+                  63.34,
+                  131.77
+                ],
+                "sclera": [
+                  27.89,
+                  84.49,
+                  133.1
+                ],
+                "iris_excl_pupil": [
+                  5.64,
+                  58.74,
+                  103.17
+                ],
+                "pupil": [
+                  25.46,
+                  39.07,
+                  52.04
+                ]
+              }
+            },
+            "change_pct": {
+              "span_px": 42.5,
+              "area_px": 34.792,
+              "iris_px": 0.906,
+              "pupil_px": 0
+            }
+          },
+          "-1": {
+            "role": "far",
+            "G01": {
+              "span_px": 20,
+              "area_px": 512,
+              "iris_px": 451,
+              "pupil_px": 65,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  24,
+                  61.52,
+                  134.86
+                ],
+                "sclera": [
+                  31.43,
+                  114.86,
+                  135.28
+                ],
+                "iris_excl_pupil": [
+                  36.59,
+                  62.05,
+                  135.37
+                ],
+                "pupil": [
+                  18,
+                  28,
+                  44.07
+                ]
+              }
+            },
+            "H01": {
+              "span_px": 20,
+              "area_px": 510,
+              "iris_px": 449,
+              "pupil_px": 65,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  25.03,
+                  61.8,
+                  141.04
+                ],
+                "sclera": [
+                  52.21,
+                  122.21,
+                  145.5
+                ],
+                "iris_excl_pupil": [
+                  37.16,
+                  62.2,
+                  135.94
+                ],
+                "pupil": [
+                  18,
+                  27.92,
+                  44.07
+                ]
+              }
+            },
+            "change_pct": {
+              "span_px": 0,
+              "area_px": -0.391,
+              "iris_px": -0.443,
+              "pupil_px": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "cropcompare": {
+    "source": "FangYuan_Head_H01.blend",
+    "sha256": "0834cef4e3bd7480b7a70bcd4c5e4c1e8badc81f3c60232040a3c147307ae22f",
+    "baseline": "657e5ccf65d5e4bdf10cf649f9bfadc3c674566610f2f16ca14de3592c5b8bb1",
+    "scope": "Frozen saved material Blender Cycles 4.3.2, 1920 x 1080, 24 spp, window. Exact matching camera transforms and source digests. Pixel counts describe first-hit masks sampled at native pixel centers before corneal optics, not a segmentation of the beauty photographs. Display luma measured from unchanged 8-bit PNGs in these masks. The temporal margin can reach the silhouette at deep yaw.",
+    "grid_receipts": {
+      "G01": {
+        "grid_sha256": "b5b3fce12848f8a4fda114f0b7a34b3dbbc2defb7b0e926e4694f6d39341f2fd",
+        "arrays_sha256": "fe790a4e2fa87e0a7906828ddaf70ed555f0b5876ca375ac9f2a951d6495431c"
+      },
+      "H01": {
+        "grid_sha256": "4f2cf28fd40d66a41bed8941561c634c46fc5d36d4b8b71693084ad2f371f089",
+        "arrays_sha256": "27ef42370d9192031788b47ca30c9a1955536f7936764304eabff958a8d9dd65"
+      }
+    },
+    "views": {
+      "deep-left": {
+        "settings": {
+          "location": [
+            -2.598076105117798,
+            -1.6240949630737305,
+            1.5420000553131104
+          ],
+          "rotation_euler": [
+            1.5707963705062866,
+            0,
+            -1.0471975803375244
+          ],
+          "ortho_scale": 0.15000000596046448,
+          "camera": "QA deep-left matching camera",
+          "size": [
+            1920,
+            1080
+          ],
+          "samples": 24
+        },
+        "png_G01": {
+          "dir": "guworld-fangyuan-profile-review/G01_FINAL_DEEP_MATERIAL_EYE_CROP",
+          "file": "01-open-deep-left.png",
+          "sha256": "f5f5a86951b423a115952657c513620799a7bbd6a853e2a332e0a1eb7876d9a4"
+        },
+        "png_H01": {
+          "dir": "guworld-fangyuan-profile-review/H01_FROZEN_DEEP_MATERIAL_EYE_CROP",
+          "file": "01-open-deep-left.png",
+          "sha256": "c44513deb3d1de0ae09f747c80cb864fe70217af603f0839c40d941ea26c09da"
+        },
+        "eyes": {
+          "1": {
+            "role": "far",
+            "G01": {
+              "span_px": 73,
+              "area_px": 7194,
+              "iris_px": 6116,
+              "pupil_px": 929,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  7.78,
+                  41.69,
+                  115.88
+                ],
+                "sclera": [
+                  19.49,
+                  106.17,
+                  126.57
+                ],
+                "iris_excl_pupil": [
+                  21.3,
+                  41.55,
+                  58.76
+                ],
+                "pupil": [
+                  6,
+                  8.07,
+                  47.8
+                ]
+              }
+            },
+            "H01": {
+              "span_px": 73,
+              "area_px": 7130,
+              "iris_px": 6077,
+              "pupil_px": 929,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  7.21,
+                  41.76,
+                  114.93
+                ],
+                "sclera": [
+                  23.11,
+                  105.63,
+                  127.57
+                ],
+                "iris_excl_pupil": [
+                  18.7,
+                  41.55,
+                  59.89
+                ],
+                "pupil": [
+                  6,
+                  8.07,
+                  47.8
+                ]
+              }
+            },
+            "change_pct": {
+              "span_px": 0,
+              "area_px": -0.89,
+              "iris_px": -0.638,
+              "pupil_px": 0
+            }
+          },
+          "-1": {
+            "role": "near",
+            "G01": {
+              "span_px": 152,
+              "area_px": 13190,
+              "iris_px": 7976,
+              "pupil_px": 1004,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  13.63,
+                  58.97,
+                  156.72
+                ],
+                "sclera": [
+                  96.94,
+                  149.93,
+                  160
+                ],
+                "iris_excl_pupil": [
+                  17.63,
+                  47.55,
+                  78.85
+                ],
+                "pupil": [
+                  11.28,
+                  15.43,
+                  149.79
+                ]
+              }
+            },
+            "H01": {
+              "span_px": 213,
+              "area_px": 17663,
+              "iris_px": 7999,
+              "pupil_px": 1004,
+              "occluded_by_hair_px": 0,
+              "display_luma_05_50_95": {
+                "visible_inner": [
+                  14.42,
+                  108.5,
+                  161.78
+                ],
+                "sclera": [
+                  76.8,
+                  147.93,
+                  182
+                ],
+                "iris_excl_pupil": [
+                  11.1,
+                  46.98,
+                  79.12
+                ],
+                "pupil": [
+                  11.28,
+                  15.43,
+                  149.74
+                ]
+              }
+            },
+            "change_pct": {
+              "span_px": 40.132,
+              "area_px": 33.912,
+              "iris_px": 0.288,
+              "pupil_px": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "receipts_sha256": {
+    "G01-profile.json": "fd2df7b838a017b85ca79e801328b8ba5015c933598fc85179bbc56a1e7bdfa8",
+    "H01-profile.json": "76f3a936ff636024066a8f8e5b69d864069f48f02866e564fd9df2c8339be4cd",
+    "G01-flatcompare.json": "0d3bf51565151fef1c0359c11d3c2c6a5c46e97422f5f4a542804a500abe6730",
+    "H01-flatcompare.json": "95d5fa812a66197ef5b85a1878bec0742533065d70ef8194755d0e2cbbafe79a",
+    "G01_67-pairs.json": "479917336cb6b5d45fc8517636fab0a9e8c7139c97ab354e8099fd2263c7a4f1",
+    "G01_67-pixelgrid.json": "dc448cc15f529e1ca86c7dd13e82528fd3923dd0aa457e8f63dc6e599049363b",
+    "H01_67-pairs.json": "e717d3db0c6a68da3edaa9228fb18f0876b081bdd26e5b587a0e334032352b7f",
+    "H01_67-pixelgrid.json": "b7a356f5a154ccb38d5cbecf548a1fe170f77eb9010c36dcd2dfff6c52371588",
+    "H01-keycheck.json": "a2ef28925602fa4af91493ce1ff9243740cc0efb816b65448bd139dcce160094",
+    "H01-hbalance.json": "3ff26354581ad0e61f54872daec3aeffd940e5e09ea8bc8048fdb4af8ef6e3b6",
+    "H01-canthus.json": "a2e1725c154362398ee0f84c625cd11a0149190c888ac52ee50f0342d6417ac1",
+    "H01-brow.json": "783baca4c5e3b39f283f56ba5f61751e6bb95acbc38c84da93ffb78c245779af",
+    "G01-cap.json": "ae87d032c81e9074a0ecebff5d4eb7dc4051b0b2e0899281f74811f150a3bc14",
+    "H01-cap.json": "d58995e9bb982dfc3461314a74d65498c0252c4e1e206aaec7932814fd34e67c",
+    "G01-locks.json": "3d20baa03a84462214b2c743f295ac91463543699cd10698fff4812c024e4abc",
+    "H01-locks.json": "bb0cba3a38e99bafc72a294a2d6f30a4c9504bb71170a76fc8747c25dd17e172",
+    "G01-hair.json": "41c9711a330df97156b084bfb6328764c0a621373fc37d5c0d28359ce87c4799",
+    "H01-hair.json": "2f01c13b1bdd7e2cb4d0068967d3d00b9609be1ad0d52a30f143d04fc40962a3",
+    "H01-closure.json": "53ff60fccae743d631451da763d42ba5c7bd20be4be53a83c97f10eee54c97b9",
+    "G01-deepstress.json": "5a461023961ca76db778746198b57f6ac23ca1956ec7b43c585ff495630f13ed",
+    "H01-deepstress.json": "1898aa023627904d77118e8b9235adbd8bc853025a4d27ec0edca840fd76cedf",
+    "H01-fit.json": "7c89e62691c3edf9237fb0034478c5db25aeca7c82a9672a3eff8c5a52603fb5",
+    "G01-outeredge.json": "d2f126a0d109290d4c9080e739d01ee303ead1a87a72c80d030ec9df3a3ce2a4",
+    "H01-outeredge.json": "0b6eb772b466ca0d796f2c1a89fe2f5d89f77324f002d4beba9b6df954fb45fd",
+    "H01-fullcompare.json": "93cc4bbd2823c53b470b5d261cdf731c516d9b905a24ce9a10933eec8b1e63ff",
+    "H01-cropcompare.json": "4167207515eaf1709c0446df21f3f1fa0513f27e0642704af7607acfe407c385"
+  },
+  "stage": "DCC_SIDE_PROFILE_WORKING_CHECKPOINT",
+  "dispatch": {
+    "model": "gpt-6.3-astra",
+    "reasoning_effort": "persistent",
+    "native_subagents": 2,
+    "backend_readback": "UNVERIFIED"
+  },
+  "checkpoint_zip_sha256": "40c8cab09ecddf87d2df1c4426147e61bba0ba93cb6f400d380f44fbc126ad47",
+  "chat_delivery": {
+    "samples": 24,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "comparison": [
+      "whole head -60",
+      "close eye -60",
+      "whole head +60"
+    ],
+    "matching_pixels": true,
+    "render_path_metadata_removed": true
+  }
+}

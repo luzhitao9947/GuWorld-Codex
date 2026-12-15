@@ -87,5 +87,10 @@
     "Dark outer canthus and one mouth-corner angular shading remain; face look not user-approved",
     "Actual blended driver remains unbound, slit remnants oblique",
     "No runtime import, Windows, or artistic signoff"
-  ]
+  ],
+  "appearance_feedback": {
+    "state": "FRONTAL_DIRECTION_BETTER_SIDE_NOT_ACCEPTED",
+    "date": "2026-12-15",
+    "next": "ArtQA/sculpt-intake/fangyuan-profile-H01.json"
+  }
 }
