@@ -101,6 +101,13 @@
         "change": "沿用 H01 眼部，在 Blender 手雕后颌、颧颊与耳轮，并单独梳理两侧发片。",
         "retest": "28 组眼部投影不变；耳轮严格穿插 62→0，已发两个锁光机位，未改运行时。",
         "next": "核对耳垂下与下颌的转折、口侧颧颊和发冠硬缝，造型稳定再做表情与运行时。"
+      },
+      "dcc_upperbody_checkpoint": {
+        "status": "WIP_NOT_INTEGRATED",
+        "evidence": "ArtQA/sculpt-intake/fangyuan-upperbody-J01.json",
+        "change": "I01 面部暂定原样，手雕圆顺颈肩、锁骨、肩背与胸廓，独立梳开发束后颈接触。",
+        "retest": "28 组眼投影不变，后颈严格穿皮 4→0，三对实拍已发。局部未见新自穿，未测试动作用服装。",
+        "next": "在 J01 副本核对实际衣领与头发接触，再做转头/抬臂和可回退导出。"
       }
     },
     {
