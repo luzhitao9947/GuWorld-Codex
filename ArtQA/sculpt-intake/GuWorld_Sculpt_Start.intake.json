@@ -1,0 +1,87 @@
+{
+  "scope": "Base cage only. No art approval. No runtime export.",
+  "blender": "4.3.2",
+  "file": "GuWorld_Sculpt_Start.blend",
+  "sha256": "99fca770caa53253fc5384c0fd60504c136738a107945b9de5d4faf8c1b92246",
+  "base_sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+  "body": "00 | CC0 HM08 • 原始中性底模",
+  "vertices": 13380,
+  "faces": 13378,
+  "uv_layers": 1,
+  "modifiers": [],
+  "shape_keys": 0,
+  "height_scene_units": 1.66,
+  "units": "METRIC",
+  "unit_scale": 1.0,
+  "comparison": {
+    "status": "STOCK_OR_GLOBAL_TRANSFORM",
+    "max_relative_residual": 2.459576534489578e-08,
+    "tolerance": 2e-06,
+    "uv0_max_abs_delta": 2.9796600298226394e-08
+  },
+  "frame_coverage": {
+    "01 Face Front": {
+      "outside": 0,
+      "tested": 3979,
+      "ortho_scale": 0.355
+    },
+    "02 Face L": {
+      "outside": 0,
+      "tested": 3979,
+      "ortho_scale": 0.355
+    },
+    "03 Face R": {
+      "outside": 0,
+      "tested": 3979,
+      "ortho_scale": 0.355
+    },
+    "04 Profile L": {
+      "outside": 0,
+      "tested": 3979,
+      "ortho_scale": 0.355
+    },
+    "05 Profile R": {
+      "outside": 0,
+      "tested": 3979,
+      "ortho_scale": 0.355
+    },
+    "06 Body Front": {
+      "outside": 0,
+      "tested": 13380,
+      "ortho_scale": 1.985
+    },
+    "07 Body Side": {
+      "outside": 0,
+      "tested": 13380,
+      "ortho_scale": 1.985
+    },
+    "08 Body Back": {
+      "outside": 0,
+      "tested": 13380,
+      "ortho_scale": 1.985
+    }
+  },
+  "image_empties": [
+    {
+      "image": "Reference-Only.png",
+      "packed": true,
+      "sha256": "bd27e2e0df1046ef66e3591113e7417440475f9da30118dc313f561966926c7d",
+      "git_blob": "a6beae6d52a69969b21e735d677c6d23e975c09a",
+      "is_project_face": false
+    },
+    {
+      "image": "front.png",
+      "packed": true,
+      "sha256": "464b5f13e9b4c981c7f905bba91b04cba4e3d32199cdb74544941f43cde91bfb",
+      "git_blob": "a537ec026a6b684c1bd62479dd0614fb85b893db",
+      "is_project_face": false
+    },
+    {
+      "image": "古月方源.png",
+      "packed": true,
+      "sha256": "eb6ef2489d1cc46f311370e501804e1c49ce8c066ec9a306875154217c1788cc",
+      "git_blob": "a4202168eb94d28085d9be393802d29f0229324e",
+      "is_project_face": false
+    }
+  ]
+}
