@@ -1190,7 +1190,11 @@ export interface CameraBounds {
   ry: number;
   rz: number;
   /** A world-aligned passage (a cave mouth) the camera may also occupy, up to its ceiling in world units */
-  corridor: { cx: number; cz: number; hx: number; hz: number; ceiling: number };
+  corridor: {
+    cx: number; cz: number; hx: number; hz: number; ceiling: number;
+    /** Narrow entrance: world Z at the arch and safe world Y below its rock. */
+    entry?: { z: number; roof: number };
+  };
 }
 
 const SHAFT_VERT = /* glsl */ `
@@ -1446,7 +1450,9 @@ function buildSpiritSpringCave(mats: Mats, texLib: TextureLibrary, colliders: Bo
     // Walked around, and kept out of the camera's way
     colliders.push({ kind: 'box', cx: altar.x + sx * 4.4, cz: altar.z + mouthZ, hx: 1.7, hz: 1.8, rot: sx * 0.3 });
   }
-  grotto.add(rock(makeRockGeometry(2.9, 23, { facets: 12, bedding: 0.08 }), mats.rockCave, 0, 5.1, mouthZ, 2.15, 0.85, 1.35, 0, 0.4, 0));
+  // Both jambs and the roof stay seated: lift and thin just the bridging
+  // slab. The high side of the descending lane formerly had < 1.5 m below it.
+  grotto.add(rock(makeRockGeometry(2.9, 23, { facets: 12, bedding: 0.08 }), mats.rockCave, 0, 6.35, mouthZ, 2.15, 0.62, 1.35, 0, 0.4, 0));
   for (let i = 0; i < 6; i++) {
     // Broken scree at the foot of the cliff, clear of the path
     const sx = i % 2 === 0 ? -1 : 1;
@@ -1716,7 +1722,10 @@ function buildSpiritSpringCave(mats: Mats, texLib: TextureLibrary, colliders: Bo
       ry: shellRadii.y * 0.94,
       rz: shellRadii.z * 0.94,
       // The corridor is the passage between the arch's pillars and under its lintel
-      corridor: { cx: altar.x, cz: altar.z + mouthZ - 4, hx: 1.45, hz: 9, ceiling: ay + 2.55 },
+      corridor: {
+        cx: altar.x, cz: altar.z + mouthZ - 4, hx: 1.45, hz: 9, ceiling: ay + 2.55,
+        entry: { z: altar.z + mouthZ, roof: ay + 4.32 },
+      },
     },
     sunSpot: new THREE.Vector4(altar.x, altar.z, shaftRadius, 0),
   };

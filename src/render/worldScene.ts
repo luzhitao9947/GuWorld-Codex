@@ -1161,6 +1161,10 @@ export class WorldScene {
   }
 
   private clipCamera(pivot: THREE.Vector3, desired: THREE.Vector3, foreign = false, damped = false): THREE.Vector3 {
+    // Shape the requested arm before testing terrain and every existing
+    // collider. The lagging eye must not receive the same easing twice.
+    const entry = this.titleFocus ? undefined : this.arch?.cameraBounds.find(b => inSpringEntry(pivot, b));
+    if (entry && !damped) desired = fitSpringEntry(pivot, desired, entry);
     const out = desired.clone();
     // Do not apply the eight-sample floor to an already shortened school
     // ray. The deck, door, rails, lights and eaves are tested continuously.
@@ -1205,7 +1209,9 @@ export class WorldScene {
     const gEnd = heightAt(out.x, out.z) + 0.6;
     if (out.y < gEnd) out.y = gEnd;
     // Caverns: the camera stays on the inside of the walls while the player is within
-    for (const b of this.arch?.cameraBounds ?? []) out.copy(keepInsideVolume(pivot, out, b));
+    for (const b of this.arch?.cameraBounds ?? []) {
+      if (b !== entry) out.copy(keepInsideVolume(pivot, out, b));
+    }
     return this.titleFocus || foreign ? out : keepOutsideSchool(pivot, out);
   }
 }
@@ -1645,6 +1651,63 @@ function angleDelta(a: number, b: number): number {
 
 function lerpAngle(a: number, b: number, t: number): number {
   return a + angleDelta(a, b) * t;
+}
+
+/** Flare along the trail's 6 : 14 approach, not just the straight centre line. */
+function springFlare(dz: number): number {
+  return (6 / 14) * Math.min(12, Math.max(0, -dz - 2));
+}
+
+/** Only the descending lane leading under the spring arch. The extra length on the
+ * outer side lets a 12.5 m reverse boom start descending before it meets the lip. */
+function inSpringEntry(p: THREE.Vector3, b: CameraBounds): boolean {
+  const c = b.corridor, entry = c.entry;
+  return !!entry && Math.abs(p.x - c.cx) < 3.6 + springFlare(p.z - entry.z) && p.z > entry.z - 18 && p.z < entry.z + 7.4;
+}
+
+/** Frame the opening, rather than shrinking to the pivot as soon as the pivot
+ * crosses the flat ceiling of the old box. All lengths below are in metres. */
+function fitSpringEntry(p: THREE.Vector3, target: THREE.Vector3, b: CameraBounds): THREE.Vector3 {
+  const c = b.corridor, entry = c.entry!, z = p.z - entry.z;
+  const { smoothstep, lerp, clamp } = THREE.MathUtils;
+  const zone = smoothstep(z, -18, -11) * (1 - smoothstep(Math.abs(p.x - c.cx) - springFlare(z), 2.2, 3.6));
+  const v = target.clone().sub(p);
+  const run = Math.max(1e-5, Math.hypot(v.x, v.z));
+  const bearing = v.z / run;
+
+  // Behind the approaching player, ease to the short pool view. Looking
+  // back out, unfold into the chamber instead. Leave the orbit inputs alone.
+  const outer = 2.4 + 2.25 * (1 - smoothstep(z, -0.4, 5)) + 0.86 * Math.max(0, -4 - z);
+  const inner = Math.max(4.45, -5.6 - z) + 8.25 * smoothstep(z, -4.5, 6.4);
+  const reach = lerp(outer, inner, smoothstep(bearing, -0.55, 0.55));
+  const eye = v.multiplyScalar(Math.min(1, reach / Math.max(1e-5, v.length()))).add(p);
+
+  // The pillars pinch between z = 21.9 and 25. Widen only when *both*
+  // ends of the boom are clear. Keep the near plane off the inner side walls.
+  const gap = Math.max(0, entry.z - 2.1 - Math.max(p.z, eye.z), Math.min(p.z, eye.z) - entry.z - 1);
+  const half = c.hx - 0.09 + 0.31 * gap + 1.38 * Math.max(0, gap - 2.35);
+  eye.x = clamp(eye.x, c.cx - half, c.cx + half);
+  const passage = zone * (1 - smoothstep(z, 4.6, 6.4));
+  if (passage < 1) eye.lerp(keepInsideVolume(p, target, b), 1 - passage);
+  const flank = 3.85 + Math.max(0, entry.z - 4 - Math.max(p.z, eye.z)) + 0.5 * Math.max(0, eye.z - entry.z - 5.6);
+  eye.x = lerp(eye.x, clamp(eye.x, c.cx - flank, c.cx + flank), zone);
+
+  // A steep pitch must not move the eye onto the actor's topknot.
+  if (Math.abs(eye.z - p.z) < 1.85 * Math.abs(bearing)) {
+    eye.z = lerp(eye.z, p.z + 1.85 * bearing, zone);
+  }
+  const lift = 1 - smoothstep(Math.hypot(eye.x - p.x, eye.z - p.z), 0.35, 1.95);
+
+  // The shell's cut edge dips below the lintel behind the passage. An
+  // eye past the dip may climb only as far as the ray through it allows.
+  const lip = entry.z + 5.5;
+  const slope = Math.min(0.32, Math.max(0, entry.roof - 0.9 - p.y) / Math.max(0.1, lip - p.z));
+  const roof = entry.roof + 0.85 * Math.max(0, entry.z - 5 - Math.max(p.z, eye.z))
+    - 0.9 * smoothstep(eye.z, lip - 2.5, lip)
+    + slope * Math.max(0, eye.z - lip) * (1 - smoothstep(Math.abs(eye.x - c.cx), 2.6, 5.6));
+  const height = Math.min(Math.max(eye.y, p.y + lift * 1.32), Math.max(p.y + 0.32, roof));
+  eye.y = lerp(eye.y, height, zone);
+  return eye;
 }
 
 /**
