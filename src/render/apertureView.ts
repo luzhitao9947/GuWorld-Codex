@@ -12,6 +12,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { ESSENCE_COLORS, maxEssence, type ApertureState } from '../engine/aperture';
 import type { GuInstance } from '../engine/guSystem';
 import { animateGuModel, buildGuModel } from './guModels';
+import { ApertureGuDisplay } from './apertureGuDisplay';
 
 const MEMBRANE_VERT = /* glsl */ `
 varying vec3 vNormalW;
@@ -107,8 +108,7 @@ export class ApertureRenderer {
   private readonly seaUniforms: Record<string, THREE.IUniform>;
   private readonly seaBody: THREE.Mesh;
   private readonly seaBodyMat: THREE.MeshStandardMaterial;
-  private readonly guGroup = new THREE.Group();
-  private readonly guMeshes = new Map<string, { model: THREE.Group; phase: number; vital: boolean }>();
+  private readonly guDisplay = new ApertureGuDisplay();
   private time = 0;
   private washPulse = 0;
   private active = false;
@@ -195,7 +195,7 @@ export class ApertureRenderer {
       }),
     );
     this.scene.add(this.seaMesh);
-    this.scene.add(this.guGroup);
+    this.scene.add(this.guDisplay.group);
   }
 
   setActive(on: boolean): void {
@@ -244,32 +244,9 @@ export class ApertureRenderer {
     this.membraneUniforms.uWallPct.value = ap.wallProgress / 100;
     this.membraneUniforms.uTint.value.setHex(ap.rank >= 2 ? 0xf2b8a8 : ap.subStage === 'peak' ? 0xc2f2ff : 0x92e4cc);
 
-    const ids = new Set<string>();
-    guList.forEach((inst, idx) => {
-      ids.add(inst.instanceId);
-      if (!this.guMeshes.has(inst.instanceId)) {
-        const model = buildGuModel(inst.definitionId);
-        model.scale.setScalar(inst.isVital ? 0.58 : 0.44);
-        this.guGroup.add(model);
-        this.guMeshes.set(inst.instanceId, { model, phase: idx * 1.7, vital: inst.isVital });
-      }
-      const entry = this.guMeshes.get(inst.instanceId)!;
-      entry.vital = inst.isVital;
-      const a = this.time * (inst.isVital ? 0.65 : 0.95) + entry.phase;
-      const orbitR = inst.isVital ? 0.42 : 1.08;
-      const baseH = Math.max(seaY + 0.48, 0.25) + (inst.isVital ? 0.36 : Math.sin(a * 1.6) * 0.2);
-      entry.model.position.set(Math.cos(a) * orbitR, baseH, Math.sin(a) * orbitR);
-      animateGuModel(entry.model, this.time + entry.phase);
-    });
-    for (const [id, entry] of this.guMeshes.entries()) {
-      if (!ids.has(id)) {
-        this.guGroup.remove(entry.model);
-        this.guMeshes.delete(id);
-      }
-    }
-
     this.camera.position.x = Math.sin(this.time * 0.22) * 0.48;
     this.camera.lookAt(0, -0.05, 0);
+    this.guDisplay.sync(guList, this.time, ap.awakened ? seaY : null, this.camera, this.washPulse);
     this.renderer.render(this.scene, this.camera);
   }
 }

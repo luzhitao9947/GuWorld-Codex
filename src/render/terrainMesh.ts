@@ -4,10 +4,12 @@
 // animated bamboo-canopy dappled sunlight shader that makes the mountain floor breathe with wind.
 
 import * as THREE from 'three';
+import { underSunMat } from './dryingYard';
 import { ACADEMY } from './academy';
 import { academyApronGLSL, academyGrassAt } from './academyYard';
 import { WORLD, fbm, LANDMARKS } from '../engine/terrain';
 import { bambooLitter, type TextureLibrary } from './textures';
+import { hunterGrowth, hunterSoil } from './hunterTrail';
 import { WORLD_BATCH_COUNT, type TerrainStripeResult, type WorldWorkerPool } from './workerPool';
 
 export interface TerrainRig {
@@ -64,6 +66,7 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
       const idx = iz * cols + ix;
       uvs[idx * 2] = ix / segX;
       uvs[idx * 2 + 1] = v;
+      hunterSoil(splats, idx * 4, positions[idx * 3], positions[idx * 3 + 2]);
       // Damp packed soil in the joints. Fade to the existing splat on the verge.
       const growth = academyGrassAt(positions[idx * 3], positions[idx * 3 + 2]);
       if (growth < 1) {
@@ -110,6 +113,7 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
     const ix = Math.round((x - WORLD.minX) / stepX);
     const iz = Math.round((z - WORLD.minZ) / stepZ);
     if (ix < 0 || iz < 0 || ix >= cols || iz >= rows) return 0;
+    if (underSunMat(x, z)) return 0;
     // The nearest sample is over a metre wide; also check the actual tuft centre.
     return Math.min(splats[(iz * cols + ix) * 4], academyGrassAt(x, z));
   };
@@ -342,7 +346,7 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
   return {
     group,
     terrain,
-    grassAt,
+    grassAt: (x, z) => Math.min(grassAt(x, z), hunterGrowth(x, z)),
     update: (dt: number, lampMix: number) => {
       uTime.value += dt;
       uApron.value.y = Number.isFinite(lampMix) ? THREE.MathUtils.clamp(lampMix, 0, 1) : 0;

@@ -20,6 +20,51 @@ interface TransientFx {
 
 /** How far the Moon Blade pitches its nose up as it flies (radians). */
 const MOON_TILT = 1.02;
+const SHOULDER_ARC = THREE.MathUtils.degToRad(35);
+const SHOULDER_COS = Math.cos(SHOULDER_ARC);
+
+/**
+ * Keep the two points of the moon apart at grazing views. Bank the optical
+ * lens about its own opening, never the projectile, light or wake. Use the
+ * camera *heading* (not a look-at to the moving centre) so a fixed side
+ * shot sees a stable arc as it passes. The 180° continuation on the far
+ * side uses the lens's two matching faces; no sign flip at broadside.
+ */
+function fitMoonProfile(lens: THREE.Mesh, flight: THREE.Group, edge: boolean): void {
+  const rest = lens.scale.clone();
+  const sideScale = edge ? 0.54 : 0.63;
+  const eye = new THREE.Vector3(), inverse = new THREE.Quaternion();
+  lens.onBeforeRender = (_renderer, _scene, camera) => {
+    const view = camera.matrixWorld.elements;
+    const heading = Math.atan2(view[8], view[10]) - flight.rotation.y + Math.PI / 2;
+    const axial = Math.cos(heading);
+    const endOn = THREE.MathUtils.smoothstep(Math.abs(axial), 0, SHOULDER_COS);
+    const side = Math.sin(heading) < 0 ? -1 : 1;
+    const bank = side * Math.PI * THREE.MathUtils.smoothstep(Math.acos(axial), SHOULDER_ARC, Math.PI - SHOULDER_ARC);
+    // Lift only steep views from ahead, where our arc would otherwise go edge on a second time.
+    const incline = 0.46 * THREE.MathUtils.smoothstep(view[9], 0.27, 0.87)
+      * THREE.MathUtils.smoothstep(-axial, 0, 0.58);
+    lens.rotation.set(bank, 0, incline, 'ZXY');
+    // During a steep free-look pan the ray at the edge of the frame can
+    // graze a face even when the camera axis clears it. Ease only that last
+    // grazing cone toward the actual ray; never steer a clear silhouette.
+    if (axial < SHOULDER_COS && lens.parent) {
+      eye.setFromMatrixPosition(camera.matrixWorld);
+      lens.parent.worldToLocal(eye).applyQuaternion(inverse.copy(lens.quaternion).invert()).normalize();
+      const deficit = 0.38 + 0.30 * THREE.MathUtils.smoothstep(view[9], 0.42, 0.90) - eye.y;
+      if (deficit > 0) {
+        const lift = Math.min(1.04, deficit * deficit / (deficit + 0.09));
+        eye.set(eye.z, 0, -eye.x);
+        const response = 1 - THREE.MathUtils.smoothstep(axial, 0.52, SHOULDER_COS);
+        if (eye.lengthSq() > 1e-8) lens.rotateOnAxis(eye.normalize(), lift * response);
+      }
+    }
+    // Let the stock shoulder profile stand. At broadside, keep both ranks within
+    // the footprint of the gameplay hit rather than painting a full-size shield.
+    lens.scale.copy(rest).multiplyScalar(sideScale + (1 - sideScale) * endOn ** 3);
+    lens.updateMatrixWorld();
+  };
+}
 
 /** Two lens-shaped faces meet at sharp rims and shared tips. The concave edge leads along +X. */
 function makeBladeGeometry(edge: boolean): THREE.BufferGeometry {
@@ -224,6 +269,8 @@ export class VfxRig {
     const core = new THREE.Mesh(geometry, this.bladeMaterial[style]);
     const halo = new THREE.Mesh(geometry, this.bladeMist[style]);
     halo.scale.set(1.12, 2, 1.10);
+    fitMoonProfile(core, g, edge);
+    fitMoonProfile(halo, g, edge);
     core.renderOrder = 2;
     // A small volume of spill light stays close to the blade.
     const bloom = new THREE.Sprite(

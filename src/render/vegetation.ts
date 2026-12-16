@@ -7,6 +7,7 @@
 //   - Moon-orchid flower clusters at wild foraging nodes
 
 import * as THREE from 'three';
+import { underSunMat } from './dryingYard';
 import { Rng } from '../engine/rng';
 import { academyGrassAt } from './academyYard';
 import { bambooDensity, heightAt } from '../engine/terrain';
@@ -21,6 +22,7 @@ import {
   type TextureLibrary,
 } from './textures';
 import type { GrassFieldAsset } from './grassField';
+import { hunterGrowth } from './hunterTrail';
 import { makeRockGeometry, makeRockMaterial } from './rock';
 import { WORLD_BATCH_COUNT, type FloraBatchResult, type WorldWorkerPool } from './workerPool';
 
@@ -472,9 +474,11 @@ export async function buildVegetation(
   for (let i = 0; i < gCount; i++) {
     const k = i * 11;
     if (academyGrassAt(grassData[k], grassData[k + 2]) < 0.72) continue;
+    if (underSunMat(grassData[k], grassData[k + 2])) continue;
     dummy.position.set(grassData[k], grassData[k + 1], grassData[k + 2]);
     dummy.scale.setScalar(grassData[k + 3]);
     dummy.rotation.set(0, grassData[k + 5], 0);
+    if (hunterGrowth(dummy.position.x, dummy.position.z) < 0.72) continue;
     dummy.updateMatrix();
     grassInst.setMatrixAt(placed, dummy.matrix);
     color.setHSL(grassData[k + 8], grassData[k + 9], grassData[k + 10]);
