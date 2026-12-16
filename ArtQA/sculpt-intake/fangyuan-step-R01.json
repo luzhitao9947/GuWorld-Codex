@@ -1,0 +1,64 @@
+{
+  "round": "R01",
+  "state": "Independently checked Blender-native barefoot step and robe study, not gameplay or art approval",
+  "source": {
+    "asset": "FangYuan_Rim_P01.blend",
+    "sha256": "212ffaaf54b555db3f49b537a5ead92b2b1682ae27b62148daeedc705f748e48",
+    "sourceObjects": 20
+  },
+  "candidate": {
+    "asset": "FangYuan_Step_R01.blend",
+    "sha256": "6ac994035c10254434448227ebbbd1d6690f2263cbeefb22fb9f83f26feca574",
+    "authoring": "Native Blender GUI, independently reopened in Blender 4.3.2. Seven deform bones; two leg IK chains; 3448 body vertices newly weighted. Existing source topology, shape keys, eyes/face, hair, L01 arm weights and action, and named LidSeal_M01 action preserved."
+  },
+  "movement": {
+    "frames": [
+      1,
+      41
+    ],
+    "fps": 24,
+    "previewForwardMillimeters": 112,
+    "seconds": 1.666667,
+    "previewRootSeparatedFromLimbAction": true,
+    "scope": "Slow, controlled weight transfer and two barefoot lifts with recovery; not a walk loop, coordinated arm swing or footwear check."
+  },
+  "verification": {
+    "nativeEvaluationTimes": 641,
+    "stepInFrames": 0.0625,
+    "sharedMeshAndControlHashTimes": 161,
+    "stanceWindows": 4,
+    "solePointsPerFoot": 115,
+    "maxStanceHeelForefootXYDriftMillimeters": 0.0000414,
+    "maxStanceSampledSoleXYDriftMillimeters": 0.0000685,
+    "minimumFloorResidualMillimeters": -0.000209,
+    "peakLiftMillimetersEachFoot": 22.0423,
+    "liftFrames": [
+      11,
+      31
+    ],
+    "shortTransitionXYAtHeightUnderPointOneMillimeters": 0.099,
+    "skinSkirtIntersections": 0,
+    "lowerBodySelfIntersections": 0,
+    "skirtSelfIntersections": 0,
+    "minimumSkinSkirtClearanceMillimeters": 0.839257,
+    "minimumClearanceFrame": 31.8125,
+    "maximumLocalRobePrincipalStretchRatio": 1.95167,
+    "minimumLocalizedRearKneeSkinRatio": 0.487,
+    "existingFrontSlitAndRearOpeningPreserved": true
+  },
+  "matchedRender": {
+    "method": "Cycles 20 spp; 1392×1616, yaw −75°, pitch 7°, f31; static-robe W15 vs bound-robe R01; same body pose, lighting and camera. 19 non-robe geometries identical at compared pose and four further independently compared key poses.",
+    "contactPairs": [
+      84,
+      0
+    ],
+    "previouslyIntersectingProjectedSampleRaysCoveredAfter": 3319,
+    "beforeOriginalPNG_SHA256": "a6965e77dbc4430e41db1a6142d31b7e9d724046aad163605064667b1ef08379",
+    "afterOriginalPNG_SHA256": "62bf5a2bf5015842de8575499abfbbd4abdef94690b923d1386cdb2a3832f415"
+  },
+  "limits": [
+    "Robe uses weights and localized corrections, not simulation; faceted corners and localized stretch remain.",
+    "Original source has no modeled boots or trousers; testing was barefoot.",
+    "No complete game gait, engine import, runtime character change, gameplay, Windows or target GPU regression. Art approval not granted."
+  ]
+}
