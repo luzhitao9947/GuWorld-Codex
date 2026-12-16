@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "stage": "W01-TM3",
+  "status": "NATIVE BLENDER WIP / NO GAME OR ART APPROVAL",
+  "scope": "Separate reversible eyelid, local masseter/jaw and left temple strand shapes hand-edited in Blender. Preserve face identity, primary hair, materials, rig, body and original native motions. No procedural reconstruction or game asset substitution.",
+  "exactStages": {
+    "u01": {
+      "filename": "FangYuan_Gaze_U01.blend",
+      "sha256": "d2262c69ac170dae58ae4af8d008a23c0901518e9c33c48d4e5db55bdfd342a2"
+    },
+    "eyeW4": {
+      "filename": "FangYuan_W01.blend",
+      "sha256": "fccf8bc589b695e70fd73c81932972ec13161380c6994934954416747533240c",
+      "bytes": 13786005
+    },
+    "jawArc": {
+      "filename": "FangYuan_W01_Arc.blend",
+      "sha256": "a9245a1a900c1fc3da81be84e2791cdfe554ba71f848be091fbb96a7a6ee8d92",
+      "bytes": 13790569
+    },
+    "tm3": {
+      "filename": "FangYuan_W01_Temple.blend",
+      "sha256": "a2dcd7236e9ff84b81bee04669d8ee2427862ee4f223dd7511726fed74a744bf",
+      "bytes": 13793371
+    }
+  },
+  "layers": {
+    "canthus": {
+      "key": "Canthus_W01",
+      "index": 18,
+      "originalBlinkCoupling": "1-value of original blink control",
+      "deltaSha256": "0b17e2451d9a13859b80c1f84b3b8103bf231c357cbbf05cbc714f54e469342d",
+      "touchedEyeRegionVertices": 666,
+      "trueSideCentralDarkPixelsPerRow": {
+        "thresholds": [
+          63,
+          78,
+          94
+        ],
+        "old": [
+          22.15,
+          22.85,
+          23.32
+        ],
+        "w4": [
+          22.12,
+          22.88,
+          23.32
+        ]
+      },
+      "impact": "Opens a little vertically; no evident darker central iris-width increase. Passive original eyebrow shrinkwrap ≤0.00830 mm; original eyebrow data unchanged."
+    },
+    "masseter": {
+      "key": "Masseter_W01",
+      "index": 19,
+      "relativeTo": "Basis",
+      "touchedSkinVertices": 70,
+      "maxDisplacementMm": 1.9,
+      "maxSliceWidthChangeMm": 0.87,
+      "earlobeDisplacementMm": 0,
+      "sampleNormalFoldDegrees": {
+        "old": [
+          35.43,
+          24.6,
+          20.84
+        ],
+        "new": [
+          28.14,
+          20.06,
+          13.12
+        ]
+      },
+      "impact": "Small softened ear/jaw transition, about 241 pixels (channel delta >16) in full 1160x1200 matched W4 vs Arc, not full face redesign."
+    },
+    "temple": {
+      "key": "Temple_W01",
+      "touchedExistingCurveControlPoints": 8,
+      "arcToTM3Only": "forelock curves",
+      "strand1LengthMm": [
+        123.5,
+        155.39
+      ],
+      "olderCrossingsWereSeparatedByMm": [
+        5.874,
+        0.977
+      ],
+      "rootContactAgainstHairBeforeAfter": [
+        191,
+        182
+      ],
+      "rootStrandOverlapBeforeAfter": [
+        224,
+        222
+      ],
+      "remaining": "One new +48° projected cross in dark background, original opposite near-side largely unchanged; root crossings are not all removed."
+    }
+  },
+  "qa": {
+    "authorQuarterFrameChecksEyeAndJaw": 365,
+    "authorNativePoseChecksTemple": 25,
+    "independentFramesPerStage": 60,
+    "preservedOtherObjectsPerFrame": 20,
+    "nativeAnimationsUnchanged": 6,
+    "materialsUnchanged": 21,
+    "packedImagesUnchanged": 8,
+    "closedF4AndF5SourceW4ArcSampleNativeAngles": 7,
+    "closedAreaSquareMmSameTrueProfile": [
+      0.0216877,
+      0.0261483
+    ],
+    "frontClosedAreaSquareMm": 0,
+    "authorOpticalOpenHalfGazeCasesCompared": 40,
+    "tipClearanceCaseCount": 11,
+    "tipBelowLowerLidMmAtLeast": 12.94,
+    "tipAboveUpperLipMmAtLeast": 10.83,
+    "nearestLateralToMouthCornerMmAtLeast": 37.13,
+    "verticalCollarGapMmAtLeast": 65.09,
+    "strictIntersectionsAgainstFourEyeAndSevenUpperClothingMeshes": 0,
+    "inheritedHairlineOverlap": 46
+  },
+  "imagePair": {
+    "renderer": "Native Cycles",
+    "dimensions": [
+      1160,
+      1200
+    ],
+    "samples": 12,
+    "seed": 5189,
+    "yawDegrees": -48,
+    "nativeFrame": 42,
+    "oldSha256": "0260d41fc0a44d8186e392f6bb6bd8ed98d39138cbe8cc8a2d26574fec844b39",
+    "tm3Sha256": "a0a4f7d426049e7f861606bfd4521f771d585dac6f1a8a1bc774e0541102ca1c",
+    "visual": "Former overlapping dark temple arcs separate from eyebrow tail, with approximately 23–28 px slice of exposed skin around y493/495 on this picture. Unchanged camera, exposure, light, native body pose and seed. Do not extrapolate one picture to solved eye proportions."
+  },
+  "next": "The user’s side-eye proportions and unnatural hairline/rigid collar are not final. True-profile iris projected dark horizontal width remained nearly unchanged. A revised aperture is not compatible with V01's SHA-locked static eye calibration without distinct comparison and re-calibration.",
+  "notRun": [
+    "Game import or gameplay, NPC/player swapped",
+    "Windows or target GPU",
+    "Final art approval",
+    "Any user saves"
+  ],
+  "independent": {
+    "geometrySourceStages": 4,
+    "sourcePosesPerStage": 60,
+    "originalImagesCompared": 18,
+    "bilateralViewingSamples": 160,
+    "earviewArcToTm3RowsMm": {
+      "minus90": [
+        1.21,
+        8.64
+      ],
+      "minus48NearEye": [
+        11.75,
+        19.42
+      ],
+      "plus90": [
+        3.06,
+        3.06
+      ],
+      "plus48NearEye": [
+        11.9,
+        11.9
+      ]
+    },
+    "closedDescription": "f4/f5 frontal and oblique no aperture; true-side inherited micro-slits sample-by-sample unchanged.",
+    "reportSha256": "90c49b502f838f74d7fe39b5c0a216540eda8461476bfcf4d5ceb48bdfba5250",
+    "summaryZhSha256": "ce81d81ea54adaaeb078b5bc2ef88d23e77dcf7e049b91c080b75ae966cdce87"
+  }
+}
