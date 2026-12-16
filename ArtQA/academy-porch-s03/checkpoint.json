@@ -1,0 +1,556 @@
+{
+  "artApproved": false,
+  "build": {
+    "v13": {
+      "artGateUnitTests": 6,
+      "distFileCount": 92,
+      "gameSha256": "f4e6deb824e6c23977dcaa331a8d7fe0027d7838925b79b293fa93c7082197de",
+      "indexSha256": "1f07b73931433e799f1656b29686cb856ad98cadf7f9fcbfd60d28698db4f2bb",
+      "manifestSha256": "6279cb639f56e0f2d3521a5aa64958c8381dd937865c3aa9d776b1aa73eb0b24",
+      "vitest": 106
+    },
+    "v13b": {
+      "artGateUnitTests": 6,
+      "distFileCount": 92,
+      "gameSha256": "f99ec579cd1e94607f19d57b9a7c1667af205d3e7e15ef83b6b59c319ac2b46a",
+      "indexSha256": "02f67f53a2921c2fbfad4ac8ac85ac3966a61221a6acb45f1c89a06503a6f2a3",
+      "manifestSha256": "ea55e2138adf1cf935614c8fffe18fcee822f7b67d74d21e0d05837cc2c81eb8",
+      "vitest": 108
+    },
+    "v2d": {
+      "artGateUnitTests": 6,
+      "distFileCount": 92,
+      "gameSha256": "769cfed024a7b54f103bf5cd167249adf9ff1bb4547a8d14d51fda6e73b5076c",
+      "indexSha256": "4dc2e97c0062310066f3e32c44e9ecf94eb0389e09d2dc242368aced74dcb90a",
+      "manifestSha256": "d4a2a9dca0f73069d69e768f3721c54fe6176a9ce70f154186ce61cf965e17db",
+      "vitest": 100
+    },
+    "warning": "Large chunks; no hardware or frame-rate claim."
+  },
+  "evidence": {
+    "centralDescent": {
+      "scope": "V13 descent #14: old and new leg code both reproduce the same 402 L-boot/pad pairs when fed the same measured route. Older V2d live had a different incoming phase and neither solver hits on that stream.",
+      "sensitivity": {
+        "overlapRangeMm": [
+          27.95,
+          29.44
+        ],
+        "posesPerSolver": 3482,
+        "scope": "Selected control timings, identical input per comparison. V2d vs V13b leg output only, not a frame-rate or incidence estimate.",
+        "sha256": "d0ccb9256aa32b471910b92df565bf6d676cccdfc3d3121b289cf8a90cec0be4",
+        "terminalContactsPerSolver": 8,
+        "variants": 31
+      },
+      "sha256": "55f3f2926e287beb7f4d49a9bccbd628f829d74ed69f176d972cbfa13ba7c001",
+      "v13LeftMinMetres": -0.02813622184180164
+    },
+    "cpu": {
+      "activeDodgeGridV13bSha256": "cdf8e8d8a5c46b9082f7d7bcf53448b33403da28aeb933bf116464954965278e",
+      "cameraV13bSha256": "41e783c1da54dbbd6580641fdef07048c277279b6e78830a6304c4e1a40da7fa",
+      "codecV13Sha256": "564b9fe28040906ec5422cd5f5f2163f381275cb9a12fe76d1724a18a3ce4c75",
+      "codecV13bSha256": "95eed84de8a0b25e81cfc6b94ddd901e95333239507b04230950bf167f7f302e",
+      "flankV13bSha256": "4ff7407988fbe9cdce4c4836a01f59b8ae73f01e6433b6e8abd5872cc72e83ec",
+      "legacyDodgeV13bSha256": "7f10299b50789b93cfe3bcd6a1da74a8ed7f355752db79aa27cde3ae71c97e57",
+      "mobileV13bSha256": "7c6186119cc48ffe3592eb928c7a1bc7718bd1c9ff40e6016817d823719b2934",
+      "motionGridV13bSha256": "955423f9410b2b6b3485447898074b4ec051d12f18a883ea72abcbae3d851506",
+      "nativeControllerV13bSha256": "129642dae85441284e7dbd63fb6128f35577ba992e5659239fb9e5397bfd24bc",
+      "oldS02BootV13Sha256": "dee213385ecb941f30ec906248592de5b041e6951104a997f9f85cccc97cc535",
+      "oldS02ControllerV13bSha256": "bf353c2c277f8807346f413a9c491779b20d415d91ed5c33ad78152b00bd0554",
+      "soleSupportV13bSha256": "9259e7e57bf25715ae1659ccb3c8b602ce8f21d8786b5a83e800bb4a10723b9f"
+    },
+    "freshRight": {
+      "scope": "Original Linux Chromium/SwiftShader production game. Default Gu Yue Mo, A. Real controls via title, held native steps. 3 visible skinned batches, 51,699 triangles vs 285 school boxes. Not pixels, not all meshes.",
+      "v13": {
+        "contactFrames": 0,
+        "crownBothRaysBlocked": 0,
+        "finalTriangleBoxPairs": 0,
+        "jSaveSha256": "cf587a702723a3adc8be675a9a75af91fd35184b1725b5dc2eeb0dafad4f1a6b",
+        "rightStopXZ": [
+          2.65175,
+          5.19
+        ],
+        "routeSealSha256": "df15e8b499b16c1a3248b65fba1c4fef1a062555d06d6c90b828077023f9719c",
+        "sampleCount": 26
+      },
+      "v2d": {
+        "contactFrames": 11,
+        "crownBothRaysBlocked": 8,
+        "finalTriangleBoxPairs": 13828,
+        "jSaveSha256": "61a98a2f358c688905927cb067d64505ee468b0e29680b91574aa2c805894832",
+        "rightStopXZ": [
+          2.65175,
+          4.348
+        ],
+        "routeSealSha256": "52bf96afe9dfa214bee5be6750f3c0031b1d77b971f9180272d39bbd2c2c99d1",
+        "sampleCount": 26
+      }
+    },
+    "fullV13toV13b": {
+      "counts": {
+        "eyes": 260,
+        "n": 268,
+        "vertical": 254
+      },
+      "maxRecordedDeltas": {
+        "maxClock": 0,
+        "maxEye": 0,
+        "maxQuaternion": 0,
+        "maxXZ": 0,
+        "maxY": 0
+      },
+      "scope": "Position and available camera, height and clock values compared on the V13 input trace; not a visual recapture, IK or garment comparison.",
+      "sha256": "f859c4d241980b8ea9ef00303245e37118b7d45531e4445c962c76ab304b487e"
+    },
+    "independentReviewSha256": "33c62bafaa8a3e3d645bcf3b6bb45da96af1df8924034919a66080491bb66241",
+    "migration": {
+      "browserReportSha256": "cabab3dfb3b98cbac01d827feec85d14b154ca641dc554fc10e6ceca1d023e8b",
+      "cpuArithmeticDiagnostic": {
+        "exactHashesOf8": {
+          "atan2": 6,
+          "plainNode": 2,
+          "sin+cos": 2,
+          "sin+cos+atan2": 8
+        },
+        "hostPython": "3.12.16",
+        "maxPlainNodeDeltas": {
+          "eye": 1.5888218580782548e-14,
+          "heading": 4.440892098500626e-16,
+          "height": 0,
+          "hour": 0,
+          "initial": 0,
+          "position": 0,
+          "rotation": 9.43689570931383e-16,
+          "stamina": 0,
+          "weather": 0
+        },
+        "node": "v24.24.0",
+        "scope": "Separate CPU replays of title and Continue control traces and comparison to synthetic browser save hashes. Plain Node is the direct measurement. Non-shipping arithmetic sensitivity trials use only independent host calculations, never adjust saved output or stored inputs. No conclusion about browser implementation, cross-platform determinism or storage writes.",
+        "sha256": "92d9cd5096a184d855613374d030e1e534544fd819f62ca61933a3f271ac079a",
+        "steps": 279
+      },
+      "loads": 13,
+      "oldDashFinalZ": [
+        4.106775400766891,
+        3.1667503573492524
+      ],
+      "reads": {
+        "Fix-to-Fix": {
+          "first": [
+            -2.652106,
+            0,
+            5.19
+          ],
+          "groundStopAll8": true,
+          "maxTriangleBoxPairsOf8": 0,
+          "solidFramesOf8": 0
+        },
+        "Interior-to-Fix": {
+          "first": [
+            -2.6519,
+            0,
+            5.19
+          ],
+          "groundStopAll8": true,
+          "maxTriangleBoxPairsOf8": 0,
+          "solidFramesOf8": 0
+        },
+        "Interior-to-S03": {
+          "first": [
+            -2.6519,
+            0,
+            3.16675
+          ],
+          "groundStopAll8": false,
+          "maxTriangleBoxPairsOf8": 24884,
+          "solidFramesOf8": 8
+        },
+        "Padded-to-Fix": {
+          "first": [
+            -2.653815,
+            0,
+            5.19
+          ],
+          "groundStopAll8": true,
+          "maxTriangleBoxPairsOf8": 0,
+          "solidFramesOf8": 0
+        },
+        "Padded-to-S03": {
+          "first": [
+            -2.653815,
+            0,
+            4.106775
+          ],
+          "groundStopAll8": false,
+          "maxTriangleBoxPairsOf8": 17061,
+          "solidFramesOf8": 8
+        },
+        "S01-to-Fix": {
+          "first": [
+            1.535,
+            0,
+            5.19
+          ],
+          "groundStopAll8": true,
+          "maxTriangleBoxPairsOf8": 0,
+          "solidFramesOf8": 0
+        },
+        "S01-to-S03": {
+          "first": [
+            1.535,
+            0,
+            5.19
+          ],
+          "groundStopAll8": true,
+          "maxTriangleBoxPairsOf8": 0,
+          "solidFramesOf8": 0
+        },
+        "S01-to-V2d": {
+          "first": [
+            1.535,
+            0,
+            4.348
+          ],
+          "groundStopAll8": false,
+          "maxTriangleBoxPairsOf8": 14510,
+          "solidFramesOf8": 8
+        },
+        "S03-to-S03": {
+          "first": [
+            1.535009,
+            0,
+            5.19
+          ],
+          "groundStopAll8": true,
+          "maxTriangleBoxPairsOf8": 0,
+          "solidFramesOf8": 0
+        },
+        "V2d-setup-interior": {
+          "first": [
+            -2.654001,
+            0,
+            5.19
+          ],
+          "groundStopAll8": false,
+          "maxTriangleBoxPairsOf8": 0,
+          "solidFramesOf8": 0
+        },
+        "V2d-setup-padding": {
+          "first": [
+            1.535009,
+            0,
+            5.19
+          ],
+          "groundStopAll8": false,
+          "maxTriangleBoxPairsOf8": 0,
+          "solidFramesOf8": 0
+        },
+        "V2d-to-Fix": {
+          "first": [
+            1.535,
+            0,
+            5.19
+          ],
+          "groundStopAll8": true,
+          "maxTriangleBoxPairsOf8": 0,
+          "solidFramesOf8": 0
+        },
+        "V2d-to-S03": {
+          "first": [
+            1.535,
+            0,
+            5.19
+          ],
+          "groundStopAll8": true,
+          "maxTriangleBoxPairsOf8": 0,
+          "solidFramesOf8": 0
+        }
+      },
+      "records": 8,
+      "rigIdentitySha256": "7c4bc843ccb8aefe39075fa9da027c4781ddeb5432ecd97f562de39c583cdc65",
+      "s01WalkingSteps": 94,
+      "scope": "One temporary blank browser origin, synthetic via game UI. S01 start and 13 separate Continue loads across production versions. Compared same stored bytes within each case, not real player data. First eight sampled frames include first W. These are not matched diagnostic tripod images.",
+      "separateShoves": {
+        "Fix-to-Fix": {
+          "end": [
+            -2.653583349963035,
+            5.190000000000001
+          ],
+          "hits": [],
+          "minimumZ": 5.189999999999999,
+          "start": [
+            -2.6517459251701316,
+            5.60999965199822
+          ]
+        },
+        "S03-to-S03": {
+          "end": [
+            1.5349999999999995,
+            5.190000000000003
+          ],
+          "hits": [
+            {
+              "exact": false,
+              "firstJoints": [
+                "negativeX-elbow"
+              ],
+              "firstMaterial": "outer-cloth",
+              "id": 141,
+              "j": 4,
+              "marginMM": 17.130076806070704,
+              "pairs": 10
+            },
+            {
+              "exact": false,
+              "firstJoints": [
+                "negativeX-elbow"
+              ],
+              "firstMaterial": "outer-cloth",
+              "id": 141,
+              "j": 5,
+              "marginMM": 20.731329991767524,
+              "pairs": 13
+            },
+            {
+              "exact": false,
+              "firstJoints": [
+                "negativeX-elbow"
+              ],
+              "firstMaterial": "outer-cloth",
+              "id": 141,
+              "j": 6,
+              "marginMM": 17.687729820546892,
+              "pairs": 13
+            }
+          ],
+          "minimumZ": 5.190000000000003,
+          "start": [
+            1.535319790920213,
+            5.60999987825447
+          ]
+        }
+      },
+      "serialNames": {
+        "Fix": "V13b",
+        "S03": "V13",
+        "base": "V2d"
+      },
+      "serialSha256": "f1c0758e9b75784bc448ff9977c6c78a30f601ed2a84333bd807fde56b344f84",
+      "shoveScope": "After the initial 8-frame read. V13 and V13b extra dodges begin on different lanes. Joint names refer to the first detected triangle only. Non-exact margins are upper bounds.",
+      "snapshots": 56,
+      "sourceProfilesSha256": {
+        "Interior": "dff298a5ddd5211df8287304cea4700dbe42fa52ae77ab10c9f43a6bcaad0e33",
+        "Padded": "e400e2a50a3354d187f012e812edeb380d6001c9e94a0f959f9bafe559ad72a1",
+        "S01": "df2b74e816f8471dda5016826e8806a6e25d02947da7750ede160726623c9c2a",
+        "V2d": "0719043ea155ae8315811eb31549614d5b1e3af751ebc9e4aa078ed492c07281"
+      },
+      "storage": {
+        "trustedUIEvents": 8,
+        "unintended": 0,
+        "verifiedSameByteObservations": 78
+      },
+      "temporaryProfileDisposed": true
+    },
+    "outerCameraLimit": {
+      "metres": {
+        "V13b": 0.6424024521447093,
+        "V2d": 0.03473489617090922
+      },
+      "scope": "Separate CPU controller walk away at local X approximately 2.65, pitch .08 and arm 4.648. One controlled 1/60-second eye step across Z9.745, not a native frame or a frame-rate observation.",
+      "scriptSha256": "3ca35c46dcac9f56a66e2d6ef56c2f53aab2f5e7a707bd121970f90571dfcb8c",
+      "sha256": "6d61d6b66b7aa479cd3704d575159dc3e8bafc385fcdc0e3cab69807e5424645"
+    },
+    "paving": {
+      "diagnosticSha256": "59af581fa7d16406f76e32ee5ebd3f2d8f71689a35232cb92e87929dfc58d14a",
+      "sampleMaxOverlapMm": [
+        15.964,
+        16.477
+      ],
+      "scope": "Separate diagnostic. Native boot buffers, rigid idle pitch solved against measured extrema. Sampled vertices vs uncollided decorative flagstone faces, not a swept test."
+    },
+    "pavingFollowUp": {
+      "reportSha256": "cb57f82674067c603519187edce7897a0ea165caa50843b9682b3df945952a8d",
+      "right26StrictContactFrames": {
+        "v13": 21,
+        "v2d": 10
+      },
+      "scope": "Separate CPU overlap test, not the 285 school boxes. Original indexed boots aligned to measured ankle and recovered pitch against six live extrema; XZ triangle clipping against decorative paving, paired signs beyond 20 micrometres. No swept or GPU claim.",
+      "scriptSha256": "330d8ad448efca5e854f3451de2c36dc2f3cfa55e9ebd7b8a9abbc87673ab41e",
+      "sourceNote": "Computed with the V13 reference boot array. A separate V2d Continue inventory subsequently matched both feet exactly."
+    },
+    "schoolGeometry": {
+      "batched": {
+        "meshes": 22,
+        "sha": "801161ecb31db3616b8ad7638dd2986527897d37d873edf22c82985d2c71719b",
+        "triangles": 12344,
+        "vertices": 18260
+      },
+      "preBatch": {
+        "meshes": 555,
+        "sha": "0edcdcd32803ae6f27a403c83c877774bd3db0853b610ad7801af75fa01e935d",
+        "triangles": 12344,
+        "vertices": 18260
+      },
+      "schoolBoxes": 285,
+      "scope": "Measured school buffers before and after batching and 285 school oriented boxes match the same-stage V2d observations on V13 and V13b. Not a whole-map or pixel identity claim.",
+      "v13bSourceReceiptSha256": "d0c1a5cc62384808b4c769893e8d68916b72cc94124fe6e0fc0c55fd9fce5822",
+      "v2dSourceReceiptSha256": "bf3a7f327af17d5f52d59750e2bc35ebd3f6996addcf9f792beef2405bff25d4"
+    },
+    "supplemental": {
+      "comparisonSha256": "05c7f8b35192421935bb1af22789520b94657fd6f77504f99efd50031240ea24",
+      "contacts": {
+        "firstJoints": {
+          "141": [
+            26
+          ],
+          "164": [
+            30,
+            31
+          ]
+        },
+        "scope": "V13. First touching triangle only: #141 right-hand child joint, #164 left shoulder-to-elbow sleeve. Not a joint label for all triangle-box pairs.",
+        "sha256": "0d9ac1bf9a236505e162421967793fc48f356e4aaa9cd69d827f97e4c2627011"
+      },
+      "native": {
+        "v13": {
+          "central": {
+            "bootFrames": 1,
+            "n": 32,
+            "otherContactsIncluded": 14
+          },
+          "leftScreen": {
+            "n": 29,
+            "solidFrames": 0
+          },
+          "metricsSha256": "4d1533fe5ffd706d65cade258d201facc75a03eceffa452516e071f6b571ff25",
+          "routeReportSha256": "def458bc902604fcfedeffa42fc5a7379fe28f0c375fa808ae70fd8027dfda0f",
+          "steps": {
+            "approach": 83,
+            "fresh": 26,
+            "post": 142
+          },
+          "stress": {
+            "n": 35,
+            "otherContactsIncluded": 4,
+            "porchFrames": 0
+          },
+          "tripodSha256": "a5319d3ba81a55084172d652e54e3dd69d6eb84efb1b471721924686301cf63e"
+        },
+        "v2d": {
+          "central": {
+            "bootFrames": 0,
+            "n": 32,
+            "otherContactsIncluded": 14
+          },
+          "leftScreen": {
+            "n": 29,
+            "solidFrames": 2
+          },
+          "metricsSha256": "bec2802c906d91a08cc3b94a27ba078c18852d84c500dfd51830a202cbaf6c2a",
+          "routeReportSha256": "11e9ceaf50b1016b5a3eb889ccd28fb019a42359f36ec60d316c825ee3cdbf3b",
+          "steps": {
+            "approach": 83,
+            "fresh": 26,
+            "post": 143
+          },
+          "stress": {
+            "n": 35,
+            "otherContactsIncluded": 9,
+            "porchFrames": 2
+          },
+          "tripodSha256": "83b52aea9b90cc1d02845dc2802b4a302045dea0210ebfffaffd4e635f07a7d4"
+        }
+      },
+      "nearAperturePctNotPixels": 0.046837797081444865,
+      "nearAuditSha256": "e1685b51a689cdd5fbdd886b8f878e9ca808f2960e1f879ec2277b72065d8370",
+      "poseComparisonSha256": "2c445a9585eeba4d7730ad288bc7c7d571749cc1918aaf4dca8855dc2d145358",
+      "scope": "After the separate diagnostic camera frames. Real controls with original camera at controlled day. Different retreat lengths and incoming gait; do not treat as synchronized footage. No Windows or GPU inference.",
+      "turn": {
+        "v13": {
+          "axisInvisible": 0,
+          "enteringRoom": 0,
+          "n": 23,
+          "nearBoxFrames": 1,
+          "nearSkinCuts": 0,
+          "wholeSolidContactFrames": 0
+        },
+        "v2d": {
+          "axisInvisible": 13,
+          "enteringRoom": 10,
+          "n": 23,
+          "nearBoxFrames": 14,
+          "nearSkinCuts": 0,
+          "wholeSolidContactFrames": 23
+        }
+      }
+    },
+    "tripod": {
+      "comparisonSha256": "28bd75c9338d61be5d68e87c01ec28f71be4486a73821aab2ba81ab1fc7715e6",
+      "directCanvasSha256": {
+        "porch-side-day": {
+          "v13": "e7fd090802799ec6639d95ccc7da024fbd9c6194e2df13f8c7f13b6940747c31",
+          "v2d": "a2b9387c8353328a94952a85c3a35d3f87a36b72f65f85351272ec89612f1bf2"
+        },
+        "porch-side-night": {
+          "v13": "8b776e486c4e3d564511c7864cb1d29d31c74dd91a09bbd4661b3f47b37967ce",
+          "v2d": "0110ceeeff0e183784aa4848811c41d7730130b3d72e12adb7378f46cc3bd689"
+        },
+        "porch-wide-day": {
+          "v13": "737dafc565e6a199e5b002e166491c80a178bce51da8be90e63c85e79e319d5b",
+          "v2d": "1f27a961f275262ff3da74b6c9d8264c76619277aa9780ff544534f116a7f47e"
+        },
+        "porch-wide-night": {
+          "v13": "1fa3f99052e41660c425a325b0550bf9b519358c747721f77c6d4e3432d59013",
+          "v2d": "ca87910779d2bf150a3875a7c6a1bd42773e80a4b42dce0f641b32a4a7c4b32d"
+        }
+      },
+      "scope": "V2d vs V13 only, same diagnostic camera and light. Four raw 1920x1080 canvas pairs at natural stops 0.842 m apart. Not free-camera performance or V13b captures."
+    }
+  },
+  "knownLimits": [
+    "V2d stores no exact previous position. A plausible single exterior dodge can be recognized; 16/16 deliberately chained two-dodge records remain invalid. No blanket interior relocation.",
+    "V13 inward strafe: one transient right stringer #141 contact, 85 body-batch triangle pairs, max 7.15 mm. Separate same-version reload shove: 3 sleeve-contact samples, overlap bound approximately 20.73 mm at most. Neither is in the clear 26-step right approach.",
+    "Decorative paving is not the walking soil. Idle sampled boot overlap reaches 15.96/16.48 mm.",
+    "V13 supplementary controls: transient outer cloth/lantern-base, inner-rail, closed-door and lower-step pad contact. On the changed approach phase the L boot enters the lip by 28.14 mm. Same-input numerical substitution reproduces this on V2d.",
+    "One residual narrow near-plane/rail overlap in the controlled turn, plus a high overhead angle and a separate camera-arm discontinuity in CPU retreat tests. Central long-arm stress, garment/tread intersections and existing stair motion are not globally solved."
+  ],
+  "notRun": [
+    "V13b full fresh-start visual recapture",
+    "Windows desktop and target GPU performance",
+    "complete A01–A17",
+    "final art approval"
+  ],
+  "parent": "2f8d833a77604b0b5814b3f88a316ed9aa19bab3",
+  "runtimeParent": "cd38e8eaaa456b31571caf53a8f1f23d20f1283c",
+  "source": {
+    "loadAndTestOverlaySha256": "9a77784689c1f02eef5efd2835caac7ba17113c36ed53a0e692487ce8d40455b",
+    "newSourceTestPaths": [
+      "tests/academyPorch.spec.ts"
+    ],
+    "patchSha256": "84a93efd00620acf82f6fd55bae3f656d2fdda1dab3b79aafd6bf2676b36ee35",
+    "replay": "Pinned 190-file snapshot; direct V13, direct V13b and additive V13 to V13b patches verified in scratch. Three builds, 3 x 92 files; 19 deterministic CPU reports reproduced byte for byte.",
+    "runtimeBlobs": {
+      "src/engine/academyStairs.ts": "278b6e6ad83e03c1b193c65024429091a87aceed",
+      "src/render/academyGallery.ts": "f2e345be64d3eaf09c03467a8a92ec3cc00d1eb2",
+      "src/render/architecture.ts": "a2256953f96abededd253a5ad49284e371c128d4",
+      "src/render/legMotion.ts": "5c7a6b5595c7dd9b5f30cf82cb19ad8d144f083e",
+      "src/render/worldScene.ts": "dc35ae48b6c7acdc87bf300d5e7724061b40e1db"
+    },
+    "sourceRecoverySha256": "7e9bec71e6d061d1d16acc94c0ae6e3a5bfc32d3628f7556a540855cd7132a42",
+    "sourceTestManifestSha256": "75f1eafa2db4e2328d02c6383f8010794f95a48da0473219da9b744bb981ce20",
+    "sourceTestsSha256": {
+      "src/engine/academyStairs.ts": "fcdddb63343c3bd5561df40024beae705284dcb47d82b8c5b3bafa14ee10c458",
+      "src/render/academyGallery.ts": "8331b4efd64e2dc4d5f77f54c00eedc279792fd53be211df6d32d4a154e749af",
+      "src/render/architecture.ts": "35e593760996f68c3befd1ac2c2ca4d1e1e8702b8b0d62c9c0e510db1d3ea765",
+      "src/render/legMotion.ts": "4e42ee02b0d74bfab174f800f3b5798de886ca79203ea85551806a8ef70f5b90",
+      "src/render/worldScene.ts": "e7f7696973541cd6382a7aafa2e936ac19c2fd7a49af121b71786c713f13dec7",
+      "tests/academyPorch.spec.ts": "e42b999b234fde8c192c7f667c146abc798e2e96d50ed1daffd33505fa6ec054"
+    },
+    "testBlobs": {
+      "tests/academyPorch.spec.ts": "fc4b512e23edb77ef94f5d663ffb9b47d722e0d2"
+    },
+    "version": "V13b",
+    "visualPatchSha256": "cc7a37ed304802c08f7312fd46259076e329cbdf53809deda183e3a2a7ecaa1b",
+    "visualVersion": "V13"
+  },
+  "status": "WIP / NOT ART APPROVED"
+}

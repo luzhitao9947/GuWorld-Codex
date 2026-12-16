@@ -53,6 +53,50 @@ type Step = ReturnType<typeof planStep>;
 
 export type StairFlight = ReturnType<typeof academyStairs>;
 
+/** Outside a rail a toe may reach a board without the ankle ever doing
+ * so. Shorten just that reach; do not hoist the boot onto the high stair.
+ * At the low stone lip support the part of the pitched sole over the stone. */
+function fitSideBoot(
+  x: number, z: number, c: number, s: number, scale: THREE.Vector3,
+  target: Step, flight: StairFlight, groundY: number,
+) {
+  const cp = Math.cos(target.pitch), sp = Math.sin(target.pitch);
+  const halfWidth = 0.048 * scale.x;
+  const lateralX = Math.abs(c) * halfWidth, lateralZ = Math.abs(s) * halfWidth;
+  // Interval along the boot axis whose width overlaps the near face.
+  // The far side of the stair is unreachable from either ground lane.
+  function span(edge: number, start: number, end: number) {
+    let lo = -Infinity, hi = Infinity;
+    function bound(distance: number, direction: number) {
+      if (direction > 1e-9) hi = Math.min(hi, distance / direction);
+      else if (direction < -1e-9) lo = Math.max(lo, distance / direction);
+      else if (distance < 0) lo = Infinity;
+    }
+    bound(edge + lateralX - Math.abs(x), Math.sign(x) * s * scale.z);
+    bound(end + lateralZ - z, c * scale.z);
+    bound(z + lateralZ - start, -c * scale.z);
+    return { lo, hi };
+  }
+  const { rail, front, foot, stone, lip } = flight;
+  // 70 mm half-stringer plus four millimetres of separation.
+  const timber = span(rail + 0.074, front, foot + 0.08);
+  const heel = sole.heel * cp - 0.064 * Math.abs(sp), toe = sole.toe * cp + 0.064 * Math.abs(sp);
+  if (timber.lo <= timber.hi && target.z + toe > timber.lo && target.z + heel < timber.hi) {
+    if (timber.lo > 0) target.z = timber.lo - toe;
+    else if (timber.hi < 0) target.z = timber.hi - heel;
+  }
+  const width = stone.width / 2, length = stone.depth / 2;
+  if (Math.abs(c * x - s * (z - stone.z)) > Math.abs(c) * width + Math.abs(s) * length + halfWidth) return;
+  const rock = span(width, stone.z - length, lip);
+  // The longitudinal axis rejects a near miss diagonally past the corner.
+  const along = s * x + c * (z - stone.z), reach = Math.abs(s) * width + Math.abs(c) * length;
+  const lo = Math.max(rock.lo, (-reach - along) / scale.z, target.z + sole.heel * cp - sole.depth * sp);
+  const hi = Math.min(rock.hi, (reach - along) / scale.z, target.z + sole.toe * cp - sole.depth * sp);
+  if (lo > hi) return;
+  const contact = ((sp > 0 ? hi : lo) - target.z + sole.depth * sp) / cp;
+  target.y = Math.max(target.y, (flight.originY + flight.bottomY - groundY) / scale.y + sole.depth * cp + contact * sp);
+}
+
 /** Place the actual boot on a board, not just its ankle. The normal stride
  * reaches well across two risers. Shorten its reach near the flight and seat
  * the midsole, sliding a planted toe back from the higher nosing if needed.
@@ -65,6 +109,10 @@ function fitBoot(
   const yaw = root.rotation.y - ACADEMY.rotation;
   const c = Math.cos(yaw), s = Math.sin(yaw);
   const sx = root.scale.x, sz = root.scale.z;
+  if (Math.abs(at.x) > flight.stone.width / 2) {
+    fitSideBoot(at.x + c * hip.x * sx, at.z - s * hip.x * sx, c, s, root.scale, target, flight, root.position.y);
+    return;
+  }
   const blend = 1 - THREE.MathUtils.smoothstep(at.z, flight.foot + flight.nose, flight.lip + 0.32);
   const swing = target.y - ankleHeight(target.pitch);
   target.pitch *= 1 - 0.70 * blend;

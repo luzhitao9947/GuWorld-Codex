@@ -16,6 +16,7 @@ import { academyRoof, dressTimber, ACADEMY } from './academy';
 import { academyPaving } from './academyYard';
 import { academyPaper, academyThreshold, fitAcademyPaper, paperCut, shelterLight } from './academyEntry';
 import { academyGallery, dressAcademyPost } from './academyGallery';
+import { PORCH_TRIM } from '../engine/academyStairs';
 import { DOOR_POEM } from '../engine/inheritance';
 import { Rng } from '../engine/rng';
 import { ACADEMY_STAIRS, LANDMARKS, PLAZA_STEPS, heightAt, streamSurfaceAt } from '../engine/terrain';
@@ -348,7 +349,7 @@ function addAcademyPorch(g: THREE.Group, mats: Mats, deckW: number, deckD: numbe
   const entry = deckW * 0.14;
   const corner = deckW * 0.48;
   piece(mats.pillarWood, deckW, 0.19, 0.24, 0, eaveY, railZ);
-  piece(mats.darkWood, deckW, 0.09, 0.12, 0, lift - 0.09, front + 0.035);
+  piece(mats.darkWood, deckW, 0.09, PORCH_TRIM.front.depth, 0, lift - 0.09, front + PORCH_TRIM.front.offset);
   for (const side of [-1, 1]) {
     for (const x of [side * entry, side * corner]) {
       piece(mats.pillarWood, 0.18, eaveY - deckY, 0.18, x, (eaveY + deckY) / 2, railZ);

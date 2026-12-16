@@ -654,7 +654,9 @@ export class WorldScene {
     if (this.arch) {
       for (const box of this.arch.colliders) {
         const moved = pushOutOfBox(x, z, radius, box);
-        const res = box.stairRails ? ACADEMY_STAIRS.guard(fromX, fromZ, moved, radius) : moved;
+        const res = box.stairRails
+          ? ACADEMY_STAIRS.guardPorch(fromX, fromZ, ACADEMY_STAIRS.guard(fromX, fromZ, moved, radius), radius)
+          : moved;
         x = res.x;
         z = res.z;
       }
@@ -662,12 +664,14 @@ export class WorldScene {
     return { x, z };
   }
 
-  /** Only a restored player can already be standing inside the new rail.
+  /** An earlier save may be inside a rail or below the low deck.
    * Never move an unrelated, dead or already desynchronized combat body. */
   reconcileStairRestore(engine: GameEngine): void {
     const f = engine.playerFighter, p = engine.player.pos;
     if (!engine.player.alive || !f?.alive || f.state === 'dead' || f.x !== p.x || f.z !== p.z) return;
-    const safe = ACADEMY_STAIRS.restoreRailOrigin(p.x, p.z, f.radius + 0.12);
+    const radius = f.radius + 0.12;
+    const rail = ACADEMY_STAIRS.restoreRailOrigin(p.x, p.z, radius);
+    const safe = ACADEMY_STAIRS.restorePorchOrigin(rail ?? p, radius, f) ?? rail;
     if (!safe) return;
     p.x = f.x = safe.x;
     p.z = f.z = safe.z;
@@ -1036,24 +1040,33 @@ export class WorldScene {
     // Keep the true line of flight clear of the caster's head. Slide from the collision-safe orbit
     // position and ray-test again so the shoulder offset cannot put the camera through a wall.
     let safePos = this.clipCamera(pivot, rawPos);
+    let look = pivot;
     const caster = engine.playerFighter;
     const casting = caster?.pending?.label === 'gu:moonBlade'
       || ((caster?.state === 'active' || caster?.state === 'recovery') && caster.lastActionLabel === 'gu:moonBlade');
     if (!this.titleFocus && (casting || engine.combat.projectiles.some((p) => p.ownerId === engine.player.id))) {
       const right = new THREE.Vector3(Math.cos(this.camYaw), 0, -Math.sin(this.camYaw));
-      const offset = Math.min(1.10, safePos.distanceTo(pivot) * 0.45);
+      let offset = Math.min(1.10, safePos.distanceTo(pivot) * 0.45);
+      if (besidePorch(pivot)) {
+        const { local, porch } = ACADEMY_STAIRS, p = local(px, pz);
+        const space = Math.max(Math.abs(p.x) - porch.side, p.z - porch.front, porch.back - p.z);
+        offset = Math.min(offset, (space - porchEyePad) * 0.5);
+      }
       safePos = this.clipCamera(pivot, safePos.addScaledVector(right, offset));
       const shoulder = (safePos.x - px) * right.x + (safePos.z - pz) * right.z;
-      pivot.addScaledVector(right, shoulder * 0.55);
+      // Aim over the shoulder, but keep ground-side clearance anchored at
+      // the player instead of a target that can slide under the gallery.
+      if (!this.titleFocus && besidePorch(pivot)) look = pivot.clone();
+      look.addScaledVector(right, shoulder * 0.55);
     }
 
     if (!this.camInit) {
       this.camPosCur.copy(safePos);
-      this.camLookCur.copy(pivot);
+      this.camLookCur.copy(look);
       this.camInit = true;
     } else {
       const s = 1 - Math.exp(-dt * 12);
-      if (!this.titleFocus && supportedSchool(pivot)) {
+      if (!this.titleFocus && (supportedSchool(pivot) || besidePorch(pivot))) {
         // A post can release metres of camera arm at once. Bound that
         // travel to a half orbit per second, twice that on a full reversal.
         const opposed = (this.camPosCur.x - pivot.x) * (safePos.x - pivot.x)
@@ -1077,7 +1090,7 @@ export class WorldScene {
         this.camPosCur.copy(this.clipCamera(pivot, this.camPosCur, true));
       }
       if (!this.titleFocus) keepOutsideSchool(pivot, this.camPosCur);
-      this.camLookCur.lerp(pivot, s);
+      this.camLookCur.lerp(look, s);
     }
 
     this.shakeAmp = Math.max(0, this.shakeAmp - dt * 1.8);
@@ -1085,7 +1098,7 @@ export class WorldScene {
     const sy = (Math.random() - 0.5) * this.shakeAmp;
     this.camera.position.set(this.camPosCur.x + sx, this.camPosCur.y + sy, this.camPosCur.z);
     // A turn can leave the damped/shaken eye behind the wall, even if both
-    // requested endpoints were valid. Only the supported entrance opts in.
+    // requested endpoints were valid. Check the ground-side trim as well.
     if (!this.titleFocus) keepOutsideSchool(pivot, this.camera.position, true);
     this.camera.lookAt(this.camLookCur.x, this.camLookCur.y + 0.12, this.camLookCur.z);
   }
@@ -1095,7 +1108,7 @@ export class WorldScene {
     // Only the original orbit samples the school's padded overhang. Sampling
     // it twice applies the 24% floor to an already shortened ray at Z=5 m.
     // The actual door, post and lamp are checked on both passes below.
-    const stair = damped && !this.titleFocus && supportedSchool(pivot);
+    const stair = !this.titleFocus && ((damped && supportedSchool(pivot)) || besidePorch(pivot));
     const steps = 8;
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
@@ -1138,7 +1151,86 @@ function supportedSchool(pivot: THREE.Vector3): boolean {
   return y !== undefined && pivot.y >= y + 0.5 && pivot.y <= y + 2.2;
 }
 
+/** A ground-side pivot cannot use the elevated gallery exemption, nor
+ * the generic 24% minimum arm: even at minimum zoom it crosses the trim. */
+const porchEyePad = 0.10;
+function besidePorch(pivot: THREE.Vector3): boolean {
+  const h = pivot.y - ACADEMY_STAIRS.originY;
+  if (h < 0.5 || h > 2.2) return false;
+  const { local, porch, rail, post } = ACADEMY_STAIRS;
+  const p = local(pivot.x, pivot.z);
+  return Math.abs(p.x) <= porch.side + 5 && Math.abs(p.z) <= porch.front + 5
+    && (Math.abs(p.x) >= porch.side + porchEyePad || p.z <= porch.back - porchEyePad
+      || (p.z >= porch.front + porchEyePad && Math.abs(p.x) > rail + post));
+}
+
+/** Sightlines across the stair can pass above the raking rail, but not
+ * through it. Clip the ray against its rising profile and the waylight. */
+function groundOrbit(pivot: THREE.Vector3, eye: THREE.Vector3): number {
+  const { porchHit, porch, rail, foot, front, rise, bottomY, originY } = ACADEMY_STAIRS;
+  const a = ACADEMY_STAIRS.local(pivot.x, pivot.z), b = ACADEMY_STAIRS.local(eye.x, eye.z);
+  let t = porchHit(a, b, porchEyePad)?.t ?? 1;
+  // A grazing ray can go from 15 m of clear arm to 30 cm in a single
+  // lateral step. Retract progressively as it approaches an outside corner.
+  const dx = b.x - a.x, dz = b.z - a.z, length = Math.hypot(dx, dz);
+  if (length < 1e-8) return t;
+  function ease(start: number, toward: number, miss: (at: number) => number, blend = 1) {
+    if (toward <= 0.02 * length || start >= toward) return;
+    const at = Math.max(0, start / toward);
+    const gap = Math.max(0, -start, miss(at));
+    const weight = blend * THREE.MathUtils.smoothstep(toward / length, 0.02, 0.08);
+    t = Math.min(t, THREE.MathUtils.lerp(1, at + 7 * gap / length, weight));
+  }
+  const end = porch.side + porchEyePad, near = porch.front + porchEyePad, far = porch.back - porchEyePad;
+  const pastEnd = (k: number) => Math.abs(a.x + k * dx) - end;
+  ease(a.z - near, -dz, pastEnd);
+  ease(far - a.z, dz, pastEnd);
+  ease(Math.abs(a.x) - end, -Math.sign(a.x) * dx, k => Math.max(far - a.z - k * dz, a.z + k * dz - near));
+  if (Math.max(a.z, b.z) < front) return t;
+  const slope = rise / ACADEMY.stairRun;
+  // Fade the anticipation at the open cross-aisle, never the actual hit.
+  const blend = THREE.MathUtils.smoothstep(Math.abs(a.x) - rail, ACADEMY_STAIRS.post, 0.44);
+  for (const side of [-1, 1]) {
+    const x0 = side * a.x - rail, x1 = side * b.x - rail;
+    if (x0 > 0) ease(x0 - 0.15, x0 - x1, k => {
+      const z = a.z + k * dz, h = pivot.y + k * (eye.y - pivot.y) - originY;
+      return Math.max(front - z, z - foot - 0.15, h - bottomY - 0.99 + (z - foot) * slope);
+    }, blend);
+    if (x0 > 0) ease(x0 - 0.24, x0 - x1, k =>
+      Math.max(Math.abs(a.z + k * dz - foot) - 0.20, pivot.y + k * (eye.y - pivot.y) - originY - 1.41), blend);
+    if (Math.min(x0, x1) > 0.24 || Math.max(x0, x1) < -0.24) continue;
+    const clip = (width: number, start: number, end: number, height: number, gradient: number) => {
+      let enter = 0, leave = t;
+      // Intersection of half spaces u + (v-u)*time <= 0.
+      function plane(u: number, v: number) {
+        if (u > 0) enter = v > 0 ? Infinity : Math.max(enter, u / (u - v));
+        else if (v > 0) leave = Math.min(leave, u / (u - v));
+      }
+      plane(x0 - width, x1 - width);
+      plane(-x0 - width, -x1 - width);
+      plane(start - a.z, start - b.z);
+      plane(a.z - end, b.z - end);
+      plane(pivot.y - originY - height + (a.z - foot) * gradient,
+        eye.y - originY - height + (b.z - foot) * gradient);
+      if (enter < leave) t = enter;
+    };
+    clip(0.15, front, foot + 0.15, bottomY + 0.99, slope);
+    clip(0.24, foot - 0.20, foot + 0.20, 1.41, 0);
+  }
+  return t;
+}
+
 function keepOutsideSchool(pivot: THREE.Vector3, eye: THREE.Vector3, final = false): THREE.Vector3 {
+  if (besidePorch(pivot)) {
+    // The dodge pivot drops immediately, before the torso has settled.
+    // Keep a close reverse above the old topknot, including that first frame.
+    const t = groundOrbit(pivot, eye);
+    if (t < 1 - 1e-9) eye.lerpVectors(pivot, eye, t);
+    const distance = Math.hypot(eye.x - pivot.x, eye.z - pivot.z);
+    const lift = 1 - THREE.MathUtils.smoothstep(distance, 0.34, 1.68);
+    eye.y = Math.max(eye.y, pivot.y + (ACADEMY_STAIRS.originY + 2.30 - pivot.y) * lift);
+    return eye;
+  }
   if (!supportedSchool(pivot)) return eye;
   const a = ACADEMY_STAIRS.local(pivot.x, pivot.z), b = ACADEMY_STAIRS.local(eye.x, eye.z);
   // Door slab, wood trim and projecting rings finish 0.265 m past the wall.

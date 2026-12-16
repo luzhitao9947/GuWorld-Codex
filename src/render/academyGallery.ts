@@ -2,6 +2,7 @@
 // below it turns the corner but leaves the rear bay open to cross-ventilation.
 import * as THREE from 'three';
 import { ACADEMY, dressTimber } from './academy';
+import { PORCH_TRIM } from '../engine/academyStairs';
 
 type Wood = THREE.MeshStandardMaterial;
 type Palette = { darkWood: Wood; pillarWood: Wood; woodFloor: Wood; bambooWall: Wood; windowPaper: Wood };
@@ -95,7 +96,7 @@ export function academyGallery(mats: Palette): THREE.Group {
 
     // Support the deck on a forked central stilt rather than introducing
     // more legs into the side yard. Turn the woven screen at z = 2.76.
-    beam(darkWood, deckD, 0.19, 0.09, 0, ACADEMY.lift - 0.026, deckW / 2 + 0.005);
+    beam(darkWood, deckD, 0.19, PORCH_TRIM.side.depth, 0, ACADEMY.lift - 0.026, deckW / 2 + PORCH_TRIM.side.offset);
     beam(darkWood, 2.38, 0.205, 0.22, 0, ACADEMY.lift - 0.226, stilt);
     for (const fork of [-1, 1]) {
       beam(pillarWood, 0.13, 1.30, 0.135, fork * 0.51, 0.827, stilt).rotation.z = -fork * Math.PI / 4;
