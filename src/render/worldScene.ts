@@ -787,7 +787,7 @@ export class WorldScene {
       focusZ: p.pos.z,
       lightningFlash: this.lightningFlash,
     });
-    this.terrainRig.update(dt);
+    this.terrainRig.update(dt, this.sky.lampMix);
     // The grotto reads the sun first: the pool is shaded against the patch its shaft casts this very frame
     const cs = this.caveSky;
     cs.lampMix = this.sky.lampMix;

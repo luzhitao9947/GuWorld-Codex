@@ -5,7 +5,7 @@
 
 import * as THREE from 'three';
 import { ACADEMY } from './academy';
-import { academyGrassAt } from './academyYard';
+import { academyApronGLSL, academyGrassAt } from './academyYard';
 import { WORLD, fbm, LANDMARKS } from '../engine/terrain';
 import { bambooLitter, type TextureLibrary } from './textures';
 import { WORLD_BATCH_COUNT, type TerrainStripeResult, type WorldWorkerPool } from './workerPool';
@@ -15,7 +15,7 @@ export interface TerrainRig {
   terrain: THREE.Mesh;
   /** How much grass the baked splat map grows at a world position (0..1) */
   grassAt: (x: number, z: number) => number;
-  update: (dt: number) => void;
+  update: (dt: number, lampMix: number) => void;
 }
 
 export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool): Promise<TerrainRig> {
@@ -115,6 +115,9 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
   };
 
   const uTime = { value: 0 };
+  // x gates the whole school receiver (including its clay); y follows the
+  // lanterns' existing solar schedule, zero in daylight. No actor uniform.
+  const uApron = { value: new THREE.Vector2(1, 0) };
 
   const mat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
@@ -124,6 +127,7 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
 
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uTime = uTime;
+    shader.uniforms.uAcademyApron = uApron;
     shader.uniforms.uAcademy = { value: new THREE.Vector4(LANDMARKS.academy.x, LANDMARKS.academy.z,
       Math.cos(ACADEMY.rotation), Math.sin(ACADEMY.rotation)) };
     shader.uniforms.uDeck = { value: new THREE.Vector3((ACADEMY.width + 1.5) / 2, (ACADEMY.depth + 1.9) / 2, ACADEMY.stairRun) };
@@ -169,6 +173,8 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
         uniform float uTime;
         uniform vec4 uAcademy;
         uniform vec3 uDeck;
+        uniform vec2 uAcademyApron;
+        ${academyApronGLSL}
         uniform sampler2D uMapHumus;
         uniform sampler2D uMapGrass;
         uniform sampler2D uMapMud;
@@ -263,6 +269,7 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
         // the worn approach joins the path at the stair foot. Reuse existing PBR reads; no decal.
         vec2 rel = uvW - uAcademy.xy;
         float schoolWear = 0.0;
+        vec3 apronBounce = vec3(0.0);
         if (dot(rel, rel) < 144.0) {
           vec2 yard = mat2(uAcademy.z, uAcademy.w, -uAcademy.w, uAcademy.z) * rel;
           vec2 edge = abs(yard) - uDeck.xy;
@@ -277,6 +284,9 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
           albedo = mix(albedo, cMud * 0.66, shade * 0.88);
           albedo = mix(albedo, mix(cMud, cStone, 0.64) * 0.81, schoolWear * 0.90);
           wet = max(wet, (0.34 * drip + 0.19 * shade) * (1.0 - schoolWear));
+          if (uAcademyApron.x > 0.5) {
+            apronBounce = guApron(yard, uDeck, uAcademyApron.y, grain, runoff, cMud, cRock, albedo, wet);
+          }
         }
 
         // Darkened damp stone/mud edge near the stream
@@ -291,6 +301,13 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
         roughnessFactor = clamp(mix(rHumus, rRock, vSplat.w) * 0.4 + 0.66, 0.68, 0.98);
         roughnessFactor = mix(roughnessFactor, 0.66, schoolWear);
         roughnessFactor = mix(roughnessFactor, 0.2, wet * 0.85);`,
+      )
+      .replace(
+        '#include <lights_fragment_maps>',
+        `#include <lights_fragment_maps>
+        #ifdef RE_IndirectDiffuse
+          irradiance += apronBounce;
+        #endif`,
       )
       .replace(
         '#include <normal_fragment_maps>',
@@ -326,8 +343,9 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
     group,
     terrain,
     grassAt,
-    update: (dt: number) => {
+    update: (dt: number, lampMix: number) => {
       uTime.value += dt;
+      uApron.value.y = Number.isFinite(lampMix) ? THREE.MathUtils.clamp(lampMix, 0, 1) : 0;
     },
   };
 }

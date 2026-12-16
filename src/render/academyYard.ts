@@ -126,3 +126,58 @@ export function academyPaving(tex: TextureLibrary): THREE.Mesh<THREE.BufferGeome
   surface.receiveShadow = true;
   return surface;
 }
+
+/**
+ * Gu Yue academy, metres in its own frame: the packed bed below the front
+ * gallery, not a light projected across the whole terrain. Called only inside
+ * the existing school branch. Surface reads come from the original splat pass.
+ * Bronze lamps, reed screens, actors, deck geometry and collision are untouched.
+ */
+export const academyApronGLSL = /* glsl */ `
+  vec3 guApron(vec2 yard, vec3 deck, float night, float grain, float runoff,
+               vec3 mud, vec3 rock, inout vec3 albedo, inout float wet) {
+    vec2 bay = vec2(abs(yard.x), yard.y);
+    float foot = deck.y + deck.z;
+    if (bay.x <= 1.00 || bay.x >= deck.x + 0.15 ||
+        bay.y <= 2.66 || bay.y >= foot + 0.52) return vec3(0.0);
+
+    // The woven windbreak shelters a compacted, gritty clay floor.
+    // Rain from the apron leaves a narrow mottled band towards the paving.
+    float opening = smoothstep(1.00, 1.52, bay.x) * (1.0 - smoothstep(deck.x - 0.92, deck.x + 0.15, bay.x));
+    float bed = opening * smoothstep(2.66, 3.55, bay.y) *
+                (1.0 - smoothstep(deck.y - 0.22, deck.y + 0.57, bay.y));
+    float flank = opening * (1.0 - smoothstep(1.72, 3.12, bay.x)) *
+                  smoothstep(deck.y - 0.46, deck.y + 0.56, bay.y) *
+                  (1.0 - smoothstep(foot - 0.46, foot + 0.52, bay.y));
+    float zone = max(bed, flank);
+    float grit = smoothstep(0.24, 0.77, runoff + grain);
+    float edge = 1.0 - smoothstep(0.03, 0.89, abs(bay.y - deck.y + grain + 0.23 * (runoff - 0.5)));
+    vec3 ballast = mix(mud * vec3(1.50, 1.73, 2.05), rock * vec3(0.65, 0.75, 0.89), 0.31 + 0.29 * grit);
+
+    // Positions measured from the existing front corner plinth, store posts
+    // and the two covered crocks on the west only. Seat their feet in shade
+    // rather than putting one dark stroke around the edge of the building.
+    float gap = distance(bay, 0.88 * deck.xy) - 0.354;
+    float stud = clamp(floor((bay.x - 3.32) / 1.06 + 0.5), -2.0, 2.0);
+    gap = min(gap, distance(bay, vec2(3.32 + 1.06 * stud, 2.87)) - 0.052);
+    gap = min(gap, distance(yard, vec2(-4.17, 3.37)) - 0.256);
+    gap = min(gap, distance(yard, vec2(-3.37, 3.37)) - 0.184);
+    float contact = 1.0 - smoothstep(-0.008, 0.235, gap);
+    float openBed = zone * (1.0 - 0.86 * contact);
+    albedo = mix(albedo, ballast, 0.82 * openBed);
+    albedo *= 1.0 - 0.38 * zone * contact;
+    wet = max(wet, openBed * (0.21 + edge * (0.15 + 0.16 * grit)));
+
+    // A quiet sky return from the lane, with a shorter warmer spill from
+    // the two post lamps and much weaker spill past the two high shades.
+    // This is diffuse indirect irradiance, not emissive soil or extra lights.
+    vec2 stepLamp = (bay - vec2(1.144, foot)) * vec2(0.39, 0.315);
+    vec2 highLamp = (bay - vec2(4.032, 4.80)) * vec2(0.43, 0.52);
+    float low = max(0.0, 1.0 - dot(stepLamp, stepLamp));
+    float high = max(0.0, 1.0 - dot(highLamp, highLamp));
+    float shelter = smoothstep(3.12, deck.y + 0.57, bay.y);
+    vec3 reflected = vec3(0.32, 0.46, 0.63) * (0.92 * bed);
+    reflected += vec3(1.0, 0.54, 0.27) * (1.73 * low * low + 0.39 * high * high * shelter);
+    return reflected * (night * openBed);
+  }
+`;

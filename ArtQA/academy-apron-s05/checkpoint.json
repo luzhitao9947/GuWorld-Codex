@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "stage": "S05-v1",
+  "title": "古月学堂檐下湿地和脚灯回光",
+  "status": "WIP / SCOPED TECHNICAL PASS / NOT ART APPROVED",
+  "baseRuntimeCommit": "3f3077d959c0d14d1c83c53666bf3e0cb8129e41",
+  "scope": "Only the terrain albedo, roughness and night indirect irradiance inside the existing school apron window. Unchanged geometry, textures/sampler count, lighting pool, actor, movement, camera, collision, gameplay and save format. The enable toggle is a diagnostic same-frame control, not footage relit in post.",
+  "sources": {
+    "patchSha256": "f9263cdc5a81a00b26b43618054cb8b6978f07471579421164091208ea8f7629",
+    "initialFreezeManifestSha256": "ff6a2cd91161366b49479801ff91c5b340d9f2dac4ff7668654020d5142216c5",
+    "sourceRecoverySha256": "68cfcb438fc4b19b56257ef9c7080c0547cc3512ecef27e9f5b6d47a59d4978d",
+    "frozenSha256": {
+      "src/render/academyYard.ts": "8a41373d7268bc6c0994930c21ceab34113236b6526dba9465a8e61e1c5e20d0",
+      "src/render/terrainMesh.ts": "6a5c837401ff0ad014a4a5ca4102998e78d9ea6c6f04778c9f9a283d5a22a3cb",
+      "src/render/worldScene.ts": "cc2cb8ceca3a895a78e3a027f33a8064d675c10ff46b7caeeddf395b4f54efa0",
+      "tests/academyApron.spec.ts": "9dab9c8f6b10296ecf4416f33d9f4182a694b6a78da72687f8a6d926d718c7e2"
+    }
+  },
+  "build": {
+    "test": "TypeScript + Vite",
+    "vitest": 122,
+    "evidenceUnitTests": 6,
+    "baselinePinnedSources": 89,
+    "verifiedAssetsPerDist": 92,
+    "newEntrySha256": "45a2c27e42d5fc5dc7b80ee912fe4059cfd03466e152665788f75c56993e177b",
+    "newGameJsSha256": "0607592da8282c01cb19bbd3b601e60270c49de69b6d512ad566dc2dc69ba732",
+    "browser": "Chromium 158.0.8127.0 / Linux ANGLE SwiftShader",
+    "unsupportedExtension": "KHR_parallel_shader_compile",
+    "extraPersistentPointLights": 0,
+    "extraTerrainTextureSamplers": 0,
+    "windowS05OwnOnly": "Not a combined Y01 build; Y01 is isolated and unmerged.",
+    "logHashes": {
+      "build": "05977f76515382acacfa9e743546b6be813164b8b505e6a95149f09e875a8349",
+      "test": "48f13ec31b5abcbf599df0e091f4a9afeea5e4676b1088fddad1de74d4db1277",
+      "evidence": "ea59c865bb9ba172cb97f533a1dcc0e68a08f66e185432013769a18984371023"
+    }
+  },
+  "independent": {
+    "title": "Separate unmodified V33 clean synthetic game via same true production game menu, actual E ancient academy elder and Esc; fixed timestep is not frame-rate benchmark.",
+    "seed": 6027136,
+    "trueRenderStepsPerBuild": 144,
+    "matchedActualPoseLightsAndDrawSteps": 144,
+    "byteIdenticalOffControlFrames": 3,
+    "originalPngCount": 9,
+    "originalTotalBytes": 34870366,
+    "reportsSha256": {
+      "nativeResult": "3296e56786a4bf81a3c88459176508dc69ab4504186805fd639a5c7016ad85de",
+      "nativeRoute": "b2fba3a5d65ed65fa4f62e923240f2cca5f1a1630542a227fd53c0bee05f7681",
+      "pngInventory": "49b19f73e5c7df80f1df6ec4c649103b5bffbfd63869f2fc58074ba76ca6c702"
+    },
+    "webGLErrorFrames": 0,
+    "minimalRecovery": {
+      "bytes": 325753,
+      "sha256": "a1d57e76c3e79a67c04eefdf169fcaad51452bf8d96345674456e0502ef0340c",
+      "archiveIndexSha256": "415889947a822a1f0c6b84edf150dd0ce99dfbca308c4d21e1a6d763d44353a9",
+      "containsOriginalPngs": false
+    }
+  },
+  "matchedFrames": [
+    {
+      "hour": 15,
+      "engineLampMix": 0,
+      "drawCallsBoth": 450,
+      "visibleSoilMedianYPrime": [
+        26.64,
+        41.72
+      ],
+      "oldAndOffSha256": "542fb8b93702065594cbf84dc6db891e691eca699695e0a61a1c87ba307658e5",
+      "onSha256": "085b79fb207dbdd3204c8fb4360e6a90fb0f91eb6f4f0553c6c7be117e74c1a6"
+    },
+    {
+      "hour": 17,
+      "engineLampMix": 0.262266987,
+      "drawCallsBoth": 472,
+      "nearLampSoilYPrime": [
+        50.55,
+        56.78
+      ],
+      "adjacentStoneYPrime": 84.32,
+      "oldAndOffSha256": "0c300df0d22d22b46d90ec7bd4e99750f55122821cbfc29916e158335ca0c0e3",
+      "onSha256": "8f72d7601d46d8e14190df54577071592391db29f760ff44560f0ca81024edc7"
+    },
+    {
+      "hour": 21.5,
+      "engineLampMix": 1,
+      "drawCallsBoth": 569,
+      "visibleSoilMedianYPrime": [
+        6.07,
+        17.5
+      ],
+      "nearLampSoilYPrime": [
+        9.35,
+        16.14
+      ],
+      "postFootMedianYPrime": [
+        3.07,
+        3.07
+      ],
+      "adjacentStoneYPrime": 36.07,
+      "oldAndOffSha256": "7ba39e0e1188b30efd4001b95ea8430ba241fc97c06f38a1ad5ae77fd95edf36",
+      "onSha256": "db5c33f3153e47703fe28c13b264c18100ee45729b7b72f5707166ec481815fe"
+    }
+  ],
+  "controls": {
+    "eachFrameOuterPixelsUnchanged": 1560701,
+    "eachFrameGrassAndSlopePixelsUnchanged": 16048,
+    "eachFrameFlagstoneTopPixelsUnchanged": 120548,
+    "eachFrameScreenAndPostsPixelsUnchanged": 112161,
+    "flagstonesGeometryUnchanged": 88,
+    "terrainVerticesVerified": 108671,
+    "terrainIndicesVerified": 648000,
+    "mesaDenseProbeSamples": 243200,
+    "mesaOuterControlUnchangedSamples": 123300,
+    "dayAdditiveIrradianceZero": true
+  },
+  "notClaimed": [
+    "Any Windows/Electron, hardware GPU, frame rate or whole-map review.",
+    "Full art approval or global exposure/lighting improvement.",
+    "Change to movement, actor or save. Crossfading light slots remain matched within each fixed scene.",
+    "No blanket inference for all routes, left side or every position/time from a fixed right gallery view."
+  ],
+  "reportSha256": "3ce955bc601cdfd2bf29a7dd40bcabc798fffb7900362a7644b2e1af7671b8ec"
+}
