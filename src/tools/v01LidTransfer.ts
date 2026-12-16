@@ -36,7 +36,7 @@ const vertex = /* glsl */ `
   uniform highp sampler2D fyStromaUV;
   uniform mat4 fyLocal;
   uniform vec2 fyXRange;
-  varying vec3 fyRadial;
+  varying vec4 fyRadial;
   varying vec3 fyPigment;
 `;
 const project = /* glsl */ `
@@ -45,26 +45,35 @@ const project = /* glsl */ `
   vec4 fyPair = texelFetch(fyStromaUV, ivec2(gl_VertexID, 0), 0);
   fyPigment.xy = (fyPair.rb + 256.0 * fyPair.ga) / 257.0;
   fyPigment.z = (position.x - fyXRange.x) * fyXRange.y;
-  fyRadial = mat3(fyLocal) * position;
+  vec3 fyR = mat3(fyLocal) * position;
+  fyRadial = vec4(fyR, dot(fyR, fyR));
 `;
 const fragment = /* glsl */ `
   uniform highp sampler2D fyLidField, fyEyeAlbedo;
   uniform float fyMotion;
-  varying vec3 fyRadial;
+  varying vec4 fyRadial;
   varying vec3 fyPigment;
 `;
 const transfer = /* glsl */ `
   vec4 fyResolved = texture2D(map, vMapUv);
   if (fyMotion > 0.0) {
     // Lambert azimuthal chart of a direction in the parent (head) basis.
-    vec3 fyD = normalize(fyRadial);
+    vec3 fyD = normalize(fyRadial.xyz);
     vec2 fyQ = fyD.xy * inversesqrt(max(2.0 * (1.0 + fyD.z), 1.e-7));
     float fyAtt = texture2D(fyLidField, 0.5 + fyQ / vec2(1.8, 0.9)).r;
     // Native Perilimbal warmth ramp belongs to the eye, not to the face.
     float fyT = clamp((abs(fyPigment.z - 0.5) - 0.216) / 0.228, 0.0, 1.0);
     vec3 fyTone = mix(vec3(1.0), vec3(1.0, 0.50888175, 0.46778405), fyT);
     vec3 fyBase = texture2D(fyEyeAlbedo, fyPigment.xy).rgb * fyTone;
-    fyResolved.rgb = mix(fyResolved.rgb, fyBase * (fyAtt * fyAtt), fyMotion);
+    // At a grazing AA edge, a covered sample need not contain the pixel
+    // centre. For any *interior* interpolation, convexity guarantees
+    // |sum(w*r)|^2 <= sum(w*|r|^2), even with perspective-correct weights.
+    // Fall back to the native sample only on proven extrapolation. Use
+    // squared millimetres for this metre-scale asset; fade across 0.25 to 1.
+    // No dependence on screen size, face angle, clip time or pixel mask.
+    float fyExcess = 1.e6 * (dot(fyRadial.xyz, fyRadial.xyz) - fyRadial.w);
+    float fyTrust = 1.0 - smoothstep(0.25, 1.0, fyExcess);
+    fyResolved.rgb = mix(fyResolved.rgb, fyBase * (fyAtt * fyAtt), fyMotion * fyTrust);
   }
   diffuseColor *= fyResolved;
 `;
@@ -114,7 +123,7 @@ function bind({ outer, pigment, key, count }: NonNullable<ReturnType<typeof pair
     shader.vertexShader = vertex + shader.vertexShader.replace('#include <uv_vertex>', project);
     shader.fragmentShader = fragment + shader.fragmentShader.replace('#include <map_fragment>', transfer);
   };
-  material.customProgramCacheKey = () => 'FY.V01.lid-transfer.1';
+  material.customProgramCacheKey = () => 'FY.V01.lid-transfer.2c';
   material.needsUpdate = true;
   const unbind = () => {
     material.removeEventListener('dispose', unbind);

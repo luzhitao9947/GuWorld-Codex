@@ -1,0 +1,400 @@
+{
+ "Y01toY02": {
+  "14ActiveOrthographicFrames": {
+   "all": {
+    "changed": 140,
+    "max": 22,
+    "n": 29030400
+   },
+   "beyond": {
+    "changed": 48,
+    "max": 19,
+    "n": 27671654
+   },
+   "center": {
+    "changed": 36,
+    "max": 22,
+    "n": 1267964
+   },
+   "fringe": {
+    "changed": 28,
+    "max": 7,
+    "n": 55246
+   },
+   "visible": {
+    "changed": 64,
+    "max": 22,
+    "n": 1303500
+   }
+  },
+  "maxEightConnectedOver12All47": 1,
+  "perspectiveF56And75Changed": [
+   10,
+   6
+  ]
+ },
+ "base": "b242805c24c8caadd6175a27b543179b901ceda5",
+ "build": {
+  "beforeAndAfterSourceRoundTrip": 72,
+  "candidateSHA256": "0700b7359bfd30f9ad9c9e7c4b8a207a0e001675b58ecd4412da448885b691d4",
+  "candidateStudio": "assets/artStudio-CUU1GZbG.js",
+  "forwardReverseMotion": {
+   "forward": 3201,
+   "maxMotionWeightMismatch": 0,
+   "reverse": 3201,
+   "separateBlinkZeroWeight": 641
+  },
+  "gameSHA256": "9e4a8cfdb9e7753b079c6bb2da42bcb2a97364f46e9defee5822867f0e5b9492",
+  "onlyChanged": "art-studio.html and its Art Studio bundle",
+  "sameShaderInputs": [
+   {
+    "attenuation": "c03a5c5cb7fac5cd7b7ebe91b8ac3ba04cc0d9a78fecf59e5dbbb4a3a77b28fb",
+    "gpuBytesAtRGBA8": 74800,
+    "uv": "a2113e18167a46df88f9a63344cb487b0b63240b479b5099950a32f3bb32d2f1"
+   },
+   {
+    "attenuation": "d2a6b4ca618f539016a04fe3825cfdff40d92d291009cd2af022610c910eb15e",
+    "gpuBytesAtRGBA8": 74752,
+    "uv": "5a3628ebaba56daaa4ff72b96abd073e626f2c5acebfdf445bedf2635aadc51b"
+   }
+  ],
+  "typecheck": true,
+  "unchangedOf92": 90
+ },
+ "environment": {
+  "DPR": 1,
+  "assetImport": "real UI control; exact input bytes and loader SHA-256; 23 meshes, 309312 triangles; no stock Export",
+  "browser": "Chromium 158.0.8127.0",
+  "depthBits": 24,
+  "errors": [],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "sampleBuffers": 1,
+  "samples": 4,
+  "size": [
+   1920,
+   1080
+  ],
+  "tone": [
+   4,
+   1,
+   "srgb"
+  ],
+  "warnings": []
+ },
+ "id": "Y02 / V01 Art Studio only",
+ "limits": [
+  "Original V01 still mixes shell colour into the nine disputed resolved pixels. Only the added Y01 tint is removed. The AA-off draw is diagnostic, not a fix or proof of a universal driver defect.",
+  "The original separate blink profile residual remains. Real RGB is not identical at every foreground eye sample; MSAA resolves multiple contributions. This does not change eye size or the facial contour.",
+  "The four extra views are unpaired and excluded. No extrapolation to all resolutions, simultaneous actions, true refraction, animated lid shadows, Windows GPU, W01 or gameplay."
+ ],
+ "method": "Use the eye-centred second moment carried in fyRadial.w. For a convex interpolation, squared norm of the first moment cannot exceed the second. Blend out the added Y01 RGB only where excess is positive (0.25 to 1.0 square millimetres). Not every extrapolation is detected. No face angle or screen mask, discard, depth, alpha, camera, AA, animation, texture or geometry change.",
+ "oldStrictMask": {
+  "V01vsY01": 48,
+  "V01vsY02": 0,
+  "added": 0,
+  "method": "Unchanged registered pixel-centre visibility against GLB depth plus original three-pixel tolerance. Strict count only for these 24 supplemental orthographic gaze images.",
+  "oldPixelsRestored": 48,
+  "orthographicGaze": 24,
+  "outsideSamples": 47689558
+ },
+ "pairedScreens": {
+  "allThreeEqual": 31,
+  "count": 47,
+  "disposedOncePerTexture": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "matrixSHA256": "2e99ea270170d73239e36e18fb18cb0002a2487a5385c41f30613e3b7b69f67b",
+  "max8ConnectedOver12": 1,
+  "max8ConnectedOver5": 3,
+  "sameAfterClipSwitchAndRestore": true,
+  "sameAsY01": 34,
+  "shellPositiveControlsPreserved": 10,
+  "skinControlsIdentical": 10,
+  "strictChanged": 0,
+  "strictN": 47689558,
+  "unpaired": 4
+ },
+ "retainedTransfer": {
+  "east75": {
+   "region": 465,
+   "selected5pxJumpsAbove45": [
+    100,
+    0,
+    0
+   ]
+  },
+  "front56": {
+   "median8pxJump": [
+    101.059,
+    13.5748,
+    13.5748
+   ],
+   "region": 175
+  },
+  "front75": {
+   "median8pxJump": [
+    113.1272,
+    17.7192,
+    17.7192
+   ],
+   "region": 397
+  },
+  "labels": [
+   "V01",
+   "Y01",
+   "Y02"
+  ],
+  "nasalSkinRGBunchangedV01toY02": {
+   "east56": [
+    1187,
+    1207
+   ],
+   "east75": [
+    1652,
+    1652
+   ]
+  }
+ },
+ "source": {
+  "assetTag": "V01",
+  "bytes": 36033236,
+  "exactGLBSHA256": "6ee011985aeca69776af3b253fe7347783625088a711ab0b0097f71beb63481f",
+  "gitBlobAfter": "93c519bfe08110a027bb6ca4a0fec5506a2bc233",
+  "gitBlobBefore": "77933336fc25891cb7da4518d45e1bef5af6d9c6",
+  "patchSHA256": "3c28d7b40aee9654609b3edb49b0b9faa294e16825bc4a9497ba60a924d7b388",
+  "path": "src/tools/v01LidTransfer.ts",
+  "sha256": "88d2dd74c864d269d6ecf9fd7c45f07a1b9d7f0887e7fab50cf14052a6496e75",
+  "unchangedFullHashGate": true
+ },
+ "stage": "Isolated inspection candidate. Not a gameplay replacement or art sign-off.",
+ "witness": {
+  "actualImagesSHA256": [
+   "2ca87763b3b2898b7af020c1c6e4fa491d4958b90d471cde2ad5c7f83eadf02a",
+   "915e35a7f747c42c24cdb2cc92f1e79b09dd40c0653463f0879821ee0b77e3ca",
+   "378e23a5ba354d7f7ac3061ad99b43046e91834e8b9fde9635caf4a02cccb244"
+  ],
+  "camera": "Original orthographic inspection probe, same scene and renderer.",
+  "changedWithoutShellWitness": 0,
+  "changesV01toY01": 79359,
+  "clip": "Gaze_U01_Bilateral",
+  "coveredSkin": [
+   0,
+   0,
+   0
+  ],
+  "equalWholeScreenMagentaGreenAllThree": true,
+  "greenSHA256": "0b4aeece4ed6ee98d19f56f1a3be810b7faed7f2b9b315a211467e159554f595",
+  "magentaSHA256": "31ae0b816f2a383591fde9657e7ab88f13daa59fcf2d9ae62934266b0fb830f9",
+  "nativeFrame": 75,
+  "positive": [
+   255,
+   255
+  ],
+  "resolvedPixels": [
+   [
+    1123,
+    404,
+    64,
+    0,
+    [
+     153,
+     130,
+     122
+    ],
+    [
+     147,
+     126,
+     119
+    ],
+    [
+     153,
+     130,
+     122
+    ]
+   ],
+   [
+    348,
+    408,
+    64,
+    0,
+    [
+     168,
+     143,
+     133
+    ],
+    [
+     155,
+     133,
+     125
+    ],
+    [
+     168,
+     143,
+     133
+    ]
+   ],
+   [
+    1116,
+    417,
+    64,
+    0,
+    [
+     165,
+     144,
+     137
+    ],
+    [
+     159,
+     141,
+     134
+    ],
+    [
+     165,
+     144,
+     137
+    ]
+   ],
+   [
+    1109,
+    430,
+    64,
+    0,
+    [
+     166,
+     147,
+     139
+    ],
+    [
+     161,
+     144,
+     136
+    ],
+    [
+     166,
+     147,
+     139
+    ]
+   ],
+   [
+    1108,
+    432,
+    64,
+    0,
+    [
+     166,
+     146,
+     138
+    ],
+    [
+     163,
+     144,
+     137
+    ],
+    [
+     166,
+     146,
+     138
+    ]
+   ],
+   [
+    329,
+    447,
+    64,
+    0,
+    [
+     163,
+     135,
+     126
+    ],
+    [
+     159,
+     136,
+     127
+    ],
+    [
+     163,
+     135,
+     126
+    ]
+   ],
+   [
+    328,
+    449,
+    64,
+    0,
+    [
+     150,
+     121,
+     112
+    ],
+    [
+     148,
+     123,
+     114
+    ],
+    [
+     150,
+     121,
+     112
+    ]
+   ],
+   [
+    327,
+    451,
+    64,
+    0,
+    [
+     136,
+     106,
+     97
+    ],
+    [
+     134,
+     108,
+     100
+    ],
+    [
+     136,
+     106,
+     97
+    ]
+   ],
+   [
+    337,
+    702,
+    128,
+    0,
+    [
+     145,
+     124,
+     118
+    ],
+    [
+     135,
+     113,
+     109
+    ],
+    [
+     145,
+     124,
+     118
+    ]
+   ]
+  ],
+  "rowLegend": [
+   "x",
+   "y",
+   "sentinelMaxRGBDelta",
+   "Y01noAADiagnosticDelta",
+   "V01",
+   "Y01",
+   "Y02"
+  ],
+  "seconds": 1.375,
+  "test": "Instrument only two shell fragment RGB outlets after the existing output. Probe off and restored match the unmodified native frame. Each product kept its own draw order; between V01 and Y01 only two disjoint inner irises exchanged order (268.68 px screen gap).",
+  "yaw": 51
+ }
+}
