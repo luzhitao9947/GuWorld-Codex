@@ -692,7 +692,10 @@ export function carvedPoemDoor(lib: TextureLibrary, lines: string[], title: stri
         for (let x = 0; x < w; x++) {
           const n = noise2((x / w) * 6, (y / h) * 7.5, 5) * 0.5 + 0.5;
           const vein = Math.abs(noise2((x / w) * 9 + 3, (y / h) * 11 + 1, 3));
-          const v = 104 + n * 44 - (vein < 0.05 ? 26 : 0);
+          const edge = Math.min(x, w - x, y, h - y);
+          const patina = Math.min(1, edge / 62) * Math.min(1, (h - y) / 145);
+          const grit = hashNoise(x, y, 79) - 0.5;
+          const v = 44 + n * 36 + patina * 28 + grit * 11 - (vein < 0.05 ? 13 : 0);
           const i = (y * w + x) * 4;
           img.data[i] = v * 1.02;
           img.data[i + 1] = v;
@@ -708,19 +711,21 @@ export function carvedPoemDoor(lib: TextureLibrary, lines: string[], title: stri
       ctx.lineWidth = 3;
       ctx.strokeRect(31, 34, w - 62, h - 68);
 
-      const font = '"Kaiti SC","STKaiti","KaiTi","Noto Serif SC","Songti SC",serif';
+      const font = '"Kaiti SC","STKaiti","KaiTi","Noto Serif SC","Noto Serif CJK SC","Songti SC",serif';
       const carveText = (text: string, x: number, y: number, size: number): void => {
         ctx.font = `bold ${size}px ${font}`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
-        ctx.fillStyle = 'rgba(226,218,198,0.55)';
-        [...text].forEach((ch, i) => ctx.fillText(ch, x + 2, y + i * size * 1.12 + 3));
-        ctx.fillStyle = 'rgba(30,27,22,0.92)';
-        [...text].forEach((ch, i) => ctx.fillText(ch, x, y + i * size * 1.12));
+        ctx.fillStyle = 'rgba(19,21,20,0.93)';
+        [...text].forEach((ch, i) => ctx.fillText(ch, x - 2, y + i * size * 1.16 - 2));
+        ctx.fillStyle = 'rgba(222,205,153,0.88)';
+        [...text].forEach((ch, i) => ctx.fillText(ch, x, y + i * size * 1.16));
       };
-      const x0 = w - 118;
-      lines.forEach((line, c) => carveText(line, x0 - c * 92, 96, 62));
-      carveText(title, 70, 96, 34);
+      // Two twelve-glyph lines overflowed the bottom of the stone. Read right
+      // to left in four vertical half-lines, retaining both punctuation marks.
+      const verse = lines.flatMap(line => line.match(/[^，。]+[，。]?/gu) ?? []);
+      verse.forEach((column, i) => carveText(column, 417 - i * 86, 92, 58));
+      carveText(title, 75, 111, 32);
       ctx.fillStyle = 'rgba(168,48,34,0.88)';
       ctx.fillRect(50, h - 128, 42, 42);
       ctx.fillStyle = 'rgba(240,226,206,0.95)';
