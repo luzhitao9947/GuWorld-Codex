@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import type { CombatState } from '../engine/combat';
 import { registerEmitter } from './lightPool';
+import { wolfEar, wolfEye, wolfFang, wolfMandible, wolfNose, wolfRuff, wolfSkull } from './wolfPortrait';
 import { boarHide, strawTexture, thunderVeins, wolfFur, type TextureLibrary } from './textures';
 
 export type BeastKind = 'boar' | 'guardian' | 'wolf' | 'alpha' | 'puppet';
@@ -172,8 +173,21 @@ function buildWolf(texLib: TextureLibrary, alpha: boolean): BeastRig {
     sheenRoughness: 0.5,
     sheenColor: new THREE.Color(0xa8c4e6),
   });
-  const eyeMat = new THREE.MeshBasicMaterial({ color: alpha ? 0x9ef0ff : 0x72ccff });
-  const fangMat = new THREE.MeshStandardMaterial({ color: 0xf0eee6, roughness: 0.25 });
+  const eyeMat = new THREE.MeshBasicMaterial({ color: alpha ? 0x9ef0ff : 0x72ccff, vertexColors: true });
+  // The former fang slot shades the whole portrait. Reuse the slate fur as
+  // a detail layer over painted markings; do not allocate another texture.
+  const coat = new THREE.MeshPhysicalMaterial({
+    vertexColors: true,
+    color: new THREE.Color(6.4, 6.4, 6.4),
+    map: furTex,
+    roughness: 0.78,
+    sheen: 0.24,
+    sheenRoughness: 0.6,
+    sheenColor: new THREE.Color(0x9fb6d0),
+    emissiveMap: furTex,
+    emissive: bodyMat.emissive,
+    emissiveIntensity: bodyMat.emissiveIntensity * 0.055,
+  });
 
   // Articulated 2-part canine spine (front ribcage + flexing hind pelvis)
   const spineRoot = new THREE.Group();
@@ -189,45 +203,25 @@ function buildWolf(texLib: TextureLibrary, alpha: boolean): BeastRig {
   chest.castShadow = true;
   frontBody.add(chest);
 
-  const ruff = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.48, 9), maneMat);
-  ruff.rotation.x = Math.PI * 0.55;
-  ruff.position.set(0, 0.12, 0.48);
+  const ruff = new THREE.Mesh(wolfRuff(alpha), coat);
   frontBody.add(ruff);
 
-  // Articulated Head + Snapping Lower Jaw
+  // Articulated head and jaw. Mesh data is local to the existing pivots.
   const head = new THREE.Group();
   head.position.set(0, 0.22, 0.66);
   frontBody.add(head);
-
-  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.19, 14, 10), bodyMat);
-  skull.scale.set(0.88, 0.92, 1.15);
+  const skull = new THREE.Mesh(wolfSkull(alpha), coat);
   skull.castShadow = true;
-  head.add(skull);
-
-  const upperMuzzle = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.112, 0.34, 8), bodyMat);
-  upperMuzzle.rotation.x = Math.PI * 0.52;
-  upperMuzzle.position.set(0, -0.02, 0.24);
-  head.add(upperMuzzle);
+  head.add(skull, new THREE.Mesh(wolfNose(), coat));
 
   const jaw = new THREE.Group();
   jaw.position.set(0, -0.07, 0.08);
-  const lowerMuzzle = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.045, 0.26), maneMat);
-  lowerMuzzle.position.set(0, 0, 0.14);
-  jaw.add(lowerMuzzle);
-  for (const sx of [-0.042, 0.042]) {
-    const fang = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.055, 5), fangMat);
-    fang.position.set(sx, 0.032, 0.23);
-    jaw.add(fang);
-  }
+  jaw.add(new THREE.Mesh(wolfMandible(), coat));
+  for (const side of [-1, 1]) jaw.add(new THREE.Mesh(wolfFang(side), coat));
   head.add(jaw);
 
-  for (const sx of [-1, 1]) {
-    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.23, 5), maneMat);
-    ear.position.set(sx * 0.11, 0.21, -0.02);
-    ear.rotation.z = -sx * 0.18;
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.027, 8, 8), eyeMat);
-    eye.position.set(sx * 0.095, 0.05, 0.14);
-    head.add(ear, eye);
+  for (const side of [-1, 1]) {
+    head.add(new THREE.Mesh(wolfEar(side), coat), new THREE.Mesh(wolfEye(side), eyeMat));
   }
 
   // Articulated Hind Pelvis + Tail
@@ -318,6 +312,7 @@ function buildWolf(texLib: TextureLibrary, alpha: boolean): BeastRig {
         spineRoot.rotation.z = damp(spineRoot.rotation.z, Math.PI * 0.5, 8, dt);
         spineRoot.position.y = damp(spineRoot.position.y, 0.24, 8, dt);
         bodyMat.emissiveIntensity = damp(bodyMat.emissiveIntensity, 0, 5, dt);
+        coat.emissiveIntensity = damp(coat.emissiveIntensity, 0, 5, dt);
         for (const l of arcLines) l.visible = false;
         return;
       }
@@ -370,6 +365,8 @@ function buildWolf(texLib: TextureLibrary, alpha: boolean): BeastRig {
         bodyMat.emissive.setHex(alpha ? 0x6ac2ff : 0x3f8de0);
         bodyMat.emissiveIntensity = pulse;
       }
+      coat.emissive.copy(bodyMat.emissive);
+      coat.emissiveIntensity = bodyMat.emissiveIntensity * (inp.hitFlash > 0 ? 1 : 0.055);
     },
   };
 }
