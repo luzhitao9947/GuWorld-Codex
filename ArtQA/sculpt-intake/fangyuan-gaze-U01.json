@@ -1,0 +1,95 @@
+{
+  "round": "U01",
+  "state": "Manually keyed native Blender gaze acting, technical WIP; no game or art approval",
+  "source": {
+    "asset": "FangYuan_Boot_T01.blend",
+    "sha256": "8a2f9d36b6534fcac07cf11afe25f495693154812d1d31b0e4e98cf6f67b6091",
+    "blinkLineage": "P01 → T01 → U01; LidSeal_M01 relative to LidRest_M01"
+  },
+  "candidate": {
+    "asset": "FangYuan_Gaze_U01.blend",
+    "sha256": "d2262c69ac170dae58ae4af8d008a23c0901518e9c33c48d4e5db55bdfd342a2",
+    "bytes": 13786022,
+    "method": "Blender GUI keyed optical surface rotation around existing native pivots. Two new reversible actions FY_U01_Gaze.L and .R, no gaze driver or runtime target. Borrowed the existing character's calm glance and look-away as acting reference; no dialogue or scene implementation.",
+    "frames": {
+      "neutral": [
+        42,
+        48
+      ],
+      "fixation": [
+        52,
+        64
+      ],
+      "averted": [
+        70,
+        84
+      ],
+      "neutralReturn": [
+        88,
+        92
+      ],
+      "fps": 24
+    },
+    "holdMeanYawDegrees": [
+      8.79,
+      -9.73
+    ],
+    "detailedTransitionConvergenceDegrees": [
+      1.2151,
+      2.2577
+    ]
+  },
+  "audit": {
+    "independentNativeSamples": 365,
+    "independentTimelineStepFrames": 0.25,
+    "independentSampledRange": [
+      1,
+      92
+    ],
+    "authorGazeSamples": 401,
+    "authorGazeStepFrames": 0.125,
+    "preservedOriginalObjects": 21,
+    "preservedOriginalActions": 4,
+    "changedOpticalLayerMatrices": 4,
+    "unchangedLidDeformPoints": 532,
+    "savedCameraTransformsPreserved": 8,
+    "preservedMaterials": 21,
+    "preservedPackedImages": 8,
+    "neutralFrameIntervalsBitExact": [
+      [
+        1,
+        48
+      ],
+      [
+        88,
+        92
+      ]
+    ],
+    "unbindRebindCheckpoints": 15
+  },
+  "matchedFrames": {
+    "condition": "Native Cycles 40 spp matched light, camera, exposure and seed per view. f56 fixation and f75 averted; same native asset and body pose, not an asset before/after.",
+    "frontPixels": [
+      1344,
+      576
+    ],
+    "obliquePixels": [
+      1140,
+      620
+    ],
+    "obliqueYawDegrees": 51,
+    "frontOriginalSHA256": [
+      "37197e78543eca11ce3d3e3a604d7fcd1910489e06a465325dd33b28aa6bb0b2",
+      "f94a43701df0450893b8a1952a147272d6aa08b952b9bfe85e0a9285e64a78f5"
+    ],
+    "obliqueOriginalSHA256": [
+      "55cfbb356ba6d04ec7d75096661c679498f150dde2f28a65b72116ecd94c584b",
+      "5f2762fd54ad8c0db058679477bac68d46ddf8579a03bde4fa619aa778f8d03c"
+    ]
+  },
+  "limits": [
+    "Original eye-socket contact and inner corner dark wedge remain. The nine primary peak-blink stress views show no added projected exposure; near-profile forced-combination +81.5° only clear outer shell gain measured 0.000357 mm², no directly exposed iris gain. That pose is not a simultaneous native action frame.",
+    "Displayed pupil movement is a render with original optics, while paired pupil target metrics are geometry, not optical-refraction precision.",
+    "No enlarging eyelid aperture, new facial sculpt or retopo. No game integration, NPC/player swap, story transfer, engine parity, Windows or GPU test. No ART APPROVED."
+  ]
+}
