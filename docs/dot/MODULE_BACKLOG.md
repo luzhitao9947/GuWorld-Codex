@@ -20,3 +20,5 @@
 - 方源 P01：手工调睑缘、内眼角材质和八个下睑控制点；不改变眼裂尺寸、视线或动作。旧眼窝暗角仍在，未接游戏；见 [P01 证据](../../ArtQA/sculpt-intake/fangyuan-rim-P01.json)。
 
 - 学堂 S03：右侧台板穿模在真实 26 个采样中 11→0，保留原地面路线、木梯与封门；V13 昼夜图已复验，V13b 另通过 13 次测试档继续。近景镜头、手袖、石板鞋底仍需打磨；未验 Windows。见 [S03 报告](../art-recovery/ACADEMY_PORCH_S03_ZH.md)。
+
+- 方源 Q01：确认开发检查室读取同一份 Blender 原生导出 GLB，复核眼部可移植材质和命名眨眼通道；原有脸型未变，非整身绑定、未替换游戏角色。见 [Q01 证据](../../ArtQA/sculpt-intake/fangyuan-import-Q01.json)。

@@ -1,0 +1,72 @@
+{
+  "round": "Q01",
+  "state": "Exact-file Blender-derived GLB inspection-room WIP, not gameplay",
+  "input": {
+    "native_asset": "FangYuan_Rim_P01.blend",
+    "sha256": "212ffaaf54b555db3f49b537a5ead92b2b1682ae27b62148daeedc705f748e48"
+  },
+  "output": {
+    "asset": "FangYuan_Q01.glb",
+    "bytes": 32931328,
+    "sha256": "d69030f1cc000bd497a41f8bf9ae938d34f56962295d6150c03eab0ae2b99927"
+  },
+  "inspection": {
+    "source_ref": "9bccb4779c52bba6b43dd8ac4d1166c5c53ba9ce",
+    "path": "Art Studio file input -> GLTFLoader.parseAsync",
+    "file_sha_matches_parser": true,
+    "stock_hidden": true,
+    "export_calls": 0,
+    "visible_meshes": 20,
+    "triangles": 239680,
+    "verified_pose_readbacks": 34,
+    "matching_eye_visibility_masks": 42,
+    "unchanged_page_repeats_exact": "10/10",
+    "profiles_iris_rgb_median": {
+      "direct": [
+        149,
+        107,
+        90
+      ],
+      "calibrated": [
+        57,
+        44,
+        38
+      ],
+      "native_reference": [
+        51,
+        42,
+        38
+      ]
+    },
+    "morph": "LidSeal_M01 relative to LidRest_M01; actual action/mesh readback, not stock controls",
+    "blink_fps": 24,
+    "frames": [
+      1,
+      2.5,
+      4,
+      5,
+      7,
+      9
+    ],
+    "weights": [
+      0,
+      0.5,
+      1,
+      1,
+      0.5,
+      0
+    ],
+    "validator": {
+      "errors": 0,
+      "warnings": 0,
+      "info": 15
+    },
+    "independent_report_sha256": "95e2a008bea3920f53c5383efbcda7ef1e4b6c6e7b9afb2c84707138adc83d07"
+  },
+  "limits": [
+    "Portable static texture bake is not live Cycles refraction; +90 degree glint not transferred.",
+    "Original skin in inner eye corner and inherited tiny +90 degree lid gap remain.",
+    "L01 partial arm frozen for preview; no full locomotion rig.",
+    "Game NPC/player, world, saves, and production source unchanged. No Windows, hardware or art approval."
+  ]
+}
