@@ -22,3 +22,4 @@
 - 学堂 S03：右侧台板穿模在真实 26 个采样中 11→0，保留原地面路线、木梯与封门；V13 昼夜图已复验，V13b 另通过 13 次测试档继续。近景镜头、手袖、石板鞋底仍需打磨；未验 Windows。见 [S03 报告](../art-recovery/ACADEMY_PORCH_S03_ZH.md)。
 
 - 方源 Q01：确认开发检查室读取同一份 Blender 原生导出 GLB，复核眼部可移植材质和命名眨眼通道；原有脸型未变，非整身绑定、未替换游戏角色。见 [Q01 证据](../../ArtQA/sculpt-intake/fangyuan-import-Q01.json)。
+- 方源 R01：Blender 原生赤足迈步、回位和裙摆随动样稿；641 个采样时点无新增皮肤与裙摆穿插，实拍同姿旧袍与绑定后相比 84→0 对。仍有局部折角与布料拉伸，未做完整步态、靴子、游戏接入或 Windows。见 [R01 证据](../../ArtQA/sculpt-intake/fangyuan-step-R01.json)。
