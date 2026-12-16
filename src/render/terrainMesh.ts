@@ -4,9 +4,10 @@
 // animated bamboo-canopy dappled sunlight shader that makes the mountain floor breathe with wind.
 
 import * as THREE from 'three';
+import { seatSpringBed } from './springBed';
 import { ACADEMY } from './academy';
 import { academyApronGLSL, academyGrassAt } from './academyYard';
-import { WORLD, fbm, LANDMARKS } from '../engine/terrain';
+import { WORLD, fbm, heightAt, LANDMARKS } from '../engine/terrain';
 import { bambooLitter, type TextureLibrary } from './textures';
 import { WORLD_BATCH_COUNT, type TerrainStripeResult, type WorldWorkerPool } from './workerPool';
 
@@ -100,6 +101,8 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
   geo.setAttribute('aSplat', new THREE.BufferAttribute(splats, 4));
   geo.setAttribute('aExtra', new THREE.BufferAttribute(extra, 2));
   geo.setIndex(new THREE.BufferAttribute(indices, 1));
+  const sp = LANDMARKS.springAltar;
+  seatSpringBed(geo, sp.x, heightAt(sp.x, sp.z), sp.z);
   geo.computeBoundingSphere();
 
   // Nearest-vertex lookup into the baked splat map: what actually grows at a world position. The grid is square

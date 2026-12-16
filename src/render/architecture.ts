@@ -12,6 +12,7 @@
 //   - Flower Wine Monk inheritance fissure, animated carved stone door & golden Earth Store Flower
 
 import * as THREE from 'three';
+import { keyStoneFoot, seatSpringBed } from './springBed';
 import { academyRoof, dressTimber, ACADEMY } from './academy';
 import { academyPaving } from './academyYard';
 import { academyPaper, academyThreshold, fitAcademyPaper, paperCut, shelterLight } from './academyEntry';
@@ -1420,6 +1421,7 @@ function buildSpiritSpringCave(mats: Mats, texLib: TextureLibrary, colliders: Bo
   floorGeo.setAttribute('position', new THREE.Float32BufferAttribute(floorPos, 3));
   floorGeo.setIndex(floorIdx);
   floorGeo.computeVertexNormals();
+  seatSpringBed(floorGeo, 0, 0, 0);
   const floor = new THREE.Mesh(floorGeo, mats.rockGrotto);
   floor.receiveShadow = true;
   grotto.add(floor);
@@ -1788,7 +1790,7 @@ function updateCavern(cave: SpiritSpringCave, sky: CavernSky, time: number, grot
 const lanternMats = new Map<string, THREE.Material>();
 
 /** Classical hexagonal stone lantern (石灯笼) with a warm paper-lit fire box. */
-export function buildStoneLantern(texLib: TextureLibrary, glow = 1.5): THREE.Group {
+export function buildStoneLantern(texLib: TextureLibrary, glow = 1.5, footDepth = 0): THREE.Group {
   const g = new THREE.Group();
   // Shared materials so every lantern in the world merges into the static architecture batches
   const stone = lanternMats.get('stone') ?? texLib.pbrMaterial('rock_face_03', 1, 1, { color: 0x565f5a, roughness: 0.88 });
@@ -1812,7 +1814,8 @@ export function buildStoneLantern(texLib: TextureLibrary, glow = 1.5): THREE.Gro
     g.add(m);
     return m;
   };
-  add(new THREE.CylinderGeometry(0.36, 0.42, 0.14, 6), 0.07);
+  const base = new THREE.CylinderGeometry(0.36, 0.42, 0.14, 6, footDepth > 0 ? 2 : 1);
+  add(keyStoneFoot(base, footDepth), 0.07);
   add(new THREE.CylinderGeometry(0.2, 0.27, 0.16, 6), 0.22);
   add(new THREE.CylinderGeometry(0.1, 0.125, 0.76, 10), 0.68);
   add(new THREE.CylinderGeometry(0.31, 0.22, 0.12, 6), 1.12);

@@ -11,6 +11,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { Rng } from '../engine/rng';
 import { LANDMARKS, STREAM_POINTS, heightAt, streamSurfaceAt } from '../engine/terrain';
 import { buildStoneLantern } from './architecture';
+import { keyStoneFoot } from './springBed';
 import { createGlowPoints } from './glowPoints';
 import { markOverlay } from './layers';
 import { softSprite, waterNormal, type TextureLibrary } from './textures';
@@ -513,7 +514,8 @@ export class WaterRig {
 
     // The pool is a raised basin: a stone drum carries its floor clear of the cavern floor
     const basinWall = new THREE.Mesh(
-      new THREE.CylinderGeometry(5.25, 5.55, 1.4, 56, 1, true),
+      // The downhill lip used to stop up to 18.4 cm above the cave floor.
+      keyStoneFoot(new THREE.CylinderGeometry(5.25, 5.55, 1.4, 56, 2, true), 0.30),
       texLib.pbrMaterial('mossy_rock', 10, 1, { color: 0x46524d, roughness: 0.9, side: THREE.DoubleSide }),
     );
     basinWall.position.y = -0.5;
@@ -607,11 +609,13 @@ export class WaterRig {
 
     // Pairs of warm stone lanterns flanking the walkway so visitors read as lit figures, not silhouettes. Each
     // lantern carries its own light at the fire box: set on the axis they only grazed the cave walls beside them.
-    for (const lz of [-4.7, -8.6]) {
+    for (const [lz, onRim] of [[-4.7, true], [-8.6, false]] as const) {
       for (const sx of [-1, 1]) {
         const lx = sx * 1.95;
         const ly = Math.max(-0.02, heightAt(sp.x + lx, sp.z + lz) - spY);
-        const lantern = buildStoneLantern(texLib, 1.9);
+        // The inner edge now rests on the bed, not on a lump of dry land.
+        // In group space the bed top is +0.16; key the foot into it by 4 cm.
+        const lantern = buildStoneLantern(texLib, 1.9, onRim ? Math.max(0, ly - 0.12) : 0);
         lantern.position.set(lx, ly, lz);
         springGrp.add(lantern);
         const light = new THREE.PointLight(0xffb272, 2.3, 13, 1.5);
