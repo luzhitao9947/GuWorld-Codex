@@ -15,6 +15,7 @@ import * as THREE from 'three';
 import { dryingYard } from './dryingYard';
 import { dressHouse, settlementPalette, type Settlement } from './settlementCraft';
 import { settlementRoof } from './settlementRoof';
+import { keyStoneFoot, seatSpringBed } from './springBed';
 import { academyRoof, dressTimber, ACADEMY } from './academy';
 import { academyPaving } from './academyYard';
 import { academyPaper, academyThreshold, fitAcademyPaper, paperCut, shelterLight } from './academyEntry';
@@ -28,6 +29,7 @@ import { markOverlay } from './layers';
 import { dressHunterCamp } from './hunterCamp';
 import { mergeStaticMeshes } from './mergeStatic';
 import { ancestralStele, carvedPoemDoor, lanternPaper, latticeWindow, signBoard, softSprite, type TextureLibrary } from './textures';
+import { WINE_DOOR, doorGround, fissureOutcrops, poseWineBud, wineBud, wineDoorTrim, wineFlags, winePlinth, wineVault } from './heritage';
 import { makeRockGeometry, makeRockMaterial, weldShell } from './rock';
 
 export interface BoxCollider {
@@ -1447,6 +1449,7 @@ function buildSpiritSpringCave(mats: Mats, texLib: TextureLibrary, colliders: Bo
   floorGeo.setAttribute('position', new THREE.Float32BufferAttribute(floorPos, 3));
   floorGeo.setIndex(floorIdx);
   floorGeo.computeVertexNormals();
+  seatSpringBed(floorGeo, 0, 0, 0);
   const floor = new THREE.Mesh(floorGeo, mats.rockGrotto);
   floor.receiveShadow = true;
   grotto.add(floor);
@@ -1815,7 +1818,7 @@ function updateCavern(cave: SpiritSpringCave, sky: CavernSky, time: number, grot
 const lanternMats = new Map<string, THREE.Material>();
 
 /** Classical hexagonal stone lantern (石灯笼) with a warm paper-lit fire box. */
-export function buildStoneLantern(texLib: TextureLibrary, glow = 1.5): THREE.Group {
+export function buildStoneLantern(texLib: TextureLibrary, glow = 1.5, footDepth = 0): THREE.Group {
   const g = new THREE.Group();
   // Shared materials so every lantern in the world merges into the static architecture batches
   const stone = lanternMats.get('stone') ?? texLib.pbrMaterial('rock_face_03', 1, 1, { color: 0x565f5a, roughness: 0.88 });
@@ -1839,7 +1842,8 @@ export function buildStoneLantern(texLib: TextureLibrary, glow = 1.5): THREE.Gro
     g.add(m);
     return m;
   };
-  add(new THREE.CylinderGeometry(0.36, 0.42, 0.14, 6), 0.07);
+  const base = new THREE.CylinderGeometry(0.36, 0.42, 0.14, 6, footDepth > 0 ? 2 : 1);
+  add(keyStoneFoot(base, footDepth), 0.07);
   add(new THREE.CylinderGeometry(0.2, 0.27, 0.16, 6), 0.22);
   add(new THREE.CylinderGeometry(0.1, 0.125, 0.76, 10), 0.68);
   add(new THREE.CylinderGeometry(0.31, 0.22, 0.12, 6), 1.12);
@@ -1866,14 +1870,7 @@ function buildInheritanceSite(
   const g = new THREE.Group();
 
   const fis = LANDMARKS.fissure;
-  const fisY = heightAt(fis.x, fis.z);
-  for (const sz of [-1, 1]) {
-    const jaw = new THREE.Mesh(makeRockGeometry(3.3, 41 + sz, { facets: 11 }), mats.rockCave);
-    jaw.scale.set(1.3, 2.5, 1.15);
-    jaw.position.set(fis.x, fisY + 2.5, fis.z + sz * 3.1);
-    jaw.castShadow = true;
-    g.add(jaw);
-  }
+  g.add(fissureOutcrops(mats.rockCave));
 
   const sd = LANDMARKS.stoneDoor;
   const sdY = heightAt(sd.x, sd.z);
@@ -1885,16 +1882,22 @@ function buildInheritanceSite(
   for (const sx of [-1, 1]) {
     const jamb = new THREE.Mesh(new THREE.BoxGeometry(1.0, 4.5, 1.2), dressedStone);
     jamb.position.set(sx * 2.1, 2.15, 0);
-    jamb.castShadow = true;
+    jamb.castShadow = jamb.receiveShadow = true;
     frame.add(jamb);
   }
   const head = new THREE.Mesh(new THREE.BoxGeometry(5.8, 1.05, 1.3), dressedStone);
   head.position.set(0, 4.65, 0);
+  head.castShadow = head.receiveShadow = true;
   frame.add(head);
+  wineDoorTrim(frame, dressedStone, mats.bronze);
 
   const poemTex = carvedPoemDoor(texLib, DOOR_POEM.split('\n'), '花酒行者题');
-  const doorFace = new THREE.MeshStandardMaterial({ map: poemTex, roughness: 0.82, metalness: 0.04 });
-  const doorSlab = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.15, 0.54), [
+  const doorFace = new THREE.MeshStandardMaterial({
+    map: poemTex, roughness: 0.84, metalness: 0.045,
+    // The gold strokes share their exact UVs with a shallow recessed cut.
+    bumpMap: poemTex, bumpScale: -0.0045, roughnessMap: dressedStone.roughnessMap,
+  });
+  const doorSlab = new THREE.Mesh(new THREE.BoxGeometry(WINE_DOOR.width, WINE_DOOR.height, WINE_DOOR.depth), [
     mats.stoneWall,
     mats.stoneWall,
     mats.stoneWall,
@@ -1902,21 +1905,21 @@ function buildInheritanceSite(
     doorFace,
     mats.stoneWall,
   ]);
-  doorSlab.position.set(0, 2.08, 0);
+  // Same top edge, a deeper heel so the downhill corner also seals against the slope.
+  doorSlab.name = 'StoneDoor.Slab';
+  doorSlab.position.set(0, WINE_DOOR.restY, 0);
   doorSlab.castShadow = true;
   doorSlab.receiveShadow = true;
   frame.add(doorSlab);
 
-  // Sculpted karst cliff hillside & cavern mound arching directly behind the stone door (leaving carved door clear!)
-  const cliffMound = new THREE.Mesh(makeRockGeometry(6.4, 53, { facets: 16, lobes: 0.26 }), mats.rockCave);
-  cliffMound.scale.set(1.45, 1.15, 1.1);
-  cliffMound.position.set(0, 3.8, -8.8);
-  cliffMound.castShadow = true;
-  cliffMound.receiveShadow = true;
-  frame.add(cliffMound);
+  const chamber = new THREE.Mesh(wineVault(), mats.rockCave);
+  chamber.name = 'StoneDoor.Vault';
+  chamber.castShadow = chamber.receiveShadow = true;
+  frame.add(chamber);
   const archCap = new THREE.Mesh(makeRockGeometry(3.4, 61, { facets: 10, bedding: 0.09 }), mats.rockCave);
   archCap.scale.set(1.65, 0.72, 1.0);
   archCap.position.set(0, 6.4, -1.6);
+  archCap.castShadow = archCap.receiveShadow = true;
   frame.add(archCap);
   for (const sx of [-1, 1]) {
     const flankRock = new THREE.Mesh(makeRockGeometry(3.2, 71 + sx, { facets: 12 }), mats.rockCave);
@@ -1927,12 +1930,17 @@ function buildInheritanceSite(
     frame.add(flankRock);
     // Carved stone lantern flanking the inheritance door
     const lamp = buildStoneLantern(texLib, 1.7);
-    lamp.position.set(sx * 2.95, 0.3, 1.75);
+    const seatY = doorGround(sx * 2.95, 1.75);
+    const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.49, 0.61, 0.50, 8), dressedStone);
+    seat.position.set(sx * 2.95, seatY - 0.103, 1.75);
+    seat.name = 'StoneDoor.LampFoot';
+    seat.castShadow = seat.receiveShadow = true;
+    frame.add(seat);
+    lamp.position.set(sx * 2.95, seatY + 0.146, 1.75);
     frame.add(lamp);
   }
-  // Stepped mossy flagstone threshold leading into the inheritance door
-  const threshold = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.35, 3.6), mats.stoneFloor);
-  threshold.position.set(0, 0.12, 1.6);
+  const threshold = new THREE.Mesh(wineFlags(), mats.stoneFloor);
+  threshold.name = 'StoneDoor.Flags';
   threshold.receiveShadow = true;
   frame.add(threshold);
 
@@ -1948,36 +1956,12 @@ function buildInheritanceSite(
   const shrine = new THREE.Group();
   shrine.position.set(vs.x, vsY, vs.z);
 
-  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.9, 0.68, 12), mats.stoneFloor);
-  plinth.position.y = 0.34;
-  shrine.add(plinth);
-
-  const flowerPetals = new THREE.Group();
-  flowerPetals.position.y = 0.78;
-  const petalMat = new THREE.MeshPhysicalMaterial({
-    color: 0xe2b05c,
-    emissive: 0x70420e,
-    emissiveIntensity: 0.65,
-    roughness: 0.24,
-    metalness: 0.12,
-    clearcoat: 0.8,
-  });
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
-    const pGeo = new THREE.ConeGeometry(0.38, 1.35, 6);
-    pGeo.translate(0, 0.66, 0);
-    const petal = new THREE.Mesh(pGeo, petalMat);
-    petal.rotation.y = a;
-    petal.rotation.x = 0.34;
-    flowerPetals.add(petal);
-  }
-  const coreLight = new THREE.PointLight(0xffcb78, 2.2, 14, 1.6);
-  coreLight.position.y = 1.0;
-  flowerPetals.add(coreLight);
+  winePlinth(shrine, mats);
+  const flowerPetals = wineBud();
   shrine.add(flowerPetals);
   g.add(shrine);
 
-  return { group: g, doorSlab, flowerPetals, doorOriginY: 2.08 };
+  return { group: g, doorSlab, flowerPetals, doorOriginY: WINE_DOOR.restY };
 }
 
 /** Build a true solid-spandrel masonry stone arch bridge with lotus-bud newel posts. */
@@ -2387,14 +2371,8 @@ export async function buildArchitecture(texLib: TextureLibrary): Promise<Archite
       }
 
       doorSlide = THREE.MathUtils.lerp(doorSlide, doorOpen ? 1 : 0, Math.min(1, dt * 2.5));
-      inh.doorSlab.position.y = inh.doorOriginY - doorSlide * 3.9;
-
-      inh.flowerPetals.rotation.y += dt * 0.18;
-      inh.flowerPetals.children.forEach((ch) => {
-        if (ch instanceof THREE.Mesh) {
-          ch.rotation.x = THREE.MathUtils.lerp(ch.rotation.x, vaseClaimed ? 1.15 : 0.34 + Math.sin(animTime * 1.4) * 0.04, Math.min(1, dt * 3));
-        }
-      });
+      inh.doorSlab.position.y = inh.doorOriginY - doorSlide * WINE_DOOR.travel;
+      poseWineBud(inh.flowerPetals, dt, animTime, doorSlide, doorOpen, vaseClaimed);
     },
   };
 }

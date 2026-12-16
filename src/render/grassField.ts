@@ -8,6 +8,7 @@
 // where the terrain's own splat map says grass grows, and thin out toward the edge of the pool.
 
 import * as THREE from 'three';
+import { suppressWineGround } from './wineSite';
 
 export interface GrassFieldAsset {
   geometry: THREE.BufferGeometry;
@@ -85,9 +86,9 @@ export class GrassField {
     const radius = this.radius;
     const fadeStart = radius * 0.72;
     const m = this.matArray;
-    let n = 0;
+    let selected = 0, n = 0;
     for (const o of this.offsets) {
-      if (n >= this.count) break;
+      if (selected >= this.count) break;
       const ix = baseX + o.dx;
       const iz = baseZ + o.dz;
       const x = (ix + cellHash(ix, iz, 1)) * cell;
@@ -99,6 +100,11 @@ export class GrassField {
       // Thin out toward the rim, and let sparse ground stay sparse
       const keep = 1 - THREE.MathUtils.smoothstep(dist, fadeStart, radius);
       if (cellHash(ix, iz, 3) > keep * (0.35 + 0.65 * grass)) continue;
+      // Keep the original selection budget: a concealed tuft does not cause a
+      // replacement to be drawn in a different part of the meadow.
+      selected++;
+      const ground = this.groundAt(x, z);
+      if (suppressWineGround(x, ground, z)) continue;
       const s = (0.34 + cellHash(ix, iz, 4) * 0.34) * (0.55 + 0.45 * grass) * (0.35 + 0.65 * keep);
       const tall = 0.72 + cellHash(ix, iz, 5) * 0.5 + (cellHash(ix, iz, 6) > 0.9 ? 0.6 : 0);
       const a = cellHash(ix, iz, 7) * Math.PI * 2;
@@ -118,7 +124,7 @@ export class GrassField {
       m[k + 10] = c;
       m[k + 11] = 0;
       m[k + 12] = x;
-      m[k + 13] = this.groundAt(x, z) - 0.02;
+      m[k + 13] = ground - 0.02;
       m[k + 14] = z;
       m[k + 15] = 1;
       this.color.setHSL(0.12 + cellHash(ix, iz, 8) * 0.16, 0.1 + cellHash(ix, iz, 9) * 0.26, 0.66 + cellHash(ix, iz, 10) * 0.34);

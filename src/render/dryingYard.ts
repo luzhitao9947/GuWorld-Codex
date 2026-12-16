@@ -6,6 +6,8 @@ import type { Mats } from './architecture';
 import { member } from './settlementRoof';
 
 const site = LANDMARKS.villageSquare;
+/** Local yard offsets. The landmark and its NPC/quest targets stay in the centre. */
+export const villageWell = { x: 6.1, z: 2.8, footingRadius: 1.246 } as const;
 export const sunMats = [
   { x: 4.6, z: -1.85, yaw: 0.12, width: 3.52, depth: 4.38, crop: 'rice' },
   { x: -4.7, z: 4.36, yaw: -0.19, width: 3.82, depth: 3.62, crop: 'rice' },
@@ -74,10 +76,28 @@ function spread(bed: T.Group, w: number, d: number, crop: string, mat: T.MeshSta
 }
 
 function well(yard: T.Group, m: Mats) {
-  // The old well was a capped cylinder. Keep its diameter and height.
-  // Twelve voussoirs define a real opening; no new obstacle or water rig.
-  const body = new T.Mesh(new T.CylinderGeometry(1.035, 1.15, 0.726, 12, 1, true), m.stoneWall);
-  body.position.y = 0.368;
+  const { x, z, footingRadius } = villageWell;
+  const localY = heightAt(site.x + x, site.z + z) - heightAt(site.x, site.z);
+  const place = (...stones: T.Mesh[]) => {
+    for (const stone of stones) stone.position.add(new T.Vector3(x, localY, z));
+    yard.add(...stones);
+  };
+  // Keep the original aperture, upper wall and crown. Two shallow rows key
+  // the wall into the existing flat ground, all in the original body mesh.
+  // No separate platform or collider; this remains a decorative well.
+  const radius = [1.035, 1.145, 1.199, footingRadius];
+  const elev = [0.731, 0.046, 0.041, -0.023];
+  const stonework = new T.CylinderGeometry(radius[0], radius[3], 0.726, 12, 3, true);
+  const wall = stonework.getAttribute('position');
+  const uv = stonework.getAttribute('uv');
+  for (let i = 0; i < wall.count; i++) {
+    const row = Math.floor(i / 13);
+    const scale = radius[row] / T.MathUtils.lerp(radius[0], radius[3], row / 3);
+    wall.setXYZ(i, wall.getX(i) * scale, elev[row], wall.getZ(i) * scale);
+    uv.setY(i, (elev[row] - elev[3]) / (elev[0] - elev[3]));
+  }
+  stonework.computeVertexNormals();
+  const body = new T.Mesh(stonework, m.stoneWall);
   body.castShadow = body.receiveShadow = true;
   const lining = new T.CylinderGeometry(0.703, 0.64, 0.73, 12, 1, true);
   const idx = lining.getIndex()!;
@@ -98,7 +118,7 @@ function well(yard: T.Group, m: Mats) {
   mortar.rotation.x = -Math.PI / 2;
   mortar.position.y = 0.732;
   mortar.receiveShadow = true;
-  yard.add(body, inside, shadow, mortar);
+  place(body, inside, shadow, mortar);
   const angle = Math.PI / 6;
   // The inner and outer wall vertices share the same azimuths as the rim.
   for (let n = 0; n < 12; n++) {
@@ -114,7 +134,7 @@ function well(yard: T.Group, m: Mats) {
     stone.rotation.y = (n + 0.5) * angle;
     stone.position.y = 0.842 - 0.003 * (n % 3);
     stone.castShadow = stone.receiveShadow = true;
-    yard.add(stone);
+    place(stone);
   }
 }
 
