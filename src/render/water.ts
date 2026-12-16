@@ -132,7 +132,7 @@ void main() {
 `;
 
 const SPRING_FRAG = /* glsl */ `
-uniform sampler2D uNormalMap;
+uniform sampler2D uSpringSlopes;
 uniform float uTime;
 uniform vec4 uCrystals[10];
 uniform vec3 uGlow;
@@ -141,48 +141,90 @@ uniform vec3 uSunDir;
 uniform vec3 uSunColor;
 /** Match the cave's shaft and the crystal emitters in world XZ: x, z, radius, strength. */
 uniform vec4 uSunSpot;
+uniform vec3 uSpringLampPosition;
+uniform vec3 uSpringLampRadiance;
 varying vec2 vUv;
 varying vec3 vWorldPos;
 
+vec3 safeUnit(vec3 v) {
+  return v * inversesqrt(max(dot(v, v), 1e-8));
+}
+
+// Normalised microfacet lobe. A sub-pixel wave train spreads, rather than
+// amplifies, a highlight. The half-vector changes as the visitor circles the pool.
+float glint(vec3 n, vec3 V, vec3 toLight, float width2) {
+  vec3 h = safeUnit(V + safeUnit(toLight));
+  float nh = clamp(dot(n, h), 0.0, 1.0);
+  float a = width2 / (width2 + 1.0 - nh * nh);
+  return a * a;
+}
+
 void main() {
-  vec2 c = vUv - 0.5;
-  float r = length(c) * 2.0;
+  float r = length(vUv - 0.5) * 2.0;
+  vec2 p = vWorldPos.xz - uSpringLampPosition.xz;
+  float footprint = max(length(dFdx(p)), length(dFdy(p)));
+  float fine = 1.0 - smoothstep(0.011, 0.041, footprint);
+
+  // Read only the RG *slopes* of the already-loaded basin stone normal.
+  // Remove its small DC tilt before crossing the two current directions.
+  // Work in metres, independently of the stone mesh's own UV scale. The
+  // 2.4 m band keeps the wet grotto's fine grain; the larger filtered
+  // band bends the crests so they never look like a sliding decal.
+  vec2 w = vWorldPos.xz;
+  const vec2 bias = vec2(1.044, 1.040);
+  vec2 swell = texture2D(uSpringSlopes, w / 6.30 + fract(vec2(0.017, -0.009) * uTime), 1.5).rg * 2.0 - bias;
+  vec2 q = w + 0.076 * swell;
+  const mat2 turn = mat2(0.8, 0.6, -0.6, 0.8);
+  vec2 a = texture2D(uSpringSlopes, q / 2.40 + fract(vec2(-0.009, 0.017) * uTime)).rg * 2.0 - bias;
+  vec2 b = texture2D(uSpringSlopes, turn * q / 1.57 + fract(vec2(0.018, 0.012) * uTime)).rg * 2.0 - bias;
+  swell *= 1.0 - smoothstep(0.035, 0.12, footprint);
+  vec2 slope = swell * 0.21 + a * (0.80 * mix(0.25, 1.0, fine)) + (b * turn) * (0.51 * fine);
+  vec3 n = normalize(vec3(slope.x, 1.0, slope.y));
+  vec3 V = safeUnit(cameraPosition - vWorldPos);
+  float NoV = clamp(dot(n, V), 0.0, 1.0);
+  float fresnel = 0.02 + 0.98 * pow(1.0 - NoV, 5.0);
   if (r > 1.0) discard;
 
-  vec2 uv1 = vUv * 3.4 + vec2(uTime * 0.045, -uTime * 0.035);
-  vec2 uv2 = vUv * 5.6 - vec2(uTime * 0.038, uTime * 0.052);
-  vec3 n1 = texture2D(uNormalMap, uv1).xyz * 2.0 - 1.0;
-  vec3 n2 = texture2D(uNormalMap, uv2).xyz * 2.0 - 1.0;
-  vec3 n = normalize(vec3((n1.x + n2.x) * 0.2, 1.0, (n1.y + n2.y) * 0.2));
-
-  vec3 V = normalize(cameraPosition - vWorldPos);
-  float NoV = max(dot(n, V), 0.0);
-  float fresnel = 0.02 + 0.98 * pow(1.0 - NoV, 5.0);
-
-  // The disk is rotated -90° about X, so increasing texture V points toward -Z.
-  // Keep UVs for the ripples; use the actual surface position for both light fields.
+  // The crystal light fields and the shaft are still projected onto the original
+  // water plane. Keep the refractive offset small relative to the prism feet.
   vec2 lp = vWorldPos.xz + n.xz * 0.42;
   float glow = 0.0;
+  float facets = 0.0;
+  float width2 = mix(0.038, 0.0144, fine);
   for (int i = 0; i < 10; i++) {
     vec2 d = lp - uCrystals[i].xy;
     glow += uCrystals[i].z * exp(-dot(d, d) / uCrystals[i].w);
+    // A much softer echo of the prisms below their exposed faces. Their
+    // existing light strengths are used as a proxy for the luminous height.
+    vec2 offset = uCrystals[i].xy - vWorldPos.xz;
+    vec3 prism = vec3(offset.x, uCrystals[i].z * 0.48, offset.y);
+    facets += uCrystals[i].z * glint(n, V, prism, width2 + 0.008) / (1.0 + 0.8 * dot(offset, offset));
   }
   glow = 1.0 - exp(-glow);
 
-  float caust = pow(max((n1.x * 0.5 + 0.5) * (n2.y * 0.5 + 0.5), 0.0001), 1.4);
-
-  // The sun's patch, where the shaft from the skylight lands: the water lights up and throws back a sharp glitter
+  float caust = pow(clamp(0.5 + 1.65 * (slope.x - slope.y), 0.0, 1.0), 3.0);
   float spot = uSunSpot.w * (1.0 - smoothstep(uSunSpot.z * 0.7, uSunSpot.z * 1.15, length(lp - uSunSpot.xy)));
 
-  // Jade light scattered by the water body and the luminous web on the basin floor, with the dark cavern roof
-  // mirrored at grazing angles
-  vec3 col = uGlow * (0.025 + glow * 0.95 + caust * (0.04 + glow * 0.55));
+  // Keep the diffuse jade light beneath the surface. A dark trough must
+  // survive between broken glints, rather than lifting the whole basin.
+  vec3 col = uGlow * (0.024 + glow * 0.72 + caust * (0.026 + glow * 0.64));
   col = mix(col, vec3(0.008, 0.02, 0.019), fresnel * 0.78);
-  col += uGlow * spot * (0.25 + caust * 1.1);
-  vec3 Hv = normalize(vec3(0.0, 1.0, 0.0) + V);
+  col += uGlow * spot * (0.22 + caust * 1.05);
+  vec3 Hv = safeUnit(vec3(0.0, 1.0, 0.0) + V);
   col += vec3(0.5, 0.72, 0.8) * pow(max(dot(n, Hv), 0.0), 260.0) * 0.55 * uDay;
-  vec3 Hs = normalize(uSunDir + V);
+  vec3 Hs = safeUnit(uSunDir + V);
   col += uSunColor * pow(max(dot(n, Hs), 0.0), 320.0) * 3.2 * spot;
+
+  // The existing central jade emitter used to illuminate wet stone only.
+  // Reflect it on the actual water, never on a camera-aligned quad.
+  vec3 toLamp = uSpringLampPosition - vWorldPos;
+  vec3 jade = mix(uSpringLampRadiance, vec3(uSpringLampRadiance.g), 0.095);
+  float trail = 2.66 * glint(n, V, toLamp, width2) / (1.0 + 0.067 * dot(toLamp, toLamp));
+  // Compress the reflected core only; retain dark troughs and narrow
+  // highlights at the shoulders without changing scene exposure.
+  trail *= inversesqrt(1.0 + 1.2 * trail * trail);
+  col += vec3(0.006, 0.001, 0.0003);
+  col += (jade * trail + uGlow * facets * 0.83) * (0.0144 / width2);
 
   float edgeFade = 1.0 - smoothstep(0.86, 1.0, r);
   float alpha = (0.62 + glow * 0.26) * edgeFade;
@@ -554,7 +596,10 @@ export class WaterRig {
 
     // Animated jade Spirit Spring surface lit from beneath by the crystal clusters
     this.springUniforms = {
-      uNormalMap: { value: normalMap },
+      // Borrow, never mutate or clone: the basin wall already owns this PBR map.
+      uSpringSlopes: { value: basinWall.material.normalMap ?? normalMap },
+      uSpringLampPosition: { value: new THREE.Vector3() },
+      uSpringLampRadiance: { value: new THREE.Color(0) },
       uTime: { value: 0 },
       uCrystals: { value: crystals.emitters },
       uGlow: { value: new THREE.Color(0x36e0b4) },
@@ -680,6 +725,8 @@ export class WaterRig {
     cu.uSunColor.value.copy(sky.sunColor);
     cu.uSun.value = sky.sunSpot.w;
     this.springLight.intensity = 3.2 + Math.sin(this.time * 1.9) * 0.45;
+    this.springLight.getWorldPosition(this.springUniforms.uSpringLampPosition.value);
+    this.springUniforms.uSpringLampRadiance.value.copy(this.springLight.color).multiplyScalar(this.springLight.intensity);
     this.lanternLights.forEach((l, i) => (l.intensity = 2.3 + Math.sin(this.time * 7.3 + i * 1.9) * 0.2 + Math.sin(this.time * 11.1 + i) * 0.1));
     this.hopeUniforms.uTime.value = this.time;
     this.hopeUniforms.uScale.value = this.renderer.domElement.height * 0.5;
