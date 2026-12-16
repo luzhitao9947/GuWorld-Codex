@@ -22,6 +22,7 @@ import { Rng } from '../engine/rng';
 import { ACADEMY_STAIRS, LANDMARKS, PLAZA_STEPS, heightAt, streamSurfaceAt } from '../engine/terrain';
 import { createGlowPoints } from './glowPoints';
 import { markOverlay } from './layers';
+import { dressHunterCamp } from './hunterCamp';
 import { mergeStaticMeshes } from './mergeStatic';
 import { ancestralStele, carvedPoemDoor, lanternPaper, latticeWindow, signBoard, softSprite, type TextureLibrary } from './textures';
 import { makeRockGeometry, makeRockMaterial, weldShell } from './rock';
@@ -2014,26 +2015,9 @@ function buildHunterCamp(
   const baseY = heightAt(lm.x, lm.z);
   g.position.set(lm.x, baseY, lm.z);
 
-  for (const sx of [-1.8, 1.8]) {
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 2.5, 6), mats.mossWood);
-    post.position.set(sx, 1.25, -1.2);
-    post.castShadow = true;
-    g.add(post);
-  }
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.18, 3.4), mats.bambooWall);
-  roof.position.set(0, 1.85, -0.35);
-  roof.rotation.x = 0.44;
-  roof.castShadow = true;
-  g.add(roof);
-
-  for (let i = 0; i < 8; i++) {
-    const a = (i / 8) * Math.PI * 2;
-    const st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.24, 0), mats.stoneWall);
-    st.position.set(Math.cos(a) * 0.75, 0.16, 2.4 + Math.sin(a) * 0.75);
-    g.add(st);
-  }
+  const hearthY = dressHunterCamp(g, mats);
   const flame = makeAnimatedFlame(mats.flameMat, 1.15);
-  flame.position.set(0, 0.12, 2.4);
+  flame.position.set(0, hearthY + 0.105, 2.4);
   g.add(flame);
   emberSources.push(lm.x, baseY + 0.45, lm.z + 2.4);
 

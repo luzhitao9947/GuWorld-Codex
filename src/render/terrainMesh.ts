@@ -8,6 +8,7 @@ import { ACADEMY } from './academy';
 import { academyApronGLSL, academyGrassAt } from './academyYard';
 import { WORLD, fbm, LANDMARKS } from '../engine/terrain';
 import { bambooLitter, type TextureLibrary } from './textures';
+import { hunterGrowth, hunterSoil } from './hunterTrail';
 import { WORLD_BATCH_COUNT, type TerrainStripeResult, type WorldWorkerPool } from './workerPool';
 
 export interface TerrainRig {
@@ -64,6 +65,7 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
       const idx = iz * cols + ix;
       uvs[idx * 2] = ix / segX;
       uvs[idx * 2 + 1] = v;
+      hunterSoil(splats, idx * 4, positions[idx * 3], positions[idx * 3 + 2]);
       // Damp packed soil in the joints. Fade to the existing splat on the verge.
       const growth = academyGrassAt(positions[idx * 3], positions[idx * 3 + 2]);
       if (growth < 1) {
@@ -342,7 +344,7 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
   return {
     group,
     terrain,
-    grassAt,
+    grassAt: (x, z) => Math.min(grassAt(x, z), hunterGrowth(x, z)),
     update: (dt: number, lampMix: number) => {
       uTime.value += dt;
       uApron.value.y = Number.isFinite(lampMix) ? THREE.MathUtils.clamp(lampMix, 0, 1) : 0;

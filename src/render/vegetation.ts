@@ -21,6 +21,7 @@ import {
   type TextureLibrary,
 } from './textures';
 import type { GrassFieldAsset } from './grassField';
+import { hunterGrowth } from './hunterTrail';
 import { makeRockGeometry, makeRockMaterial } from './rock';
 import { WORLD_BATCH_COUNT, type FloraBatchResult, type WorldWorkerPool } from './workerPool';
 
@@ -475,6 +476,7 @@ export async function buildVegetation(
     dummy.position.set(grassData[k], grassData[k + 1], grassData[k + 2]);
     dummy.scale.setScalar(grassData[k + 3]);
     dummy.rotation.set(0, grassData[k + 5], 0);
+    if (hunterGrowth(dummy.position.x, dummy.position.z) < 0.72) continue;
     dummy.updateMatrix();
     grassInst.setMatrixAt(placed, dummy.matrix);
     color.setHSL(grassData[k + 8], grassData[k + 9], grassData[k + 10]);
