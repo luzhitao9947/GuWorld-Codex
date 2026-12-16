@@ -138,7 +138,7 @@ uniform vec3 uGlow;
 uniform float uDay;
 uniform vec3 uSunDir;
 uniform vec3 uSunColor;
-/** Where the sun's shaft lands on the pool, in pool space: x, z, radius and strength */
+/** Match the cave's shaft and the crystal emitters in world XZ: x, z, radius, strength. */
 uniform vec4 uSunSpot;
 varying vec2 vUv;
 varying vec3 vWorldPos;
@@ -158,8 +158,9 @@ void main() {
   float NoV = max(dot(n, V), 0.0);
   float fresnel = 0.02 + 0.98 * pow(1.0 - NoV, 5.0);
 
-  // Pool-space position (radius 5.1); ripple normals wobble the underwater light like refraction
-  vec2 lp = c * 2.0 * 5.1 + n.xz * 0.42;
+  // The disk is rotated -90° about X, so increasing texture V points toward -Z.
+  // Keep UVs for the ripples; use the actual surface position for both light fields.
+  vec2 lp = vWorldPos.xz + n.xz * 0.42;
   float glow = 0.0;
   for (int i = 0; i < 10; i++) {
     vec2 d = lp - uCrystals[i].xy;
@@ -375,7 +376,6 @@ export class WaterRig {
   private readonly springLight: THREE.PointLight;
   private readonly lanternLights: THREE.PointLight[] = [];
   private readonly crystalUniforms: Record<string, THREE.IUniform>;
-  private readonly springCentre: { x: number; z: number };
   private readonly hopeMotes: THREE.Points;
   private readonly hopeBase: Float32Array;
   private readonly hopeUniforms: Record<string, THREE.IUniform>;
@@ -541,6 +541,12 @@ export class WaterRig {
 
     // Submerged glowing Primeval Stone crystal clusters emerging from the heart of the Spirit Spring!
     const crystals = buildCrystalClusters();
+    // Each emitter starts at its prism's local foot. Lift only its XZ into world
+    // space once; the last two components still control strength and falloff.
+    for (const source of crystals.emitters) {
+      source.x += sp.x;
+      source.y += sp.z;
+    }
     springGrp.add(crystals.mesh);
     this.crystalUniforms = crystals.uniforms;
 
@@ -642,7 +648,6 @@ export class WaterRig {
     markOverlay(this.hopeMotes);
     springGrp.add(this.hopeMotes);
     this.group.add(springGrp);
-    this.springCentre = { x: sp.x, z: sp.z };
   }
 
   update(dt: number, camera: THREE.Camera, sky: WaterSkyState): void {
@@ -662,8 +667,8 @@ export class WaterRig {
     this.springUniforms.uDay.value = sky.dayWeight;
     this.springUniforms.uSunDir.value.copy(sky.sunDir);
     this.springUniforms.uSunColor.value.copy(sky.sunColor);
-    // The sun's patch arrives in world space; the pool is centred on its group's origin
-    this.springUniforms.uSunSpot.value.set(sky.sunSpot.x - this.springCentre.x, sky.sunSpot.z - this.springCentre.z, sky.sunSpot.z, sky.sunSpot.w);
+    // The cave already supplies (world X, world Z, radius, strength), including zero at night.
+    this.springUniforms.uSunSpot.value.copy(sky.sunSpot);
     const cu = this.crystalUniforms;
     cu.uTime.value = this.time;
     cu.uDay.value = sky.dayWeight;
