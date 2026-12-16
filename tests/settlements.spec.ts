@@ -2,7 +2,7 @@ import * as T from 'three';
 import { describe, expect, it } from 'vitest';
 import { heightAt, LANDMARKS, streamInfo, STREAM_WIDTH, WORLD } from '../src/engine/terrain';
 import type { Mats } from '../src/render/architecture';
-import { dryingYard, sunMats, underSunMat } from '../src/render/dryingYard';
+import { dryingYard, sunMats, underSunMat, villageWell } from '../src/render/dryingYard';
 import { dressHouse, type Settlement } from '../src/render/settlementCraft';
 import { settlementRoof, type Frame } from '../src/render/settlementRoof';
 
@@ -61,14 +61,38 @@ describe('Qingmao sun mats', () => {
     }
     expect(count).toBe(3);
     group.updateMatrixWorld(true);
+    const centre = group.localToWorld(new T.Vector3(villageWell.x, 0, villageWell.z));
     const downAt = (radius: number) => {
-      const ray = new T.Raycaster(group.position.clone().add(new T.Vector3(radius, 2, 0.083)), new T.Vector3(0, -1, 0));
-      return ray.intersectObject(group)[0].point.y - group.position.y;
+      const ray = new T.Raycaster(centre.clone().add(new T.Vector3(radius, 2, 0.083)), new T.Vector3(0, -1, 0));
+      return ray.intersectObject(group)[0].point.y - centre.y;
     };
+    const oldRay = new T.Raycaster(group.position.clone().add(new T.Vector3(0, 2, 0)), new T.Vector3(0, -1, 0));
+    expect(oldRay.intersectObject(group)).toHaveLength(0);
+    expect(downAt(1.16)).toBeGreaterThan(0.03);
+    expect(downAt(1.16)).toBeLessThan(0.047);
     expect(downAt(0.1)).toBeCloseTo(0.26, 5);
     const rim = downAt(0.87);
     expect(rim).toBeGreaterThan(0.94);
     expect(rim).toBeLessThanOrEqual(0.955);
+  });
+});
+
+describe('Qingmao off-path well', () => {
+  it('puts the narrow footing on dry original terrain and away from the grass masks', () => {
+    const dx = (WORLD.maxX - WORLD.minX) / 400, dz = (WORLD.maxZ - WORLD.minZ) / 270;
+    const x = site.x + villageWell.x, z = site.z + villageWell.z;
+    const e = heightAt(x, z);
+    for (let i = 0; i < 48; i++) {
+      const a = i * Math.PI / 24;
+      const px = x + villageWell.footingRadius * Math.cos(a), pz = z + villageWell.footingRadius * Math.sin(a);
+      expect(underSunMat(px, pz)).toBe(false);
+      const ix = Math.floor((px - WORLD.minX) / dx), iz = Math.floor((pz - WORLD.minZ) / dz);
+      for (const di of [0, 1]) for (const dj of [0, 1]) {
+        const wx = WORLD.minX + (ix + di) * dx, wz = WORLD.minZ + (iz + dj) * dz;
+        expect(streamInfo(wx, wz).dist).toBeGreaterThan(STREAM_WIDTH);
+        expect(heightAt(wx, wz)).toBeCloseTo(e, 8);
+      }
+    }
   });
 });
 
