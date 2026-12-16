@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import type { CombatState } from '../engine/combat';
 import { registerEmitter } from './lightPool';
+import { localStorm, wolfBrush, wolfChest, wolfHaunch, wolfLower, wolfPaw, wolfUpper } from './wolfPelt';
 import { wolfEar, wolfEye, wolfFang, wolfMandible, wolfNose, wolfRuff, wolfSkull } from './wolfPortrait';
 import { boarHide, strawTexture, thunderVeins, wolfFur, type TextureLibrary } from './textures';
 
@@ -153,25 +154,31 @@ function buildWolf(texLib: TextureLibrary, alpha: boolean): BeastRig {
 
   const furTex = wolfFur(texLib, true);
   const veinTex = thunderVeins(texLib);
-  // Fur carries a sheen at grazing angles, so that moonlight and torchlight pick out the animal's outline
+  // Match the ruff's wet guard hairs. Only the shoulder and saddle carry
+  // the full storm pulse; the brush and socks keep a soft, cool edge.
   const bodyMat = new THREE.MeshPhysicalMaterial({
+    vertexColors: true,
+    color: new THREE.Color(6.4, 6.4, 6.4),
     map: furTex,
     emissiveMap: veinTex,
     emissive: new THREE.Color(alpha ? 0x6ac2ff : 0x3f8de0),
     emissiveIntensity: alpha ? 1.4 : 0.72,
-    roughness: 0.8,
-    sheen: 0.7,
-    sheenRoughness: 0.55,
+    roughness: 0.78,
+    sheen: 0.24,
+    sheenRoughness: 0.6,
     sheenColor: new THREE.Color(0x9fb6d0),
   });
+  localStorm(bodyMat);
   const maneMat = new THREE.MeshPhysicalMaterial({
-    color: alpha ? 0x2a3849 : 0x36414d,
+    vertexColors: true,
+    color: new THREE.Color(6.4, 6.4, 6.4),
+    map: furTex,
     emissive: new THREE.Color(alpha ? 0x459eff : 0x1f5290),
-    emissiveIntensity: alpha ? 0.55 : 0.22,
-    roughness: 0.84,
-    sheen: 0.9,
-    sheenRoughness: 0.5,
-    sheenColor: new THREE.Color(0xa8c4e6),
+    emissiveIntensity: alpha ? 0.009 : 0.012,
+    roughness: 0.82,
+    sheen: 0.24,
+    sheenRoughness: 0.6,
+    sheenColor: new THREE.Color(0x9fb6d0),
   });
   const eyeMat = new THREE.MeshBasicMaterial({ color: alpha ? 0x9ef0ff : 0x72ccff, vertexColors: true });
   // The former fang slot shades the whole portrait. Reuse the slate fur as
@@ -197,7 +204,7 @@ function buildWolf(texLib: TextureLibrary, alpha: boolean): BeastRig {
   const frontBody = new THREE.Group();
   spineRoot.add(frontBody);
 
-  const chest = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 12), bodyMat);
+  const chest = new THREE.Mesh(wolfChest(alpha), bodyMat);
   chest.scale.set(0.88, 1.04, 1.38);
   chest.position.set(0, 0.03, 0.22);
   chest.castShadow = true;
@@ -229,14 +236,13 @@ function buildWolf(texLib: TextureLibrary, alpha: boolean): BeastRig {
   hindBody.position.set(0, 0, -0.1);
   spineRoot.add(hindBody);
 
-  const waist = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.64, 12), bodyMat);
+  const waist = new THREE.Mesh(wolfHaunch(alpha), bodyMat);
   waist.rotation.x = Math.PI * 0.5;
   waist.position.set(0, 0.02, -0.16);
   waist.castShadow = true;
   hindBody.add(waist);
 
-  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.098, 0.65, 8), maneMat);
-  tail.geometry.translate(0, -0.32, 0);
+  const tail = new THREE.Mesh(wolfBrush(alpha), maneMat);
   tail.position.set(0, 0.08, -0.48);
   tail.rotation.x = 0.85;
   hindBody.add(tail);
@@ -277,15 +283,15 @@ function buildWolf(texLib: TextureLibrary, alpha: boolean): BeastRig {
   const makeLeg = (parent: THREE.Group, lx: number, lz: number) => {
     const hip = new THREE.Group();
     hip.position.set(lx, -0.1, lz);
-    const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.05, 0.36, 8), bodyMat);
+    const upper = new THREE.Mesh(wolfUpper(parent === frontBody, lx), bodyMat);
     upper.position.y = -0.18;
     upper.castShadow = true;
     const hock = new THREE.Group();
     hock.position.y = -0.35;
-    const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.036, 0.34, 8), maneMat);
+    const lower = new THREE.Mesh(wolfLower(parent === frontBody), maneMat);
     lower.position.set(0, -0.16, -0.02);
     lower.castShadow = true;
-    const paw = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.06, 0.13), maneMat);
+    const paw = new THREE.Mesh(wolfPaw(), maneMat);
     paw.position.set(0, -0.32, 0.03);
     hock.add(lower, paw);
     hip.add(upper, hock);
