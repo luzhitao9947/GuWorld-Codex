@@ -10,6 +10,7 @@ import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import type { Weather } from '../engine/worldEvents';
 import { createGlowPoints } from './glowPoints';
 import { markOverlay } from './layers';
+import { wineOutdoorLeaves } from './wineSite';
 import { softSprite, type TextureLibrary } from './textures';
 
 const SKY_VERT = /* glsl */ `
@@ -168,6 +169,7 @@ export class SkyRig {
   private readonly skyMesh: THREE.Mesh;
   private readonly rainPoints: THREE.Points;
   private readonly leafPoints: THREE.Points;
+  private readonly leafIndex: THREE.BufferAttribute;
   private readonly motesPoints: THREE.Points;
   private readonly emberPoints: THREE.Points;
   private readonly mistCards: THREE.Mesh[] = [];
@@ -284,6 +286,9 @@ export class SkyRig {
     );
     const leafGeo = new THREE.BufferGeometry();
     leafGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(LEAF_COUNT * 3), 3));
+    this.leafIndex = new THREE.BufferAttribute(Uint16Array.from({ length: LEAF_COUNT }, (_, i) => i), 1);
+    this.leafIndex.setUsage(THREE.DynamicDrawUsage);
+    leafGeo.setIndex(this.leafIndex);
     this.leafPoints = new THREE.Points(
       leafGeo,
       new THREE.PointsMaterial({
@@ -387,7 +392,14 @@ export class SkyRig {
           return prev;
         };
         if (ev.data.rainBuf) this.spareRain = swap(this.rainPoints, ev.data.rainBuf);
-        if (ev.data.leafBuf) this.spareLeaf = swap(this.leafPoints, ev.data.leafBuf);
+        if (ev.data.leafBuf) {
+          this.spareLeaf = swap(this.leafPoints, ev.data.leafBuf);
+          // Drop only leaf sprites whose centres are inside the rock chamber.
+          // The same full buffer goes back to the worker; no positions, RNG or order are changed.
+          const count = wineOutdoorLeaves(ev.data.leafBuf, this.leafIndex.array as Uint16Array);
+          this.leafIndex.needsUpdate = true;
+          this.leafPoints.geometry.setDrawRange(0, count);
+        }
         if (ev.data.moteBuf) this.spareMote = swap(this.motesPoints, ev.data.moteBuf);
         if (ev.data.emberBuf) this.spareEmber = swap(this.emberPoints, ev.data.emberBuf);
       }

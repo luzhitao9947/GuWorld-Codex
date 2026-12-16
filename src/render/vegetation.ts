@@ -7,6 +7,7 @@
 //   - Moon-orchid flower clusters at wild foraging nodes
 
 import * as THREE from 'three';
+import { suppressWineGround } from './wineSite';
 import { Rng } from '../engine/rng';
 import { academyGrassAt } from './academyYard';
 import { bambooDensity, heightAt } from '../engine/terrain';
@@ -472,6 +473,7 @@ export async function buildVegetation(
   for (let i = 0; i < gCount; i++) {
     const k = i * 11;
     if (academyGrassAt(grassData[k], grassData[k + 2]) < 0.72) continue;
+    if (suppressWineGround(grassData[k], grassData[k + 1], grassData[k + 2])) continue;
     dummy.position.set(grassData[k], grassData[k + 1], grassData[k + 2]);
     dummy.scale.setScalar(grassData[k + 3]);
     dummy.rotation.set(0, grassData[k + 5], 0);
@@ -503,16 +505,19 @@ export async function buildVegetation(
   fernInst.customDepthMaterial = leafShadowMaterial(fernTex, 0.36, 0.7, windUniforms, 0.11, 0.7);
   fernInst.receiveShadow = true;
   fernInst.layers.set(1);
+  let fPlaced = 0;
   for (let i = 0; i < fCount; i++) {
     const k = i * 11;
+    if (suppressWineGround(fernData[k], fernData[k + 1], fernData[k + 2])) continue;
     dummy.position.set(fernData[k], fernData[k + 1], fernData[k + 2]);
     dummy.scale.setScalar(fernData[k + 3]);
     dummy.rotation.set(0, fernData[k + 5], 0);
     dummy.updateMatrix();
-    fernInst.setMatrixAt(i, dummy.matrix);
+    fernInst.setMatrixAt(fPlaced, dummy.matrix);
     color.setHSL(fernData[k + 8], fernData[k + 9], fernData[k + 10]);
-    fernInst.setColorAt(i, color);
+    fernInst.setColorAt(fPlaced++, color);
   }
+  fernInst.count = fPlaced;
   fernInst.instanceMatrix.needsUpdate = true;
   if (fernInst.instanceColor) fernInst.instanceColor.needsUpdate = true;
   group.add(fernInst);

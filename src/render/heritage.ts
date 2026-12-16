@@ -3,16 +3,13 @@
 import * as THREE from 'three';
 import { LANDMARKS, TRAILS, heightAt } from '../engine/terrain';
 import { makeRockGeometry } from './rock';
+import { wineBlindTip, wineFlagRows, wineInnerRings, wineRing, wineTerrain, type WinePoint as V3 } from './wineSite';
+import { wineTissueMaterial } from './wineTissue';
 
 const TAU = Math.PI * 2;
-const { fissure, stoneDoor } = LANDMARKS;
-const doorAngle = Math.atan2(fissure.x - stoneDoor.x, fissure.z - stoneDoor.z);
-const doorCos = Math.cos(doorAngle), doorSin = Math.sin(doorAngle);
-const doorY = heightAt(stoneDoor.x, stoneDoor.z);
 // Preserve the original lintel height. Extend the heel downhill, and lower the
 // whole panel far enough to clear the lowest corner in its fully open pose.
 export const WINE_DOOR = { width: 3.2, height: 4.55, depth: 0.54, restY: 1.88, travel: 4.65 } as const;
-type V3 = [number, number, number];
 
 function triangles(vertices: number[], uv?: number[]): THREE.BufferGeometry {
   const geometry = new THREE.BufferGeometry();
@@ -32,39 +29,14 @@ function triangles(vertices: number[], uv?: number[]): THREE.BufferGeometry {
 export function wineVault(): THREE.BufferGeometry {
   const vertices: number[] = [];
   const face = (a: V3, b: V3, c: V3) => vertices.push(...a, ...b, ...c);
-  // Clockwise as seen from the trail. The rear sanctuary widens around the flower.
-  const side = [[1, -0.32], [1, 0.01], [1, 0.18], [0.98, 0.40], [0.94, 0.61],
-    [0.87, 0.76], [0.73, 0.87], [0.56, 0.94], [0.31, 0.98]];
-  const section = [...side.map(([x, y]) => [-x, y]), [0, 1], ...[...side].reverse()];
-  const passage: V3[] = [
-    [-0.31, 1.56, 4.06], [-0.82, 1.68, 4.27], [-1.45, 2.36, 4.68],
-    [-2.42, 3.27, 5.38], [-3.67, 3.55, 5.80], [-4.50, 3.31, 6.25],
-    [-5.96, 4.13, 6.87], [-7.26, 4.58, 7.76], [-8.74, 4.23, 7.03],
-    [-10.06, 4.86, 6.97], [-11.70, 4.34, 6.80], [-12.65, 3.72, 5.92],
-    [-13.50, 2.63, 4.74], [-14.04, 1.64, 3.58],
-  ];
   const ridge: V3[] = [
     [-0.79, 4.39, 5.75], [-1.87, 5.88, 6.93], [-3.53, 6.87, 8.36],
     [-5.72, 7.27, 9.95], [-7.31, 7.63, 10.37], [-9.25, 7.06, 10.83],
     [-11.51, 7.66, 9.90], [-12.86, 6.43, 8.53], [-14.22, 4.88, 6.77],
     [-15.10, 3.35, 4.95], [-15.66, 1.73, 3.54],
   ];
-  function ring([z, width, height]: V3, row: number, inner: boolean): V3[] {
-    const noise = inner && row < 2 ? 0 : (inner ? 0.11 : 0.17);
-    const drift = (inner ? 0.52 : 0.28) * THREE.MathUtils.smoothstep(-z, 1, 10.5);
-    return section.map(([u, h], i) => {
-      const rough = noise * (0.47 * Math.sin(i * 8.8 + row * 6.5)
-        + 0.33 * Math.sin(i * 4.4 - row * 7.6) + 0.20 * Math.cos(i * 3.1 + row * 1.6));
-      // Nearly vertical, dressed returns at the entrance; deeper in, harder-tooled rock.
-      const x = row <= 1 && inner ? THREE.MathUtils.clamp(u * 1.1, -1, 1) : u;
-      const y = row <= 1 && inner ? Math.min(1, h * 1.055) : h;
-      return [drift + x * width * (1 + rough),
-        y < 0 ? (inner ? -2.2 : -3.65) : y * height * (1 + rough * 0.74),
-        z + rough * 0.9];
-    });
-  }
-  const outer = ridge.map((r, k) => ring(r, k, false));
-  const inner = passage.map((r, k) => ring(r, k, true));
+  const outer = ridge.map((r, k) => wineRing(r, k, false));
+  const inner = wineInnerRings;
   const join = (a: V3[], b: V3[]) => {
     for (let i = 0; i < a.length; ++i) {
       const j = (i + 1) % a.length;
@@ -79,7 +51,7 @@ export function wineVault(): THREE.BufferGeometry {
   for (let i = 0; i < back.length; ++i) {
     const j = (i + 1) % back.length;
     face(back[i], back[j], [0.3, 1.65, -16]);
-    face(end[j], end[i], [0.55, 1.31, -14.39]);
+    face(end[j], end[i], wineBlindTip);
   }
   return triangles(vertices);
 }
@@ -116,9 +88,7 @@ export function fissureOutcrops(mat: THREE.Material): THREE.Group {
 }
 
 /** Existing slope in door-local coordinates, not another walk surface. */
-export function doorGround(x: number, z: number): number {
-  return heightAt(stoneDoor.x + x * doorCos + z * doorSin, stoneDoor.z - x * doorSin + z * doorCos) - doorY;
-}
+export const doorGround = wineTerrain;
 
 /** Mortised old flags: staggered joints, worn corners. The previous flat threshold
  * hovered over the downhill edge of the path and went through a walker's shins. */
@@ -131,29 +101,15 @@ export function wineFlags(): THREE.BufferGeometry {
       uv.push(p[0] / 8, p[2] / 8);
     }
   }
-  for (let i = 0; i < 36; ++i) {
-    const z = 10.98 - i * 0.55;
-    const center = 0.45 * THREE.MathUtils.smoothstep(-z, 0.1, 9);
-    const reach = 1.49 - 0.73 * THREE.MathUtils.smoothstep(z, 2.8, 11)
-      + 0.12 * Math.sin(i * 3.64);
-    const seam = 0.29 * Math.sin(i * 7.9);
-    for (const sign of [-1, 1]) {
-      if (z > 6.5 && i % 4 === (sign === -1 ? 1 : 3)) continue;
-      const l = center + (sign > 0 ? seam : -reach) + 0.017;
-      const r = center + (sign > 0 ? reach : seam) - 0.017;
-      const cut = 0.056 + 0.024 * Math.sin(i * 2.71 + sign);
-      const mx = (l + r) / 2;
-      const coords = [[l, -0.25 + cut], [l, 0.25 - cut], [l + cut, 0.25], [mx, 0.25],
-        [r - cut, 0.25], [r, 0.25 - cut], [r, -0.25 + cut], [r - cut, -0.25], [mx, -0.25], [l + cut, -0.25]];
-      const crown = point(mx, z, 0.0135);
-      const rim = coords.map(([x, v]) => point(x, z + v, 0.012));
-      const base = coords.map(([x, v]) => point(mx + (x - mx) * 1.018, z + v * 1.06, -0.05));
-      for (let k = 0; k < rim.length; ++k) {
-        const j = (k + 1) % rim.length;
-        face(crown, rim[k], rim[j]);
-        face(rim[k], base[k], rim[j]);
-        face(rim[j], base[k], base[j]);
-      }
+  for (const row of wineFlagRows) for (const { mx, z, coords } of row) {
+    const crown = point(mx, z, 0.0135);
+    const rim = coords.map(([x, v]) => point(x, z + v, 0.012));
+    const base = coords.map(([x, v]) => point(mx + (x - mx) * 1.018, z + v * 1.06, -0.05));
+    for (let k = 0; k < rim.length; ++k) {
+      const j = (k + 1) % rim.length;
+      face(crown, rim[k], rim[j]);
+      face(rim[k], base[k], rim[j]);
+      face(rim[j], base[k], base[j]);
     }
   }
   return triangles(vertices, uv);
@@ -164,10 +120,9 @@ export function wineFlags(): THREE.BufferGeometry {
  * bud, then rotate it back to its hinge so the existing opening curve still fits.
  * Shell, lining and bevel have separate tones instead of an all-over glow. */
 export function winePetal(): THREE.BufferGeometry {
-  const pos: number[] = [], color: number[] = [], index: number[] = [];
+  const pos: number[] = [], tissue: number[] = [], index: number[] = [];
   const width = 8, length = 12, stride = width + 1;
   const count = stride * (length + 1);
-  const dark = new THREE.Color(0x9d5025), pale = new THREE.Color(0xffdf93);
   for (let side = 0; side < 2; ++side) {
     for (let i = 0; i <= length; ++i) {
       const t = i / length, lift = Math.sin(Math.PI * t);
@@ -181,8 +136,7 @@ export function winePetal(): THREE.BufferGeometry {
         const radius = spread + lift * (0.028 * rib - edge * edge * 0.059) - side * (0.012 + 0.031 * lift);
         const y = 0.062 + 1.38 * t - edge * edge * 0.064 * lift;
         pos.push(radius * Math.sin(angle), y, radius * Math.cos(angle));
-        const gleam = 0.085 + t * 0.49 + side * 0.16 + rib * 0.14 + (edge === 1 ? 0.29 : 0);
-        color.push(...dark.clone().lerp(pale, Math.min(1, gleam)).toArray());
+        tissue.push(u, t, side);
         if (i < length && j < width) {
           const a = side * count + i * stride + j, b = a + 1, c = a + stride, d = c + 1;
           if (side) index.push(a, c, b, b, c, d);
@@ -202,7 +156,7 @@ export function winePetal(): THREE.BufferGeometry {
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  geo.setAttribute('color', new THREE.Float32BufferAttribute(color, 3));
+  geo.setAttribute('wineTissue', new THREE.Float32BufferAttribute(tissue, 3));
   geo.setIndex(index);
   geo.rotateX(-0.30);
   geo.computeVertexNormals();
@@ -216,10 +170,7 @@ export function wineBud(): THREE.Group {
   flowerPetals.name = 'EarthStore.Bud';
   flowerPetals.position.y = 0.78;
   flowerPetals.visible = false;
-  const petalMat = new THREE.MeshPhysicalMaterial({
-    vertexColors: true, emissive: 0x693009, emissiveIntensity: 0.35,
-    roughness: 0.38, metalness: 0.22, clearcoat: 0.36, clearcoatRoughness: 0.36,
-  });
+  const petalMat = wineTissueMaterial();
   const petalGeo = winePetal();
   for (let i = 0; i < 8; i++) {
     const petal = new THREE.Mesh(petalGeo, petalMat);
