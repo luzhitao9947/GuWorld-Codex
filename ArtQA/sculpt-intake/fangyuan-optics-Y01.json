@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "checkpoint": "Y01",
+  "title": "方源检查室转眼睑影材质诊断",
+  "status": "WIP / ISOLATED INSPECTION DIAGNOSTIC / STRICT OUTER MASK FAIL / DO NOT MERGE AS APPROVED",
+  "precedingEvidence": "ArtQA/sculpt-intake/fangyuan-portable-V01.json",
+  "asset": {
+    "sha256": "6ee011985aeca69776af3b253fe7347783625088a711ab0b0097f71beb63481f",
+    "size": 36033236,
+    "geometryOrAnimationChanged": false
+  },
+  "scope": "Only the developer Art Studio loader. SHA, bounds, materials and geometry guards prevent name-based calibration on unrelated files. Reuse original iris pigment, edge warmth and neutral lid attenuation in separate coordinates; exchange by actual gaze angle continuously, returning to original near neutral. Blink-only playback remains original. No stock exporter, gameplay, avatar, save or dynamic refraction change.",
+  "frozenSource": {
+    "manifestSha256": "139dfa72a1f6e4279184f3dac439e80e8abcbae0f5cb4db6c16c72a82dbc1dce",
+    "patchSha256": "ee9b29f762a6fae5044fe6099d2c845c74b8095af7b2206efce4d259970e573c",
+    "files": {
+      "src/tools/artStudio.ts": "6bf099a3cdd37cd544babc5835f09b7b9c9df10a7cd42b3121e415005c552cfc",
+      "src/tools/v01LidCalibration.ts": "b6b924dce2472f68ebc5afd775ee1257f93e057a4b7f027eb58d047fa2c062c4",
+      "src/tools/v01LidTransfer.ts": "9fd45fcc26bb56273de809fec585edf8765bc795f153f63310beb04e386d5eea"
+    },
+    "recovery": {
+      "bytes": 345757,
+      "archiveSha256": "ce909f8cacaac282c38d5b155338f066f18415eae62d2ef798d8e161799d5d5f",
+      "entryCount": 36,
+      "independentFrozenBuildSha256": "f8b856b6440001603d55a6436f02879fac381a3ae0ccbda16722ece296217e2d",
+      "independentFrozenBuildMatchedDistFiles": 92,
+      "outerMaskEvidenceSha256": "92d7a3fdb86a8be3cc25205d66831b65847c0b5701d7430186188fed300fcecc"
+    }
+  },
+  "build": {
+    "checked": "TypeScript / Vite / Linux Chromium 158.0.8127.0 SwiftShader",
+    "vitest": 119,
+    "evidenceGateUnitTests": 6,
+    "totalDist": 92,
+    "unchangedFiles": 90,
+    "changedOutputsOnly": [
+      "art-studio.html",
+      "artStudio JS"
+    ],
+    "reverseRestoredOldSourceFiles": 70,
+    "unchangedGameJsSha256": "9e4a8cfdb9e7753b079c6bb2da42bcb2a97364f46e9defee5822867f0e5b9492"
+  },
+  "proof": {
+    "import": "Actual original V01 file, no Export",
+    "v01NativeFrames": 47,
+    "y01NativeFrames": 72,
+    "identicalMatchedFrames": 31,
+    "gpuReadbackCoefficientBytes": 149552,
+    "repeatedAcrossActions": 5,
+    "realRunErrorsWarnings": [
+      0,
+      0
+    ],
+    "offlineForwardReverseTimepointsEach": 3201,
+    "bypassBlinkChecks": 641,
+    "guardFallback": [
+      "different size",
+      "same size wrong hash",
+      "missing eye shell or incompatible material",
+      "no secure SHA implementation",
+      "digest failure"
+    ],
+    "physicsChanged": false
+  },
+  "visual": {
+    "comparisonFrame": 75,
+    "rightObliqueDegrees": 51,
+    "baselineAndNewOriginalSha256": [
+      "5b484cf6937bcb32239b0572ca5c6cdbe8f4ac36ac7587f9403ac4db509e2839",
+      "8d3ee02edb3abad2dffe216f5d04788a37a3f74ae71da34e1eb5c1db2ac31eda",
+      "2ca87763b3b2898b7af020c1c6e4fa491d4958b90d471cde2ad5c7f83eadf02a",
+      "915e35a7f747c42c24cdb2cc92f1e79b09dd40c0653463f0879821ee0b77e3ca"
+    ],
+    "frontalHardRimLumaDeltaOld": [
+      -92.61,
+      -91.14
+    ],
+    "frontalHardRimLumaDeltaCandidate": [
+      0.69,
+      -5.81
+    ],
+    "frontal8PxJumpMedianOld": [
+      101,
+      113
+    ],
+    "frontal8PxJumpMedianCandidate": [
+      13.57,
+      17.72
+    ],
+    "obliqueTemporalLumaDeltaOld": -57.53,
+    "obliqueTemporalLumaDeltaCandidate": -1.07,
+    "obliqueFivePxJumpsAbove45Old": 100,
+    "obliqueFivePxJumpsAbove45Candidate": 0,
+    "singleEyeWholeMean": [
+      83.62,
+      83.91
+    ],
+    "consecutiveEyeWhiteMeanWorstAt1Over32Frame": 0.207
+  },
+  "limits": [
+    "The static neutral acceptance mask is not simultaneous animated lid AO or refraction.",
+    "Independent five-angle blink peaks match original. At true profile +90/−90 the same 14/17 shell pixel centers remain (front and ±51 zero).",
+    "48 changed samples lie outside the 3-px expanded CPU optical visibility mask across 24 curved-eye orthographic poses. The positions already varied in the unmodified V01 and lie within 0.393 px of projected shell edges, yet CPU visibility put skin foremost by ≥3.60 mm; an aliasing/driver root cause is not proven and outline RGB is not universally preserved.",
+    "Nasal pink remains inherited skin. At +51 f75 original 1652/1652 chosen pixels match; f56 has 20/1207 changed edge mixtures where some visible eye shell overlaps a skin pixel. Skin model and material unchanged.",
+    "Verified single action at a time; simultaneous animation, Windows target GPU, art gate A01–A17, official gameplay and user save not tested."
+  ]
+}

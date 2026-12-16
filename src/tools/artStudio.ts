@@ -11,6 +11,8 @@ import { buildGuModel } from '../render/guModels';
 import { preloadFittedPortraitSkin } from '../render/fittedPortrait';
 import { getSurfaceHairNormal } from '../render/rigidSkin';
 
+import { installV01LidTransfer } from './v01LidTransfer';
+
 const player: Appearance = { robeOuter: '#1f2e40', robeInner: '#c8cfd6', trim: '#7fa4c0', sash: '#273a52', hair: '#17171a', skin: '#e6cab0', boots: '#1b1d22', hairStyle: 'topknotLong', height: 1.74, build: 1, elderly: false, feminine: false };
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -246,6 +248,19 @@ async function exportGLB(): Promise<{ base64: string; bytes: number; notes: stri
 async function importGLB(base64: string) {
   const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
   const gltf = await new GLTFLoader().parseAsync(bytes.buffer, '');
+  // The optical transfer is valid only for the original V01 file and its exact vertex order.
+  // Never apply a name-based calibration to unrelated user imports.
+  if (bytes.byteLength === 36033236 && globalThis.crypto?.subtle) {
+    try {
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes.buffer));
+      const hash = Array.from(digest, v => v.toString(16).padStart(2, '0')).join('');
+      if (hash === '6ee011985aeca69776af3b253fe7347783625088a711ab0b0097f71beb63481f') {
+        installV01LidTransfer(gltf.scene);
+      }
+    } catch (error) {
+      console.warn('V01 optical calibration unavailable; retaining original materials.', error);
+    }
+  }
   if (loadedAsset) { scene.remove(loadedAsset); disposeRig(loadedAsset); }
   rig.root.visible = false; loadedAsset = gltf.scene; scene.add(loadedAsset);
   loadedMixer = new THREE.AnimationMixer(loadedAsset); loadedClips = gltf.animations;
