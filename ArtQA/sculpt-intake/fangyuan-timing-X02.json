@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "stage": "X02",
+  "status": "NATIVE BLENDER TIMING STUDY / TECHNICAL WIP / NO MODEL SWAP OR VISUAL SIGNOFF",
+  "base": {
+    "name": "FangYuan_Step_X01.blend",
+    "sha256": "c0124b4fff3a97a54c4453fc179a2be5b0ad741df3fcd10c20e4ddd9d12f4982"
+  },
+  "candidate": {
+    "name": "FangYuan_Step_X02.blend",
+    "bytes": 13790880,
+    "sha256": "3cb064066dcd8fd164a99171e080bcdf22010fe2ade0c51a43df2674a477d94a"
+  },
+  "scope": "Manually retime only the synchronized pelvis and two foot lateral X curves (native channels 0, 3, 13); each grows from 9 to 23 keys. Existing shoe contact, leg rig, meshes, root forward path, the two cloth meshes and native face/eye actions are inherited, not remade.",
+  "timing": {
+    "poseTicksHz": 24,
+    "highFrequencyFiniteDifferenceHz": 384,
+    "matchingRange": [
+      1,
+      41
+    ],
+    "rootForwardTravelMm": 112,
+    "ankleWidthMm": 152,
+    "maxCurveCancellationMm": 0.000035,
+    "curveHandleFixedOffsetErrorMm": 0.000031,
+    "actualDensePeaks": {
+      "lateralSpeedMmPerS": [
+        386.684,
+        385.636
+      ],
+      "lateralAccelerationMPerS2": [
+        8.254,
+        5.565
+      ],
+      "lateralJerkMPerS3": [
+        1157.84,
+        198.3
+      ],
+      "lateralJerkRms": [
+        102.32,
+        48.92
+      ],
+      "lateralJerk95th": [
+        93.66,
+        105.06
+      ]
+    },
+    "actualWholeFramesFiniteDifferencePeaks": {
+      "lateralSpeedMmPerS": [
+        372,
+        375.26
+      ],
+      "lateralAccelerationMPerS2": [
+        4.608,
+        4.718
+      ],
+      "lateralJerkMPerS3": [
+        93.31,
+        98.67
+      ]
+    },
+    "halfOfFirstQuarterSecondLateralShiftNativeFrame": [
+      3.374,
+      3.833
+    ],
+    "halfShiftDelayMs": 19.11,
+    "math": "Analytic Bézier including static extension at both end handles: endpoint acceleration discontinuity 8.496→0.491, internal seam jump 6.096→0.02184 m/s². These are kinematic estimates, not bodily impact or force measurements. The slower early impulse comes with slight whole-frame peak increases later."
+  },
+  "nativeGates": {
+    "samplesPerVersion": 641,
+    "independentRepeatWitnesses": 31,
+    "originalSoleVerticesPerFoot": 1341,
+    "wholeCourseSoleOldNewMaxDifferenceMm": 0.0000922,
+    "zOldNewDifferenceMm": 0,
+    "standingMaxDriftXyZMm": [
+      0.00008382,
+      0.0000149
+    ],
+    "wholeSoleTouchdownFrames": [
+      17,
+      37
+    ],
+    "anklePeakMmPerS": 346.375,
+    "toeUpDownPeakMmPerS": [
+      129.72,
+      286.46
+    ],
+    "singleFootSupportTimesThresholdHalfMm": 352,
+    "minimumInsetPelvisAndUniformGeometryCentroidMm": [
+      8.961,
+      9.26
+    ],
+    "strictCentroidInsetNewAt0p05Mm": 6.453,
+    "newStrictCrossingCount": 0,
+    "legacyWaistOverlapBoth": 216,
+    "bootSkirtMinimumOldNewMm": [
+      13.763,
+      13.751
+    ],
+    "skinSkirtMinimumNewMm": 0.829139,
+    "betweenSkirtMinimumNewMm": 1.90549,
+    "bootAreaBeyond25PctStretchOnOwnF1BothPct": 0.569699,
+    "skirtEdgeSpeedRelativeToPelvisOldNewMmPerS": [
+      [
+        151.64,
+        186.2
+      ],
+      [
+        150.98,
+        176.78
+      ]
+    ]
+  },
+  "visualTest": {
+    "actualSourceImageCount": 26,
+    "frames": "f1–7, 13 actual native half-frame Cycles images per version; true integer frames at 24 Hz for normal-speed view, actual half-frames at 12 fps for explicitly quarter speed, no motion synthesis.",
+    "dimensions": [
+      360,
+      554
+    ],
+    "samples": 4,
+    "goal": "Matched start-of-step review only. f1 RGB exact. At f7, 972/199440 pixels differ by at most one RGB code value; waist clasp center does not change. Whole native pose f1/f41 unchanged geometrically.",
+    "outcome": "Maximum intermediate clasp separation ~3.75 px in the motion set; a separate f3.5 comparison at 400×660 was 4.67 px. Normal-speed result not evidently more natural; preserve as measurable retiming study, not as a visual upgrade. Internal archive only."
+  },
+  "recovery": {
+    "zip": "FangYuan-X02-Recovery.zip",
+    "bytes": 18960342,
+    "sha256": "285ae8ae223ce517e269aeac2c4d305c3b4866a954388d1eb2ddae22cecf873f",
+    "crcEntries": 90,
+    "verifiedFileHashes": 89,
+    "reviewSha256": "a4a013825ed4ded620e04131972e7e85101dda6f6d5ca46c05115fb0ad5f754c",
+    "curvesSha256": "f329f91e95f08ed0555b8254b36454c27e791d35226fbedec3c33e66a7ea8378",
+    "verifiedExactRollback": "X01"
+  },
+  "limits": [
+    "Pelvis and uniform closed-body centroid are support proxies, not biomechanical COM.",
+    "Old local ankle crease retained. 112 mm test gesture, not a full cycle or game-ready runtime animation.",
+    "No game integration, Windows/target GPU, final art approval, user save, or public file distribution."
+  ]
+}
