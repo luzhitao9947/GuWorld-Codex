@@ -1,0 +1,72 @@
+{
+  "round": "T01",
+  "state": "Manually authored native Blender footwear sample, independently evaluated; not a runtime asset or art approval",
+  "source": {
+    "asset": "FangYuan_Step_R01.blend",
+    "sha256": "6ac994035c10254434448227ebbbd1d6690f2263cbeefb22fb9f83f26feca574",
+    "artReference": "reference/user_chars/古月方源.png",
+    "artReferenceSHA256": "eb6ef2489d1cc46f311370e501804e1c49ce8c066ec9a306875154217c1788cc"
+  },
+  "candidate": {
+    "asset": "FangYuan_Boot_T01.blend",
+    "sha256": "8a2f9d36b6534fcac07cf11afe25f495693154812d1d31b0e4e98cf6f67b6091",
+    "bytes": 13785190,
+    "method": "Manually built soft boots with a rounded closed toe, narrow outsole, ankle fold, angled editable shaft, and three Blender-native materials. Original head/body/robe and source animation channels preserved. New footwear uses the existing leg rig, with a reversible outsole-calibrated +13.936 mm vertical preview root adjustment on the original floor.",
+    "shapeControls": [
+      "Fold_T01",
+      "Rise_T01"
+    ],
+    "evaluatedFootwearTriangles": 69632,
+    "mirroredPairsSharingUV": 17457
+  },
+  "independentCheck": {
+    "blender": "4.3.2",
+    "nativeEvaluationTimes": 641,
+    "stepInFrames": 0.0625,
+    "newStrictExteriorCrossings": {
+      "bootSkin": 0,
+      "bootSkirt": 0,
+      "bootSelf": 0
+    },
+    "nearestSkinMillimeters": 1.3044,
+    "nearestSkirtMillimeters": 1.5603,
+    "nearestSkirtFrame": 29.5,
+    "nearestAnklePartitionMillimeters": 4.5692,
+    "lowestSoleWorldMillimeters": 0.000576,
+    "highestSwingSoleMillimeters": 22.785,
+    "maxSupportSoleXYDriftMillimeters": 0.000143,
+    "previewYMillimeters": -112.000003,
+    "positiveControlPairCounts": [
+      1033,
+      1096
+    ]
+  },
+  "matchedRender": {
+    "method": "Real native Cycles, fixed world cameras, unchanged ground, matched per-pair lighting; 32 samples, 1480×1056. Shoes replace barefoot visuals, not via hidden original skin.",
+    "geometryRaysFormerlyHittingVisibleFootNowCovered": {
+      "f1": 67955,
+      "f11": 90990,
+      "f31": 90029
+    },
+    "standing": {
+      "frame": 1,
+      "yaw": 30,
+      "pitch": 8,
+      "beforeOriginalPNG_SHA256": "7f148347d7ab91b3298506f3c0bdeaaae23fdaef68a95ef3bc66463ae1e67dc4",
+      "afterOriginalPNG_SHA256": "f6fec50f9c15dc75e047acb2a40e3807518ce7e3a691372d5d2e5e0910abb3aa"
+    },
+    "lift": {
+      "frame": 11,
+      "yaw": 57,
+      "pitch": 7,
+      "beforeOriginalPNG_SHA256": "0b8069cd1b890610ae502af8f4dd325d7867291d2c521bb53e5cd52182d472c7",
+      "afterOriginalPNG_SHA256": "c06a4b1c5910dd32abf1367cd75269198340a5b0b41c65f754e19ed7e8458209"
+    }
+  },
+  "limits": [
+    "Original broad 436 mm stance is neither a natural gait nor evidence for COM or balanced weight transfer. Existing front slit exposes a portion of shin in some views.",
+    "Outsole height is measured on native level-two subdivision and must be recalibrated on any changed target mesh.",
+    "Mirrored UV, procedural native surface shading and 69,632 evaluated triangles are not a baked game material, optimized LOD or runtime asset.",
+    "No new gameplay, character replacement, Windows launch or target GPU benchmarks. No ART APPROVED."
+  ]
+}
