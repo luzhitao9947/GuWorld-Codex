@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Rng } from '../engine/rng';
 import { ACADEMY, dressTimber } from './academy';
 import type { TextureLibrary } from './textures';
+import { teachingScreen, limeBayGLSL } from './academyFacade';
 
 type Finish = THREE.MeshStandardMaterial;
 type Palette = { pillarWood: Finish; darkWood: Finish; woodFloor: Finish; windowPaper: Finish; lanternMat: Finish };
@@ -33,8 +34,17 @@ function paperAtlas(lib: TextureLibrary) {
       field.addColorStop(1, cell === 3 ? '#7e3219' : cell === 5 ? '#927253' : '#554436');
       ctx.fillStyle = field; ctx.fillRect(0, 0, h, h);
       for (let i = 0; i < 3400; i++) {
-        ctx.fillStyle = i % 3 ? 'rgba(74,39,21,.14)' : 'rgba(255,255,230,.19)';
-        ctx.fillRect(seed.next() * h, seed.next() * h, seed.range(0.6, 4.8), seed.range(0.5, 1.7));
+        // Consume the original four draws per fibre on every cut. Both
+        // untouched lamp cells must get their original random sequence.
+        const x = seed.next() * h, y = seed.next() * h;
+        const w = seed.range(0.6, 4.8), thickness = seed.range(0.5, 1.7);
+        if (shade) {
+          ctx.fillStyle = i % 3 ? 'rgba(74,39,21,.14)' : 'rgba(255,255,230,.19)';
+          ctx.fillRect(x, y, w, thickness);
+        } else {
+          ctx.fillStyle = i % 3 ? 'rgba(85,57,27,.085)' : 'rgba(255,249,221,.125)';
+          ctx.fillRect(x, y, w * 1.4, thickness * .42);
+        }
       }
       if (cell === 5) {
         ctx.fillStyle = 'rgba(66,38,20,0.75)';
@@ -44,26 +54,7 @@ function paperAtlas(lib: TextureLibrary) {
         for (let i = 1; i < 12; i++) ctx.fillRect(0, i * h / 12, h, 2.6);
         for (let i = 0; i < 8; i++) ctx.fillRect(i * h / 8, 0, 2, h);
       } else {
-        // A broad uninterrupted paper centre, with offset short keys at the
-        // transoms. No repeated diamond stamps or painted-on reflections.
-        ctx.fillStyle = '#261a12';
-        const count = cell === 1 ? 10 : cell === 2 ? 6 : 8;
-        const edge = cell === 1 ? 38 : cell === 2 ? 67 : 54;
-        for (let i = 1; i < count; i++) {
-          const w = i * 2 === count ? 10 : 4;
-          ctx.fillRect(i * h / count - w / 2, 0, w, h);
-        }
-        for (const y of [edge, h - 42]) {
-          ctx.fillRect(0, y - 3, h, 6);
-          const sign = y === edge ? -1 : 1;
-          for (let i = 0; i < count; i++) {
-            const left = i * h / count + 8;
-            const right = (i + 1) * h / count - 8;
-            for (const x of [left, right]) ctx.fillRect(x - 1.5, y, 3, sign * 16);
-            ctx.fillRect(left, y + sign * 16 - 1.5, right - left, 3);
-          }
-        }
-        if (cell === 2) ctx.fillRect(0, 135, h, 8);
+        teachingScreen(ctx, cell);
       }
       ctx.strokeStyle = '#21160e'; ctx.lineWidth = shade ? 8 : 20;
       ctx.strokeRect(0, 0, h, h);
@@ -86,7 +77,7 @@ export function paperCut(geometry: THREE.BufferGeometry, cell: number, mirror = 
 export function academyPaper(tex: TextureLibrary) {
   const map = paperAtlas(tex);
   const windowPaper = new THREE.MeshStandardMaterial({
-    map, emissiveMap: map, emissive: 0xffaa68, emissiveIntensity: 0, roughness: 0.93,
+    name: 'Academy.FibreScreen', map, emissiveMap: map, emissive: 0xffaa68, emissiveIntensity: 0, roughness: 0.93,
   });
   const lanternMat = new THREE.MeshStandardMaterial({
     map, emissiveMap: map, emissive: 0xffae5b, emissiveIntensity: 0, roughness: 0.85,
@@ -177,10 +168,10 @@ export function academyThreshold(m: Palette, bottomY: number) {
 // camera or a batch's pivot. Indirect irradiance is modulated by the PBR
 // albedo and occlusion in Three's standard lighting path. No full-screen
 // work, no emissive wood, no extra lights competing with the six live slots.
-export function shelterLight(mat: Finish, worldToSchool: THREE.Matrix4, night: { value: number }, bottomY: number) {
+export function shelterLight(mat: Finish, worldToSchool: THREE.Matrix4, night: { value: number }, bottomY: number, limeBay = false) {
   const station = new THREE.Vector3(axis, bottomY + shadeHeight, foot);
   const fixture = new THREE.Vector3(ACADEMY.width * 0.36, ACADEMY.lift + ACADEMY.wallH - 0.66, ACADEMY.depth / 2 + 1.1);
-  mat.customProgramCacheKey = () => 'academy-indirect-v1';
+  mat.customProgramCacheKey = () => limeBay ? 'academy-lime-bay-v1' : 'academy-indirect-v1';
   mat.onBeforeCompile = shader => {
     shader.uniforms.uSchoolFromWorld = { value: worldToSchool };
     shader.uniforms.uNewel = { value: station };
@@ -206,6 +197,7 @@ export function shelterLight(mat: Finish, worldToSchool: THREE.Matrix4, night: {
     ` + shader.fragmentShader.replace('#include <roughnessmap_fragment>', /* glsl */ `
       #include <roughnessmap_fragment>
       vec3 bay = vec3(abs(vSchool.x), vSchool.yz);
+      ${limeBay ? limeBayGLSL : ''}
       // Rain reaches the front steps and the deck lip, not the covered wall.
       float drip = smoothstep(4.36,5.95,bay.z) * (1.0 - smoothstep(1.65,2.1,bay.y))
                  * (1.0 - smoothstep(8.55,9.4,bay.z));

@@ -1,0 +1,100 @@
+{
+  "status": "V2 PRIVATE PREVIEW ONLY; BLOCKED for integration. No release or replacement. No Y01.",
+  "negativeEvidence": [
+    "S05→V1 walking replay off by 1 ms; 20/44 strict checks only.",
+    "Station S05→V2 fails zero-delta gate in raw lamp atlas 3 and 5, lamp screen regions, non-facade samples and architecture total geometry digest.",
+    "No full V2 replay, no Windows or hardware test."
+  ],
+  "baseline": "610c24acfb815c85b884ada7855e62b5787b6b4f",
+  "frozenSourcePack": {
+    "name": "GuWorld-S06-v2-source-and-rollback.zip",
+    "sha256": "960eae8c15d5a618eea2ef9d9c09c7f6c1095c39788f64e800b921e7b757f173",
+    "bytes": 99386,
+    "entries": 36,
+    "crcAndPayload": true,
+    "v1Delta": "51ecd1c065731b28d2b8dda348a50828eff88cb36354e09a4288bdff4aa80b3a",
+    "indexSHA256": "59690262f146b9644f58f0749da5b51a7fff35e19c0b489ff756e6126f2fb59b",
+    "blobHashes": {
+      "src/render/academyEntry.ts": "ecfabe18fb252214b995ceb26d7a399058b1a424",
+      "src/render/architecture.ts": "7a2bfb41a5485fb575e4fcfafcee96d57f9033d6",
+      "src/render/academyFacade.ts": "28059db25e997c234987d03180869811adcc56db",
+      "tests/academyFacade.spec.ts": "7c48d7ab740319ecfcb98ffb270ef5e927ab407a"
+    },
+    "patchSHA256": "77a9d00074e3b7846390c38d0601a8ca53449ba125b1f447130e9a2afbb43ae3"
+  },
+  "sourceSHA256": {
+    "src/render/academyEntry.ts": "3ae50b6d689c89dfa03d48e8d84841004ec222890990a4e717cef6607823afc3",
+    "src/render/architecture.ts": "de9b2b20bd2e6b13f2249e6793e7840b467f511fec156106d9d09acecc208475",
+    "src/render/academyFacade.ts": "b1bfea5421dedc3e1020194fd7944ddcf1483074a989f6c781ead7afff953ed6",
+    "tests/academyFacade.spec.ts": "bb67e7f56a0145f64444e478a2866a1d0f2004d32c5be61ed63d872ea759b7d3"
+  },
+  "frozenBuild": {
+    "name": "GuWorld-S06-v2-exact-build-excl-unchanged-tex.zip",
+    "bytes": 2414183,
+    "sha256": "4fef0eba3a633263809ef65f4d42687dc5ba28a32e7814bf480075ece5485714",
+    "entry": "2660d8f6ba58e2e071a5f3ebed25bb80bb91ca83e5dbe8bcfaad6f958384f400",
+    "bundle": "cee45a9ad4e869618fbce4d793e6a188db5a9bdce7fdd10e4670dbc0b0164c4b",
+    "verifiedDistFiles": 92,
+    "archiveRuntimeOutputs": 12,
+    "reuseUnchangedTextures": 80,
+    "assetListHash": "96514e5503b77a4feeecfb9a539325ca2de6259128575a42f1a5ca9b19398571",
+    "replay": "e0fef7bd4ffd9da299a60bd22b8e8a30ac4d12dbc5c9955a2ac49125823d5028",
+    "vitest": 125,
+    "artEvidenceUnits": 6,
+    "crcAndAllReconstructedBytes": true
+  },
+  "route": [
+    "S05",
+    "S06 V1"
+  ],
+  "station": [
+    "S05",
+    "S06 V1",
+    "V2"
+  ],
+  "inputSHA256": {
+    "S05/report.json": "1909760a2c35d7041ec03b8678a29074b7f1f96a17e165685f132a77b4508e7d",
+    "S06/report.json": "ac08b995822fc68d226417ae91f60d32bf21f43dc6e1a18a9f440aefd8c4ea5c",
+    "digest-S06.json": "0dfecc52e785db42c47644cf5318e96adddce8a86134e43d24940e6e8a9e9816",
+    "station-Day.json": "5e95974c21d26f4d033d6ce7fc298bf742950b19a0ee151458fe46fca1c9525e",
+    "canvas-check.json": "81f9ef481daf3265d9353248e198753e478b5e89192a12607c59130f90b990b1",
+    "clock-residuals.json": "dfb023538d4bfc824bd6d13a4e8c46365ee28c1ddb5cfe119beba6d5e05df13b",
+    "strict-readout.txt": "3cc151b1a438635b9d9f45a069d10818aa3d4a8dbc6c92ba362ccfe134258227"
+  },
+  "filesSHA256": {
+    "ACADEMY_FACADE_S06_ZH.md": "78f40f9fb7a958746e77cdbabcfa6083de0e6c1a538b38c68515716ecab9b5ee",
+    "README_ZH.md": "c4639d2463de5ce24a9dfe1a42c662bdcd957f00b26aff01ad59302d6e4db690",
+    "S05-to-V2.patch": "77a9d00074e3b7846390c38d0601a8ca53449ba125b1f447130e9a2afbb43ae3",
+    "V1-to-V2.patch": "51ecd1c065731b28d2b8dda348a50828eff88cb36354e09a4288bdff4aa80b3a",
+    "dist-v2.sha256": "96514e5503b77a4feeecfb9a539325ca2de6259128575a42f1a5ca9b19398571",
+    "proof/boundary.json": "2ae82efe22af597120975155b6e597c4b93fcf6864f8ffef0abbb51ae98f3d70",
+    "proof/controls-v2.json": "c221ebc2474126583bd0c277e6085d82b4c72bcdb3c41d3b122445b5fcb26dd6",
+    "proof/geometry-v2.json": "03128eb4118b3da3cce8b9c357b6ae6627dda72553d6de9af8e9b2cba41276a1",
+    "proof/glyphs.json": "a017ffae0907ea15196a1fd6bc530358aaa5476da88abbfd57d08cc0daf44ef6",
+    "proof/joint-S05.json": "ef0871b484f3419b15fdf6455beee7586a42a91e1aeabb091687bf37ebae987f",
+    "proof/joint-S06-final.json": "666b02ab9104af583f75184be0fc7b9f3df06b2853b829d3756debfa0aca3d39",
+    "proof/lamp-cells.json": "2bb74e7512b95e21be67f2820dcde6c5414c8941ca31ca2e3507186643e56e0e",
+    "proof/real-walk.json": "48a261ef47569a184da9f0b516901d1efd89d541137223b848735fc33c7e7831",
+    "proof/separate-station.json": "070cb9b5bc3123fa459ee44a5484b9a788f2e8e7198fdd023ea7e2976db1d997",
+    "proof/tone-S05-pre.json": "f05058f85ee4813acda5ba7dcdc61492f5f19ebe56de60a8a274ecdea266f66f",
+    "proof/tone-S05-west.json": "78d67c95be52de217268fbda4cf1406b949b293a4027e847f03d5f8cc0c40fe5",
+    "proof/tone-S06-all.json": "398841b6c745ebed0f900e38eaf8f155390c4e6d962a002bf0ff6caeaee4d85b",
+    "proof/trace-atlas.json": "17a6099997cf5a4232ffb6be0f07617f32842ab6f8a0f47d59608ea4eb7f59f9",
+    "proof/west-lamp.json": "aa455ec7eb11a2efd1b5a9afaa7cdff50b6e12af45721614b453dcec44f0c440",
+    "proof/west-scope.json": "cebbf1315979490fee0ff5497c875423b6bdc54d29163e456b061fb06bbbc0f8",
+    "source/src/render/academyEntry.ts": "3ae50b6d689c89dfa03d48e8d84841004ec222890990a4e717cef6607823afc3",
+    "source/src/render/academyFacade.ts": "b1bfea5421dedc3e1020194fd7944ddcf1483074a989f6c781ead7afff953ed6",
+    "source/src/render/architecture.ts": "de9b2b20bd2e6b13f2249e6793e7840b467f511fec156106d9d09acecc208475",
+    "source/tests/academyFacade.spec.ts": "bb67e7f56a0145f64444e478a2866a1d0f2004d32c5be61ed63d872ea759b7d3"
+  },
+  "privatePreviewRecovery": {
+    "name": "GuWorld-S06-V2-Private-Preview.zip",
+    "size": 92248,
+    "sha256": "af1692ea08e880f28ba2947ce4bc56a7af95f282e6127c98c0505211c7cec757"
+  },
+  "independentRecovery": {
+    "name": "S06-Independent-Evidence.zip",
+    "size": 411987,
+    "sha256": "d67eaee2aaa39d2b60c17fecd2e901258c490cb1e1e6d0a4a20501447e91968f"
+  }
+}

@@ -15,6 +15,7 @@ import * as THREE from 'three';
 import { academyRoof, dressTimber, ACADEMY } from './academy';
 import { academyPaving } from './academyYard';
 import { academyPaper, academyThreshold, fitAcademyPaper, paperCut, shelterLight } from './academyEntry';
+import { inscribedBoard } from './academyFacade';
 import { academyGallery, dressAcademyPost } from './academyGallery';
 import { PORCH_TRIM } from '../engine/academyStairs';
 import { DOOR_POEM } from '../engine/inheritance';
@@ -558,7 +559,7 @@ function buildStiltHouse(
     const toSchool = g.matrixWorld.clone().invert();
     for (const mat of [mats.darkWood, mats.pillarWood, mats.woodFloor, mats.bambooWall,
       mats.stoneWall, opts.wallMat, paving.material]) {
-      shelterLight(mat, toSchool, opts.academy.night, bottomY);
+      shelterLight(mat, toSchool, opts.academy.night, bottomY, mat === opts.wallMat);
     }
   } else {
     const stepCount = Math.max(4, Math.round(lift / 0.3));
@@ -677,11 +678,9 @@ function buildStiltHouse(
   }
 
   if (opts.signText) {
-    const signTex = signBoard(texLib, opts.signText, false);
-    const sign = new THREE.Mesh(
-      new THREE.BoxGeometry(2.6, 0.72, 0.12),
-      new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.42, metalness: 0.18 }),
-    );
+    const finish = opts.academy ? inscribedBoard(texLib, opts.signText)
+      : new THREE.MeshStandardMaterial({ map: signBoard(texLib, opts.signText, false), roughness: 0.42, metalness: 0.18 });
+    const sign = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.72, 0.12), finish);
     sign.position.set(0, lift + opts.wallH - 0.2, d * 0.5 + 0.78);
     if (opts.academy) {
       // The old sign intersected the lintel; only the lower halves of the characters were legible.
@@ -2153,7 +2152,7 @@ export async function buildArchitecture(texLib: TextureLibrary): Promise<Archite
   const academyRotation = ACADEMY.rotation;
   const school = academyPaper(texLib);
   const academyWall = texLib.pbrMaterial('worn_mossy_plasterwall', 3.35, 1.12,
-    { color: 0xe4d9c4, roughness: 0.96 });
+    { name: 'Academy.LimeBay', color: 0xe4d9c4, roughness: 0.96 });
   group.add(
     buildStiltHouse(
       { x: ac.x, z: ac.z, rot: academyRotation, width: ACADEMY.width, depth: ACADEMY.depth, wallH: ACADEMY.wallH, deckLift: ACADEMY.lift, floors: 1, wallMat: academyWall, signText: '古月学堂', addLanterns: true, academy: school },
