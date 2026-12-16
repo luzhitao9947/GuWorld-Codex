@@ -65,7 +65,20 @@
         92
       ]
     ],
-    "unbindRebindCheckpoints": 15
+    "unbindRebindCheckpoints": 15,
+    "stress": {
+      "rotations": 56,
+      "cameraYaws": 9,
+      "maxAdditionalClearOuterShellAreaSquareMM": 0.001454,
+      "worstCombination": {
+        "gazeFrame": 66,
+        "yaw": -90,
+        "forcedBlinkFrame": 4
+      },
+      "directIrisPupilGain": 0,
+      "innerFilmGain": 0,
+      "minimumPairedLayerSpacingMM": 0.13336
+    }
   },
   "matchedFrames": {
     "condition": "Native Cycles 40 spp matched light, camera, exposure and seed per view. f56 fixation and f75 averted; same native asset and body pose, not an asset before/after.",
@@ -88,7 +101,7 @@
     ]
   },
   "limits": [
-    "Original eye-socket contact and inner corner dark wedge remain. The nine primary peak-blink stress views show no added projected exposure; near-profile forced-combination +81.5° only clear outer shell gain measured 0.000357 mm², no directly exposed iris gain. That pose is not a simultaneous native action frame.",
+    "Original eye-socket contact and inner-corner dark wedge remain. In forced peak-blink tests over 56 unique quarter-frame rotations at nine camera yaws, only exact profiles (±90°) showed added visible clear outer shell: maximum +0.001454 mm² at f66/−90° (about 0.19 pixel area at the main image scale); no direct iris/pupil or inner-film gain. Separate finer near-profile stress tests measured +0.000357 mm² outer-only at +81.5°. None of these forced combinations occurs in the native clip: actual f4–5 peak blink remains neutral.",
     "Displayed pupil movement is a render with original optics, while paired pupil target metrics are geometry, not optical-refraction precision.",
     "No enlarging eyelid aperture, new facial sculpt or retopo. No game integration, NPC/player swap, story transfer, engine parity, Windows or GPU test. No ART APPROVED."
   ]
