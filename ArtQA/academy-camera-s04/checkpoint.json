@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "status": "WIP_TECHNICALLY_REVIEWED",
+  "stage": "S04-v33",
+  "predecessorCommit": "c063838774cfac1370f31172cd0780a0dd8888b0",
+  "mainReference": "a550768106eaa83d651e82bf7cb74d1a03d4c4f4",
+  "sourceSha256": {
+    "src/render/worldScene.ts": "e40ddece0fd4915cc6937073694b1adc2e23c58a5fd310195b292f22737e9069",
+    "tests/academyPorch.spec.ts": "5606f6b97d206e92d6023a0f1840ab549dabae4f8d97d5ce0b2e1742e96eeb53",
+    "academy-camera-s04.patch": "709d9367f05771b40e1eb74b51231681acf297956572dfc8d58d64e70bc8e8c4",
+    "manifest.json": "22fea9dc0ea7c4bd4910e1419764cfbfd11dcdb69c686b9efe6ca2789bdbf60d"
+  },
+  "debugBuild": {
+    "filesPerVersion": 92,
+    "linuxChromium": "158.0.8127.0",
+    "webGL": "ANGLE SwiftShader",
+    "vitest": 119,
+    "evidenceGateUnitTests": 6,
+    "windows": "NOT RUN",
+    "fullArtGate": "NOT RUN"
+  },
+  "author": {
+    "stepsPerVersion": 364,
+    "originalFramesPerVersion": 12,
+    "normalEnvelopeSteps": 141,
+    "eaveStillFixedStepMs": 100,
+    "continuityStepMs": 16.666666666666668
+  },
+  "independent": {
+    "stepsPerVersion": 514,
+    "eventRows": 53,
+    "matchedSkinGaitAndBootSamples": 449,
+    "originalFramesPerVersion": 6,
+    "authenticMenuContinueCases": 3,
+    "legacySnapshotChecks": 18,
+    "expectedLegacyWrites": 3,
+    "unexpectedLegacyWrites": 0,
+    "routeAndReceiptSha256": {
+      "pair": "054923ccd79e0fe33a47d9f5741b63ccb2950cfcaef65053c674a3c77c835371",
+      "base-summary": "098221da08b825a8eb126128e25bd2433e953a8ae9d6eaf2feb0ba3db7f5fd02",
+      "new-summary": "f635b8e2e87e5eca669daddf7dc587d2c42df07200eec35b89fbe8a034d323b7",
+      "screen-matched": "c6224ad4f407a2177ffb32be79f7ebabc15c53ea48c6f76865d4d63c2bc5873c",
+      "pixel-receipt": "fc73d49781157be81f963cac4d9a9b77d2c7ed5f9ff09413d695c0b6b54761dd",
+      "attribution": "3c56d6240ca4861bf4c31d46c6c2cfc4ffd24c3c2802a3598712a8868151a799",
+      "legacy": "7a13b516ece57c34a5f81ad68c141f8ae61288a8094ca751b0037f66933feef2",
+      "legacy-view": "a7412674c760a49e05683e91baea62af9fb13bce562dfc49c777fa880aa410fa"
+    },
+    "exitSteps": [
+      {
+        "frame": 292,
+        "oldCameraStepM": 0.725883,
+        "candidateCameraStepM": 0.023986
+      },
+      {
+        "frame": 385,
+        "oldCameraStepM": 0.642404,
+        "candidateCameraStepM": 0.039605
+      }
+    ],
+    "upperStair": {
+      "frames": [
+        498,
+        499,
+        500,
+        501
+      ],
+      "stepMs": 50,
+      "oldBlockedHeadShoulderRays": 8,
+      "candidateBlockedHeadShoulderRays": 0,
+      "frame500OldPitchDegrees": 63.68,
+      "frame500NewPitchDegrees": 36.608
+    }
+  },
+  "limits": [
+    "No change to body, boots, movement, geometry, quest or save format.",
+    "Existing heel contact, near-view limb crop and extreme requests remain.",
+    "Independent frame 508 garment-contact difference is not attributed: random phase was not recorded.",
+    "Cloud software rendering only. No Windows, FPS or art signoff."
+  ]
+}
