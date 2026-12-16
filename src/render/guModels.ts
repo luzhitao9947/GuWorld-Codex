@@ -161,40 +161,249 @@ function buildBeetle(opts: {
   return g;
 }
 
-/** Build a plump segmented pearl-white silkworm (Liquor Worm / Four-Flavor Liquor Worm). */
+/**
+ * A closed shell swept through a series of rings. The two ends are single
+ * vertices, not coincident rings. Several shells can share a single draw.
+ * Rings wind around the direction of travel; colours are linear, not sRGB.
+ */
+function guShell(
+  pieces: number, steps: number, sides: number,
+  sample: (part: number, step: number, x: number, y: number, p: THREE.Vector3, tint: THREE.Color) => void,
+): THREE.BufferGeometry {
+  const positions: number[] = [], colors: number[] = [], triangles: number[] = [];
+  const point = new THREE.Vector3(), tone = new THREE.Color();
+  for (let part = 0; part < pieces; part++) {
+    let prev = 0;
+    for (let step = 0; step <= steps; step++) {
+      const start = positions.length / 3;
+      const pole = step === 0 || step === steps;
+      for (let j = 0; j < (pole ? 1 : sides); j++) {
+        const phi = 2 * Math.PI * j / sides;
+        sample(part, step, pole ? 0 : Math.cos(phi), pole ? 0 : Math.sin(phi), point, tone);
+        positions.push(point.x, point.y, point.z);
+        colors.push(tone.r, tone.g, tone.b);
+      }
+      if (step > 0) {
+        for (let j = 0; j < sides; j++) {
+          const k = (j + 1) % sides;
+          if (step > 1) triangles.push(prev + j, prev + k, pole ? start : start + j);
+          if (!pole) triangles.push(step === 1 ? prev : prev + k, start + k, start + j);
+        }
+      }
+      prev = start;
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geo.setIndex(triangles);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+const wormSway = 0.024, wormLift = 0.012;
+
+/** Nine pliant folds in one continuous skin, with a rigid face at its leading end. */
 function buildLiquorWorm(fourFlavor: boolean): THREE.Group {
   const g = new THREE.Group();
-  const palette = fourFlavor ? [0xf4f0e8, 0xa8e2c4, 0xf2c685, 0xe8a4b2] : [0xf3f1ec, 0xeceee8, 0xf5f4ef, 0xe9ece6];
+  g.name = fourFlavor ? 'FourWineScroll' : 'PearlSilkworm';
+  g.rotation.y = fourFlavor ? -0.23 : -0.36;
+  const sides = 24, steps = 9 * 8;
+  const spine = new THREE.CatmullRomCurve3([
+    [0.328, 0.007, -0.37], [0.262, 0.013, -0.216], [0.113, 0.026, -0.092],
+    [-0.054, 0.044, 0.035], [-0.182, 0.021, 0.163], [-0.237, 0.029, 0.276], [-0.265, 0.056, 0.413],
+  ].map(([x, y, z]) => new THREE.Vector3(x, y, z)));
+  // Rank two curls into a raised, open scroll rather than recolouring the same pose.
+  const centre = (t: number) => {
+    if (!fourFlavor) return spine.getPointAt(t);
+    const angle = 0.36 + 4.46 * t;
+    return new THREE.Vector3(0.299 * Math.sin(angle), -0.093 + 0.194 * t + 0.045 * Math.sin(Math.PI * t), 0.293 * Math.cos(angle));
+  };
+  const frames = Array.from({ length: steps + 1 }, (_, step) => {
+    const t = step / steps;
+    const forward = centre(Math.min(1, t + 0.001)).sub(centre(Math.max(0, t - 0.001))).normalize();
+    const side = new THREE.Vector3(forward.z, 0, -forward.x).normalize();
+    return { centre: centre(t), side, up: forward.cross(side) };
+  });
+  const pearl = new THREE.Color(0xe5e4e9), honey = new THREE.Color(0xb88952);
+  const wines = [0x9f3732, 0x50896c, 0xe4a130, 0xf5f8ff].map(c => new THREE.Color(c));
+  const lobes = [0.109, 0.126, 0.137, 0.146, 0.152, 0.158, 0.158, 0.152, 0.139];
+  const sway: number[] = [], lift: number[] = [];
+  const shell = guShell(1, steps, sides, (_, step, x, y, p, tint) => {
+    const segment = Math.min(8, Math.floor(step / 8));
+    const u = step / 8 - segment;
+    const face = segment === 8;
+    const lobe = Math.pow(Math.sin(Math.PI * u), 0.71);
+    let radius = lobes[segment] * (0.866 + lobe * 0.134);
+    if (u === 0 && segment > 0) radius = 0.425 * (lobes[segment - 1] + lobes[segment]);
+    if (segment === 0) radius = [0, 0.042, 0.071, 0.092, 0.106, 0.111, 0.109, 0.104][step];
+    if (face) radius = [0.123, 0.136, 0.139, 0.136, 0.127, 0.110, 0.082, 0.051, 0][step - 64];
+    radius *= fourFlavor ? 1.135 : 1.115 + 0.095 * Math.sin(Math.PI * step / steps);
+    const f = frames[step];
+    const fold = Math.pow(Math.max(0, -y), 3);
+    const pleat = (fourFlavor && !face ? 0.022 : 0.006) * lobe * Math.max(0, y) ** 4;
+    const foot = Math.exp(-90 * (y + 0.74) ** 2) * 0.017 * lobe;
+    p.copy(f.centre).addScaledVector(f.side, radius * x * (1 - 0.1 * fold))
+      .addScaledVector(f.up, radius * y * (0.96 - 0.19 * fold) + (face ? 0 : pleat - foot));
 
-  const segCount = 8;
-  for (let i = 0; i < segCount; i++) {
-    const t = i / (segCount - 1);
-    const arch = Math.sin(t * Math.PI);
-    const r = 0.13 + arch * 0.11;
-    const mat = new THREE.MeshPhysicalMaterial({
-      color: palette[i % palette.length],
-      emissive: fourFlavor ? palette[i % palette.length] : 0xbce6d0,
-      emissiveIntensity: fourFlavor ? 0.28 : 0.16,
-      roughness: 0.18,
-      clearcoat: 0.92,
-      transmission: 0.18,
-      thickness: 0.4,
-    });
-    const seg = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 14), mat);
-    seg.scale.set(1.06, 0.94, 0.88);
-    // Gentle S-curve silkworm posture
-    seg.position.set(Math.sin(t * Math.PI * 1.4) * 0.12, arch * 0.12, (t - 0.5) * 1.05);
-    seg.userData.segIndex = i;
-    g.add(seg);
+    // Warm ventral silk, blue pearl highlights and a fine umber vein in each sulcus.
+    tint.setHex(0xe0c59c).lerp(pearl, 0.53 + 0.43 * y);
+    if (fourFlavor && !face) {
+      const wine = wines[3 - Math.floor(segment / 2)];
+      tint.lerp(wine, Math.min(0.96, 0.75 + 0.51 * y) * (0.76 + 0.24 * lobe));
+    }
+    if (!face) {
+      const dark = Math.exp(-100 * (u - 0.5) ** 2 - 85 * (y - 0.01) ** 2);
+      tint.lerp(honey, 0.22 * (1 - lobe)).multiplyScalar((0.63 + 0.37 * lobe) * (1 - 0.70 * dark));
+    } else {
+      tint.lerp(honey, 0.22 * u + 0.23 * fold);
+    }
+
+    // A sine/cosine pair animates on the GPU. The entire head has zero
+    // relative displacement, so its eyes and mouth ride the same rigid frame.
+    const q = Math.min(0, step / 8 - 8) * 0.67;
+    sway.push(wormSway * (Math.cos(q) - 1), wormLift * Math.sin(q), 0);
+    lift.push(wormSway * Math.sin(q), wormLift * (1 - Math.cos(q)), 0);
+  });
+  const targets = [sway, lift].map((delta) => {
+    const displaced = new THREE.BufferGeometry();
+    const pos = shell.getAttribute('position'), norm = shell.getAttribute('normal');
+    const coords = delta.map((v, i) => pos.array[i] + v);
+    displaced.setIndex(shell.index);
+    displaced.setAttribute('position', new THREE.Float32BufferAttribute(coords, 3));
+    displaced.computeVertexNormals();
+    const dn = displaced.getAttribute('normal').array.map((n, i) => n - norm.array[i]);
+    displaced.dispose();
+    return { position: new THREE.Float32BufferAttribute(delta, 3), normal: new THREE.Float32BufferAttribute(dn, 3) };
+  });
+  shell.morphTargetsRelative = true;
+  shell.morphAttributes.position = targets.map(t => t.position);
+  shell.morphAttributes.normal = targets.map(t => t.normal);
+  const body = new THREE.Mesh(shell, new THREE.MeshPhysicalMaterial({
+    vertexColors: true, roughness: 0.31, clearcoat: 0.61, clearcoatRoughness: 0.22,
+    sheen: 0.22, sheenColor: 0xbcd6ea, sheenRoughness: 0.65,
+  }));
+  body.name = 'NineFoldSilk';
+  g.add(body);
+
+  // Embed each detail just under a vertex on the actual cheek, not a
+  // centreline estimate. This also follows the tighter rank-two head curve.
+  const eyeMat = new THREE.MeshPhysicalMaterial({ color: 0x160f0b, roughness: 0.16, clearcoat: 0.9 });
+  const lipMat = new THREE.MeshStandardMaterial({ color: 0x805032, roughness: 0.51 });
+  const eyeShape = new THREE.SphereGeometry(0.024, 12, 9), lipShape = new THREE.SphereGeometry(0.014, 8, 6);
+  for (const [step, row, eye] of [[70, 1, true], [70, 11, true], [71, 16, false], [71, 20, false]] as const) {
+    const index = 1 + (step - 1) * sides + row;
+    const part = new THREE.Mesh(eye ? eyeShape : lipShape, eye ? eyeMat : lipMat);
+    part.name = eye ? 'SilkEye' : 'SilkPalp';
+    const normal = new THREE.Vector3().fromBufferAttribute(shell.getAttribute('normal'), index);
+    part.position.fromBufferAttribute(shell.getAttribute('position'), index).addScaledVector(normal, -0.003);
+    if (!eye) part.scale.set(1.13, 0.68, 1.01);
+    g.add(part);
   }
+  return g;
+}
 
-  // Tiny dark glossy eyes at front segment
-  const eyeMat = new THREE.MeshBasicMaterial({ color: 0x1d1b18 });
-  for (const sx of [-1, 1]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), eyeMat);
-    eye.position.set(sx * 0.065 + Math.sin(Math.PI * 1.4) * 0.12, 0.04, 0.62);
+/** Three interleaved rows wrap the little moth-like torso in thin, domed crystal scales. */
+function buildStealthScales(): THREE.Group {
+  const g = new THREE.Group();
+  const steps = 12;
+  const silk = new THREE.Color(0xc7edcf), aqua = new THREE.Color(0x78b9c6), lilac = new THREE.Color(0xc4b6e1);
+  const scales = guShell(9, steps, 16, (part, step, x, y, p, tint) => {
+    const row = Math.floor(part / 3), t = step / steps;
+    const blade = Math.pow(Math.sin(t * Math.PI), 0.62);
+    const azimuth = (part % 3) * Math.PI * 2 / 3 + (row - 1) * 0.22 + t * 0.17;
+    const angle = azimuth + x * blade * (1.17 - 0.38 * t);
+    const h = 0.253 - row * 0.132 - 0.337 * t;
+    // A convex keel and a rolled edge on BOTH sides, with a thin enclosed rim.
+    const keel = Math.pow(1 - Math.abs(x), 4);
+    const r = 0.083 + t * [0.225, 0.150, 0.045][row]
+      + blade * (0.068 + 0.021 * keel + 0.009 * y - 0.017 * x * x);
+    p.set(r * Math.sin(angle), h, r * Math.cos(angle));
+    const edge = Math.abs(x) ** 8;
+    tint.setHex(0x426570).lerp(aqua, 0.46 * blade + 0.24 * keel)
+      .lerp(row === 1 ? lilac : silk, Math.max(edge, t ** 6));
+  });
+  const crystal = new THREE.MeshPhysicalMaterial({
+    vertexColors: true, transmission: 0.62, thickness: 0.06, ior: 1.4, roughness: 0.21,
+    iridescence: 0.88, iridescenceIOR: 1.48, iridescenceThicknessRange: [160, 455],
+    clearcoat: 0.58, clearcoatRoughness: 0.19,
+  });
+  const shell = new THREE.Mesh(scales, crystal);
+  shell.name = 'NinePrismaticScales';
+  g.add(shell);
+
+  const spindle = guShell(1, 20, 16, (_, step, x, y, p, tint) => {
+    const t = step / 20;
+    const r = 0.12 * Math.pow(Math.sin(t * Math.PI), 0.48) + 0.035 * Math.exp(-160 * (t - 0.14) ** 2);
+    p.set(x * r, 0.326 - t * 0.61, y * r);
+    tint.setHex(0x203440).lerp(aqua, 0.42 * Math.abs(x) ** 5 + 0.16 * Math.sin(20 * t) ** 2);
+  });
+  const jade = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.39, metalness: 0.19, clearcoat: 0.42 });
+  g.add(new THREE.Mesh(spindle, jade));
+  const eyes = new THREE.MeshStandardMaterial({ color: 0x12252a, roughness: 0.15 });
+  for (const sign of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 7), eyes);
+    eye.position.set(sign * 0.064, 0.272, 0.072);
     g.add(eye);
   }
+  const feelers = guShell(2, 12, 6, (part, step, x, y, p, tint) => {
+    const sign = part ? 1 : -1, t = step / 12;
+    const r = 0.012 - 0.007 * t + 0.006 * t ** 12;
+    p.set(sign * (0.044 + 0.065 * t + 0.064 * t * t) + r * x,
+      0.291 + 0.244 * t - 0.153 * t * t + r * y, 0.024 + 0.108 * t);
+    tint.setHex(0x30515a).lerp(silk, t ** 2);
+  });
+  const antennae = new THREE.Mesh(feelers, jade);
+  antennae.name = 'GlassFeelers';
+  g.add(antennae);
+  return g;
+}
+
+/** Half-open ochre storage bloom. Alternate petals cup the seed pouch at different depths. */
+function buildStoreBloom(): THREE.Group {
+  const g = new THREE.Group();
+  const steps = 14;
+  const straw = new THREE.Color(0xf5c767), ginger = new THREE.Color(0x9d5025), flax = new THREE.Color(0xffdf93);
+  const petals = guShell(8, steps, 16, (part, step, x, y, p, tint) => {
+    const inner = part % 2 === 1, t = step / steps;
+    const w = Math.pow(Math.sin(Math.PI * t), 0.66);
+    const angle = part * Math.PI / 4 + w * x * 0.459 + 0.115 * t;
+    const h = -0.226 + ((inner ? 0.504 : 0.406) + 0.018 * Math.cos(2.6 * part)) * t;
+    const bulge = 0.208 * Math.sin(2.45 * t) + (0.084 + 0.023 * Math.sin(part * 4.2)) * t;
+    const r = 0.060 + bulge * (inner ? 0.85 : 1.084) - (0.018 * y + 0.022 * x * x) * w;
+    p.set(r * Math.sin(angle), h, r * Math.cos(angle));
+    // Tucked seed grooves branch toward the light inside the lip.
+    const vein = Math.exp(-120 * (Math.abs(x) - 0.35 * t) ** 2);
+    tint.setHex(0x91612c).lerp(straw, 0.22 + 0.7 * t)
+      .lerp(ginger, (0.17 + 0.36 * Math.max(0, y)) * vein)
+      .lerp(flax, 0.61 * Math.abs(x) ** 8 + 0.32 * t ** 4);
+  });
+  const wax = new THREE.MeshPhysicalMaterial({
+    vertexColors: true, roughness: 0.44, clearcoat: 0.24, clearcoatRoughness: 0.4,
+    sheen: 0.25, sheenColor: 0xffd589, sheenRoughness: 0.71,
+  });
+  const bowl = new THREE.Mesh(petals, wax);
+  bowl.name = 'EightOchrePetals';
+  g.add(bowl);
+
+  const pouch = guShell(1, 20, 24, (_, step, x, y, p, tint) => {
+    const t = step / 20, seam = Math.cos(8 * Math.atan2(y, x));
+    const r = (0.162 + 0.012 * seam) * Math.sin(Math.PI * t) ** 0.51;
+    p.set(x * r, -0.268 + t * 0.456, -y * r);
+    tint.setHex(0x584523).lerp(ginger, 0.5 + 0.38 * t).lerp(straw, 0.37 + 0.31 * seam)
+      .lerp(flax, 0.6 * t ** 7);
+  });
+  g.add(new THREE.Mesh(pouch, wax));
+  const roots = guShell(4, 12, 6, (part, step, x, y, p, tint) => {
+    const t = step / 12, a = part * Math.PI / 2 + 0.86 * t;
+    const d = 0.034 + 0.104 * t + 0.024 * Math.sin(6.4 * t);
+    const r = 0.019 - 0.014 * t;
+    p.set(d * Math.cos(a) + r * x, -0.224 - t * (0.117 + 0.017 * (part % 3)), d * Math.sin(a) + r * y);
+    tint.setHex(0x514022).lerp(ginger, 0.45 + 0.54 * t);
+  });
+  const rootlets = new THREE.Mesh(roots, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.76 }));
+  rootlets.name = 'OchreRoots';
+  g.add(rootlets);
   return g;
 }
 
@@ -396,29 +605,9 @@ export function buildGuModel(guId: string): THREE.Group {
       break;
     }
 
-    case 'stealth_scales_gu': {
-      // Overlapping smoked-crystal fish scales
-      const mat = new THREE.MeshPhysicalMaterial({
-        color: 0x5c707c,
-        emissive: 0x1c2830,
-        emissiveIntensity: 0.25,
-        roughness: 0.14,
-        metalness: 0.2,
-        transmission: 0.58,
-        transparent: true,
-        opacity: 0.82,
-        clearcoat: 0.9,
-      });
-      for (let row = 0; row < 3; row++) {
-        for (let col = -1; col <= 1; col++) {
-          const sc = new THREE.Mesh(new THREE.CircleGeometry(0.18, 12), mat);
-          sc.position.set(col * 0.17 + (row % 2) * 0.07, (row - 1) * 0.18, row * 0.03);
-          sc.rotation.x = -0.25;
-          g.add(sc);
-        }
-      }
+    case 'stealth_scales_gu':
+      g.add(buildStealthScales());
       break;
-    }
 
     case 'little_light_gu': {
       const prism = new THREE.Mesh(
@@ -488,26 +677,9 @@ export function buildGuModel(guId: string): THREE.Group {
       break;
     }
 
-    case 'earth_store_flower_gu': {
-      const petalMat = new THREE.MeshPhysicalMaterial({
-        color: 0xdca854,
-        emissive: 0x623a0c,
-        emissiveIntensity: 0.45,
-        roughness: 0.25,
-        clearcoat: 0.85,
-      });
-      for (let i = 0; i < 8; i++) {
-        const a = (i / 8) * Math.PI * 2;
-        const pGeo = new THREE.ConeGeometry(0.18, 0.62, 6);
-        pGeo.translate(0, 0.31, 0);
-        const p = new THREE.Mesh(pGeo, petalMat);
-        p.rotation.y = a;
-        p.rotation.x = 0.38;
-        p.position.y = -0.25;
-        g.add(p);
-      }
+    case 'earth_store_flower_gu':
+      g.add(buildStoreBloom());
       break;
-    }
 
     case 'straw_puppet_gu':
     default: {
@@ -535,13 +707,13 @@ export function animateGuModel(model: THREE.Group, time: number): void {
   model.position.y = Math.sin(time * 2.1) * 0.05;
   if (id === 'liquor_worm' || id === 'four_flavor_liquor') {
     const worm = model.children[0];
-    if (worm) {
-      worm.children.forEach((ch) => {
-        const idx = ch.userData.segIndex as number | undefined;
-        if (idx !== undefined) {
-          ch.position.x = Math.sin(time * 3.4 + idx * 0.65) * 0.08;
-        }
-      });
+    const body = worm?.children[0] as THREE.Mesh | undefined;
+    const weights = body?.morphTargetInfluences;
+    if (weights) {
+      const phase = time * 3.4;
+      weights[0] = Math.sin(phase);
+      weights[1] = Math.cos(phase);
+      worm.position.set(wormSway * weights[0], -wormLift * weights[1], 0);
     }
   } else if (id === 'hope_gu') {
     model.children.forEach((ch) => {
