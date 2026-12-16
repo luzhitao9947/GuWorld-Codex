@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "stage": "X01",
+  "scope": "Blender native manual short weight transfer and step/return, preserving face and torso-overlaid actions. Not a full gait or in-game swap.",
+  "status": "NATIVE WIP / NO ART OR WINDOWS APPROVAL",
+  "baseline": {
+    "name": "FangYuan_Gaze_U01.blend",
+    "sha256": "d2262c69ac170dae58ae4af8d008a23c0901518e9c33c48d4e5db55bdfd342a2"
+  },
+  "frozen": {
+    "name": "FangYuan_Step_X01.blend",
+    "bytes": 13790828,
+    "sha256": "c0124b4fff3a97a54c4453fc179a2be5b0ad741df3fcd10c20e4ddd9d12f4982"
+  },
+  "authoring": {
+    "manualCurvesOf23": 13,
+    "standWidthMm": [
+      436,
+      152
+    ],
+    "nominalTravelMm": 112,
+    "skirtControl": {
+      "name": "X01_RobeFollow",
+      "maskControlValue": 0.52,
+      "existingSkirtLayerVerticesEach": 574,
+      "baselineBoneWeightsPreserved": true
+    }
+  },
+  "checks": {
+    "timestepsPerVersion": 641,
+    "identicalInheritedEyeBlinkPreviewTimesteps": 641,
+    "exactRecomputedWitnessTimes": 12,
+    "originalWaistbandContactsBoth": 216,
+    "strictCrossingsInLowerBodyBootsAndSkirt": 0,
+    "betweenSkirtMinMm": 1.90549,
+    "bootSkirtMinMm": 13.763,
+    "bodySkirtMinMm": 0.829,
+    "bootSkinMinMm": 1.304,
+    "plantedSoleMaxXYAndZMm": [
+      0.000078,
+      0.000015
+    ],
+    "precedingLandingTrailInLast0p1MmOldNew": [
+      0.10075,
+      0.00462
+    ],
+    "candidateMinimumKneeExtensionReserveMm": 5.803,
+    "postSolveIkEndErrorMm": 0.0324,
+    "soleSupportHalfMm": {
+      "oldOutsidePelvis": 350,
+      "oldOutsideUniformBodyCentroid": 350,
+      "oldSingleSupportTimes": 350,
+      "newOutsidePelvis": 0,
+      "newOutsideUniformBodyCentroid": 0,
+      "newSingleSupportTimes": 352,
+      "newMinInsetPelvisAndUniformBodyCentroidMm": [
+        8.865,
+        9.176
+      ]
+    },
+    "soleSupport0p05MmCandidate": {
+      "outsideEither": 0,
+      "times": 374
+    },
+    "skirtRelativeToPelvisTipPeakMmPerSec": [
+      151.64,
+      186.2
+    ],
+    "skirtVerticalTravelMm": [
+      23.27,
+      21.18
+    ]
+  },
+  "bootWip": {
+    "frame": 33.5,
+    "shortEdgeMmOldNewStaticSwing": [
+      1.067,
+      0.885,
+      0.605
+    ],
+    "dihedralDegreesOldNewStaticSwing": [
+      19.92,
+      23.85,
+      31.27
+    ],
+    "over25PercentStrainMeshAreaPctOldPoseReference": 3.16,
+    "over25PercentStrainPctNewStaticReference46WitnessFrames": 0.57,
+    "detail": "Local bending in original shin/foot influence region; no crossing, sole twist or flipped faces detected. Boot wrinkle still visible."
+  },
+  "images": {
+    "renderer": "Blender native Cycles",
+    "dimensions": [
+      996,
+      1201
+    ],
+    "samples": 20,
+    "seed": 5342,
+    "condition": "Fixed cameras and lights per pair; elevation +7°. The rear view projects the two separated shoes partially overlapping.",
+    "pairs": [
+      {
+        "frame": 11,
+        "yaw": 0,
+        "phase": "weight shift and lifting opposite foot",
+        "old": "26b19af116b61c582f53ce27d2acc8f1acc50d45da5b0afda2e5bcb29394c272",
+        "candidate": "48ee312bab3c1b9e166330d9114eae37e5ce469c01e88af42dc6687bad7f649a"
+      },
+      {
+        "frame": 17,
+        "yaw": 130,
+        "phase": "whole sole down; f14/f34 are airborne before contact, not planted",
+        "old": "69d9c02e24633d9283c7a35036cf05acf2c76655dd946356789546b1eac873cf",
+        "candidate": "81c180164b39f281154cfd8c090fedb3b0dfd0518e2962eaac80959fef725164"
+      }
+    ]
+  },
+  "recovery": {
+    "bundleName": "FangYuan-X01-Recovery.zip",
+    "bundleSha256": "b6ac952dd398f9b5efb735f0c3bbf7262ff2eccbd89a2c3467d782219e85b24f",
+    "bytes": 18677613,
+    "checkedEntries": 57,
+    "exactRollbackTargets": [
+      "U01 original",
+      "B1 without the skirt mask"
+    ]
+  },
+  "limits": [
+    "Uniform geometric volume centroid and pelvis projection are support proxies, not dynamic biomechanical center of mass.",
+    "112 mm controlled short step/return; no natural full walking or running loop signoff.",
+    "Original high-poly boots, local ankle folds, and inherited waistband contact retained. No game, Windows target GPU, or art approval."
+  ]
+}
