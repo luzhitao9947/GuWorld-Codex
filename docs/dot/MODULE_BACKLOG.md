@@ -24,3 +24,4 @@
 - 方源 Q01：确认开发检查室读取同一份 Blender 原生导出 GLB，复核眼部可移植材质和命名眨眼通道；原有脸型未变，非整身绑定、未替换游戏角色。见 [Q01 证据](../../ArtQA/sculpt-intake/fangyuan-import-Q01.json)。
 - 方源 R01：Blender 原生赤足迈步、回位和裙摆随动样稿；641 个采样时点无新增皮肤与裙摆穿插，实拍同姿旧袍与绑定后相比 84→0 对。仍有局部折角与布料拉伸，未做完整步态、靴子、游戏接入或 Windows。见 [R01 证据](../../ArtQA/sculpt-intake/fangyuan-step-R01.json)。
 - 方源 T01：参照原设在 Blender 手工建深色圆头软靴；641 个原生采样未见靴穿皮、穿袍或自交。同机位站立与抬脚实拍已复验。原开衩保留，宽站仍非自然步态；现有材质、细分和落地标定不能直接当游戏低模。见 [T01 证据](../../ArtQA/sculpt-intake/fangyuan-boot-T01.json)。
+- 方源 U01：Blender 手工制作平视、短暂注视、移开视线、回到中性；正面与 51° 同机位实拍，365 个独立时点原脸和眨眼保留。原眼窝接触、内眼角暗楔与极侧压力测试微缝分别记录；未接游戏、未验 Windows。见 [U01 证据](../../ArtQA/sculpt-intake/fangyuan-gaze-U01.json)。
