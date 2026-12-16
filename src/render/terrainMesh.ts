@@ -4,6 +4,7 @@
 // animated bamboo-canopy dappled sunlight shader that makes the mountain floor breathe with wind.
 
 import * as THREE from 'three';
+import { underSunMat } from './dryingYard';
 import { ACADEMY } from './academy';
 import { academyApronGLSL, academyGrassAt } from './academyYard';
 import { WORLD, fbm, LANDMARKS } from '../engine/terrain';
@@ -110,6 +111,7 @@ export async function buildTerrain(texLib: TextureLibrary, pool: WorldWorkerPool
     const ix = Math.round((x - WORLD.minX) / stepX);
     const iz = Math.round((z - WORLD.minZ) / stepZ);
     if (ix < 0 || iz < 0 || ix >= cols || iz >= rows) return 0;
+    if (underSunMat(x, z)) return 0;
     // The nearest sample is over a metre wide; also check the actual tuft centre.
     return Math.min(splats[(iz * cols + ix) * 4], academyGrassAt(x, z));
   };

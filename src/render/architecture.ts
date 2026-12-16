@@ -12,6 +12,9 @@
 //   - Flower Wine Monk inheritance fissure, animated carved stone door & golden Earth Store Flower
 
 import * as THREE from 'three';
+import { dryingYard } from './dryingYard';
+import { dressHouse, settlementPalette, type Settlement } from './settlementCraft';
+import { settlementRoof } from './settlementRoof';
 import { academyRoof, dressTimber, ACADEMY } from './academy';
 import { academyPaving } from './academyYard';
 import { academyPaper, academyThreshold, fitAcademyPaper, paperCut, shelterLight } from './academyEntry';
@@ -52,7 +55,7 @@ export interface ArchitectureRig {
   update: (dt: number, sky: CavernSky, doorOpen: boolean, vaseClaimed: boolean) => void;
 }
 
-interface Mats {
+export interface Mats {
   woodFloor: THREE.MeshStandardMaterial;
   darkWood: THREE.MeshStandardMaterial;
   pillarWood: THREE.MeshStandardMaterial;
@@ -470,6 +473,8 @@ function buildStiltHouse(
     openFront?: boolean;
     addLanterns?: boolean;
     academy?: ReturnType<typeof academyPaper>;
+    settlement?: Settlement;
+    household?: number;
   },
   mats: Mats,
   texLib: TextureLibrary,
@@ -504,6 +509,9 @@ function buildStiltHouse(
       }),
     };
   }
+
+  const district = opts.settlement;
+  if (district) mats = { ...mats, darkWood: district.timber, pillarWood: district.accent };
 
   // Timber stilt legs + stone plinths + diagonal X-braces
   const stiltX = [-deckW * 0.44, 0, deckW * 0.44];
@@ -641,11 +649,11 @@ function buildStiltHouse(
         const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(2.05, dh + 0.18, 0.22), mats.pillarWood);
         doorFrame.position.set(0, curY + dh * 0.5 + 0.05, fd * 0.5 + 0.04);
         const door = new THREE.Mesh(new THREE.BoxGeometry(1.75, dh, 0.12), mats.darkWood);
-        door.position.set(0, curY + dh * 0.5, fd * 0.5 + (opts.academy ? 0.14 : 0.08));
+        door.position.set(0, curY + dh * 0.5, fd * 0.5 + (opts.academy ? 0.14 : district ? 0.12 : 0.08));
         g.add(doorFrame, door);
         for (const kx of [-0.32, 0.32]) {
           const ring = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.018, 6, 12), mats.bronze);
-          ring.position.set(kx, curY + dh * 0.48, fd * 0.5 + (opts.academy ? 0.247 : 0.16));
+          ring.position.set(kx, curY + dh * 0.48, fd * 0.5 + (opts.academy ? 0.247 : district ? 0.197 : 0.16));
           g.add(ring);
         }
       }
@@ -653,8 +661,18 @@ function buildStiltHouse(
       if (fw >= 7.5) {
         addWindow(g, mats, -fw * 0.28, winY, fd * 0.5 + 0.04, 0, 1.5, 1.2);
         addWindow(g, mats, fw * 0.28, winY, fd * 0.5 + 0.04, 0, 1.5, 1.2);
+      } else if (district) {
+        for (const side of [-1, 1]) addWindow(g, mats, side * fw * 0.29, winY, fd * 0.5 + 0.04, 0, 1.24, 0.96);
       } else if (f > 0) {
         addWindow(g, mats, 0, winY, fd * 0.5 + 0.04, 0, 1.5, 1.15);
+      }
+      if (district) {
+        const rackSide = (opts.household ?? 0) % 2 ? -1 : 1;
+        if (district.district === 'village') {
+          addWindow(g, mats, rackSide * 1.88, winY, -fd / 2 - 0.04, Math.PI, 1.48, 1.02);
+        } else {
+          for (const side of [-1, 1]) addWindow(g, mats, side * fw * 0.25, winY, -fd / 2 - 0.04, Math.PI, 1.36, 1.06);
+        }
       }
       if (opts.academy) {
         g.add(academyGallery(mats));
@@ -665,17 +683,21 @@ function buildStiltHouse(
     }
 
     if (f < floors - 1) {
-      const skirt = makeCurvedRoof(fw + 2.4, fd + 2.4, 0.95, mats);
+      const skirt = district ? settlementRoof(fw + 2.4, fd + 2.4, 0.95, district, false)
+        : makeCurvedRoof(fw + 2.4, fd + 2.4, 0.95, mats);
       skirt.position.y = curY + fh - 0.15;
       g.add(skirt);
     } else {
-      const mainRoof = (opts.academy ? academyRoof : makeCurvedRoof)(fw + 3.1, fd + 3.3, Math.max(2.15, fd * 0.35), mats);
+      const height = Math.max(2.15, fd * 0.35);
+      const mainRoof = district ? settlementRoof(fw + 3.1, fd + 3.3, height, district)
+        : (opts.academy ? academyRoof : makeCurvedRoof)(fw + 3.1, fd + 3.3, height, mats);
       mainRoof.position.y = curY + fh - 0.12;
       g.add(mainRoof);
     }
     curY += fh;
   }
 
+  if (district) dressHouse(g, opts, mats, district);
   if (opts.signText) {
     const signTex = signBoard(texLib, opts.signText, false);
     const sign = new THREE.Mesh(
@@ -683,7 +705,7 @@ function buildStiltHouse(
       new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.42, metalness: 0.18 }),
     );
     sign.position.set(0, lift + opts.wallH - 0.2, d * 0.5 + 0.78);
-    if (opts.academy) {
+    if (opts.academy || district) {
       // The old sign intersected the lintel; only the lower halves of the characters were legible.
       sign.position.set(0, lift + opts.wallH - 0.55, d * 0.5 + 0.90);
       sign.scale.y = 0.84;
@@ -701,6 +723,10 @@ function buildStiltHouse(
       const l = makeLantern(mats, !!opts.academy);
       l.position.set(sx * (w * 0.36), lift + opts.wallH - 0.08, d * 0.5 + 1.1);
       l.userData.phase = opts.x * 0.2 + sx;
+      if (district?.pinLamp) {
+        const shade = l.position.clone().add(new THREE.Vector3(0, -0.58, 0));
+        district.pinLamp(sx, shade.applyEuler(g.rotation).add(g.position));
+      }
       lanterns.push(l);
       g.add(l);
     }
@@ -2238,17 +2264,18 @@ export async function buildArchitecture(texLib: TextureLibrary): Promise<Archite
   const camp = buildHunterCamp(mats, emberSources);
   group.add(camp.group);
 
+  const outer = settlementPalette(mats, texLib);
   // 4. Xiong Clan Village (熊家寨)
   const xh = LANDMARKS.xiongHall;
   group.add(
     buildStiltHouse(
-      { x: xh.x, z: xh.z, rot: 0.35, width: 12.2, depth: 8.2, wallH: 3.6, deckLift: 1.7, floors: 2, wallMat: mats.darkWood, signText: '熊家寨', addLanterns: true },
+      { settlement: outer.xiong, x: xh.x, z: xh.z, rot: 0.35, width: 12.2, depth: 8.2, wallH: 3.6, deckLift: 1.7, floors: 2, wallMat: mats.darkWood, signText: '熊家寨', addLanterns: true },
       mats, texLib, lanterns, colliders,
     ),
   );
   group.add(
     buildStiltHouse(
-      { x: xh.x - 13, z: xh.z + 7, rot: 0.85, width: 7.4, depth: 5.4, wallH: 2.8, deckLift: 1.4, floors: 1, wallMat: mats.mossWood },
+      { settlement: outer.xiong, x: xh.x - 13, z: xh.z + 7, rot: 0.85, width: 7.4, depth: 5.4, wallH: 2.8, deckLift: 1.4, floors: 1, wallMat: mats.mossWood },
       mats, texLib, lanterns, colliders,
     ),
   );
@@ -2257,37 +2284,34 @@ export async function buildArchitecture(texLib: TextureLibrary): Promise<Archite
   const bh = LANDMARKS.baiHall;
   group.add(
     buildStiltHouse(
-      { x: bh.x, z: bh.z, rot: -0.45, width: 11.4, depth: 7.6, wallH: 3.4, deckLift: 1.6, floors: 2, wallMat: mats.plaster, signText: '白家寨', addLanterns: true },
+      { settlement: outer.bai, x: bh.x, z: bh.z, rot: -0.45, width: 11.4, depth: 7.6, wallH: 3.4, deckLift: 1.6, floors: 2, wallMat: mats.plaster, signText: '白家寨', addLanterns: true },
       mats, texLib, lanterns, colliders,
     ),
   );
   group.add(
     buildStiltHouse(
-      { x: bh.x + 12, z: bh.z + 9, rot: -0.9, width: 7.6, depth: 5.2, wallH: 2.8, deckLift: 1.4, floors: 1, wallMat: mats.plaster },
+      { settlement: outer.bai, x: bh.x + 12, z: bh.z + 9, rot: -0.9, width: 7.6, depth: 5.2, wallH: 2.8, deckLift: 1.4, floors: 1, wallMat: mats.plaster },
       mats, texLib, lanterns, colliders,
     ),
   );
 
   // 6. Qingmao Mortal Village (青茅村)
   const vs = LANDMARKS.villageSquare;
-  for (const [cx, cz, rot] of [
+  for (const [household, [cx, cz, rot]] of [
     [vs.x - 14, vs.z - 8, 0.45],
     [vs.x + 13, vs.z - 9, -0.52],
     [vs.x - 12, vs.z + 12, 0.95],
     [vs.x + 12, vs.z + 11, -0.88],
     [vs.x + 2, vs.z + 18, Math.PI],
-  ]) {
+  ].entries()) {
     group.add(
       buildStiltHouse(
-        { x: cx, z: cz, rot, width: 6.8, depth: 4.8, wallH: 2.55, deckLift: 0.95, floors: 1, wallMat: mats.bambooWall },
+        { settlement: outer.village, household, x: cx, z: cz, rot, width: 6.8, depth: 4.8, wallH: 2.55, deckLift: 0.95, floors: 1, wallMat: mats.bambooWall },
         mats, texLib, lanterns, colliders,
       ),
     );
   }
-  const well = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 1.15, 0.95, 12), mats.stoneWall);
-  well.position.set(vs.x, heightAt(vs.x, vs.z) + 0.48, vs.z);
-  well.castShadow = true;
-  group.add(well);
+  group.add(dryingYard(mats, outer.village.straw!));
 
   // Static architecture: one draw call per material per 64 m cell. Swinging lanterns, wind-rippling banners,
   // the sliding inheritance door and the breathing Earth Store Flower stay as individual animated objects.
@@ -2314,6 +2338,7 @@ export async function buildArchitecture(texLib: TextureLibrary): Promise<Archite
 
       const k = Math.min(1, dt * 2.5);
       school.update(sky.lampMix);
+      outer.update(sky.lampMix);
       mats.windowPaper.emissiveIntensity = THREE.MathUtils.lerp(mats.windowPaper.emissiveIntensity, 0.08 + 1.1 * sky.lampMix, k);
       mats.lanternMat.emissiveIntensity = THREE.MathUtils.lerp(mats.lanternMat.emissiveIntensity, 0.24 + 1.61 * sky.lampMix, k);
       mats.lanternHaloMat.opacity = THREE.MathUtils.lerp(mats.lanternHaloMat.opacity, 0.06 + 0.52 * sky.lampMix, k);
