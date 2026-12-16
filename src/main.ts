@@ -17,6 +17,7 @@ import { engineFromSave, saveToString } from './engine/saveSystem';
 import { LANDMARKS, heightAt, walkSurfaceAt, landmark } from './engine/terrain';
 import { SoundEngine } from './render/audio';
 import { artPerformance } from './render/artPerformance';
+import { watchSpeaker } from './render/gateWatch';
 import { WorldScene } from './render/worldScene';
 import { scheduleInkMapPrime } from './ui/inkMap';
 import { UiController, type InteractPrompt, type PanelTab } from './ui/uiController';
@@ -429,18 +430,20 @@ class GuWorldApp {
     const pz = this.engine.player.pos.z;
 
     // 1. Nearby living or dead NPC
+    const talkRange = 4.5;
     let bestNpc: { id: string; name: string; alive: boolean; d: number } | null = null;
     for (const c of this.engine.characters.values()) {
       if (c.isPlayer || !c.visible) continue;
       const d = dist2(px, pz, c.pos.x, c.pos.z);
-      if (d < 4.5 && (!bestNpc || d < bestNpc.d)) {
+      if (d < talkRange && (!bestNpc || d < bestNpc.d)) {
         bestNpc = { id: c.id, name: c.name, alive: c.alive, d };
       }
     }
     if (bestNpc) {
       const target = bestNpc;
       if (target.alive) {
-        return { label: `与 ${target.name} 交谈`, run: () => this.ui.openDialogue(target.id) };
+        const speaker = watchSpeaker(this.engine, target.id, talkRange) ?? target;
+        return { label: `与 ${speaker.name} 交谈`, run: () => this.ui.openDialogue(speaker.id) };
       }
       return {
         label: `搜检 ${target.name} 遗物`,

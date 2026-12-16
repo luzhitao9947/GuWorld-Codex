@@ -22,6 +22,7 @@ import type { GameEngine } from '../engine/gameEngine';
 import { ACADEMY } from '../engine/academyStairs';
 import { ACADEMY_STAIRS, LANDMARKS, heightAt, isWalkable, walkSurfaceAt } from '../engine/terrain';
 import { buildArchitecture, type ArchitectureRig, type BoxCollider, CavernSky, CameraBounds } from './architecture';
+import { spaceWatchNames, watchHalfGap, watchShift } from './gateWatch';
 import { GrassField } from './grassField';
 import { buildBeast, type BeastKind, type BeastRig } from './beasts';
 import { buildHumanoid, type HumanoidRig } from './humanoid';
@@ -294,6 +295,7 @@ interface EntityVisual {
   lastX: number;
   lastZ: number;
   lastYaw: number;
+  watchAnchorX?: number;
 }
 
 export interface FrameMetrics {
@@ -833,6 +835,7 @@ export class WorldScene {
     // Atmosphere: crepuscular rays plus aerial perspective, followed in the same draw by the unlit glow layer
     const u = this.atmosPass.material.uniforms;
     this.camera.updateMatrixWorld();
+    spaceWatchNames(this.camera, this.entities.get('guard_captain')?.human?.nameplate, this.entities.get('guard_gate')?.human?.nameplate);
     const tanHalf = Math.tan(THREE.MathUtils.degToRad(this.camera.fov) * 0.5);
     u.uCamWorld.value.copy(this.camera.matrixWorld);
     u.uRayScale.value.set(tanHalf * this.camera.aspect, tanHalf);
@@ -884,19 +887,22 @@ export class WorldScene {
     const px = engine.player.pos.x;
     const pz = engine.player.pos.z;
     let playerSpeed = 0;
+    const watch = watchHalfGap(engine);
 
     for (const c of engine.characters.values()) {
       const dist = Math.hypot(c.pos.x - px, c.pos.z - pz);
       if (!c.isPlayer && (!c.visible || dist > 118)) continue;
       aliveKeys.add(c.id);
 
+      const shift = watchShift(c.id, watch);
       let vis = this.entities.get(c.id);
       if (!vis) {
         const human = buildHumanoid(c.appearance, c.name, this.texLib, c.isPlayer || c.id === 'fangyuan', 'robe', c.id);
-        human.root.position.set(c.pos.x, walkSurfaceAt(c.pos.x, c.pos.z), c.pos.z);
+        human.root.position.set(c.pos.x + shift, walkSurfaceAt(c.pos.x + shift, c.pos.z), c.pos.z);
         this.scene.add(human.root);
         this.compileForFrame(human.root);
-        vis = { kind: 'human', human, root: human.root, lastX: c.pos.x, lastZ: c.pos.z, lastYaw: c.facing };
+        vis = { kind: 'human', human, root: human.root, lastX: c.pos.x + shift, lastZ: c.pos.z, lastYaw: c.facing };
+        if (shift) vis.watchAnchorX = c.pos.x;
         this.entities.set(c.id, vis);
       }
 
@@ -910,7 +916,12 @@ export class WorldScene {
         vis.root.position.set(tx, ty, tz);
         vis.root.rotation.y = lerpAngle(vis.root.rotation.y, targetYaw, 1 - Math.exp(-18 * dt));
       } else {
-        vis.root.position.x = THREE.MathUtils.lerp(vis.root.position.x, tx, Math.min(1, dt * 12));
+        // Keep the original near-camera name visibility test independent of the stance.
+        const ease = Math.min(1, dt * 12);
+        if (shift || vis.watchAnchorX !== undefined) {
+          vis.watchAnchorX = THREE.MathUtils.lerp(vis.watchAnchorX ?? vis.root.position.x, tx, ease);
+        }
+        vis.root.position.x = THREE.MathUtils.lerp(vis.root.position.x, tx + shift, ease);
         vis.root.position.z = THREE.MathUtils.lerp(vis.root.position.z, tz, Math.min(1, dt * 12));
         vis.root.position.y = walkSurfaceAt(vis.root.position.x, vis.root.position.z);
         vis.root.rotation.y = lerpAngle(vis.root.rotation.y, targetYaw, Math.min(1, dt * 11));
@@ -948,7 +959,7 @@ export class WorldScene {
         flight: ACADEMY_STAIRS.nearFlight(vis.root.position.x, vis.root.position.z) ? ACADEMY_STAIRS : undefined,
         fillLight: 0.14 + 0.4 * this.sky.lampMix + (this.insideCavern(c.pos.x, c.pos.z) ? 0.68 : 0),
       });
-      const camDistToNpc = Math.hypot(vis.root.position.x - this.camera.position.x, vis.root.position.z - this.camera.position.z);
+      const camDistToNpc = Math.hypot((vis.watchAnchorX ?? vis.root.position.x) - this.camera.position.x, vis.root.position.z - this.camera.position.z);
       vis.human!.setLabelVisible(!c.isPlayer && camDistToNpc > 2.2 && (dist < 7.5 || lockTargetId === c.id), c.title ? `${c.name}·${c.title}` : c.name);
     }
 

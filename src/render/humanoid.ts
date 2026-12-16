@@ -43,6 +43,7 @@ export interface HumanoidAnimInput {
 
 export interface HumanoidRig {
   root: THREE.Group;
+  readonly nameplate: THREE.Sprite;
   update: (inp: HumanoidAnimInput) => void;
   setLabelVisible: (visible: boolean, text?: string) => void;
   applyPhysicsPose: (pose: HumanPose) => void;
@@ -987,6 +988,7 @@ export function buildHumanoid(app: Appearance, label: string, texLib: TextureLib
 
   return {
     root,
+    get nameplate() { return nameplate; },
     applyPhysicsPose(pose: HumanPose): void {
       // Body frames are solved in world space. Recover each local transform in parent-first order.
       for (const [segment, node] of physicsNodes) {
