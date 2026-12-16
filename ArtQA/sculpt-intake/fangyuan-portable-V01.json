@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "subject": "方源 U01 双眼视线与眨眼的 GLB 检查室复播",
+  "checkpoint": "V01",
+  "status": "TECHNICAL PREVIEW / OPTICAL MATERIAL WIP",
+  "basis": {
+    "nativeU01Sha256": "d2262c69ac170dae58ae4af8d008a23c0901518e9c33c48d4e5db55bdfd342a2",
+    "q01Sha256": "d69030f1cc000bd497a41f8bf9ae938d34f56962295d6150c03eab0ae2b99927",
+    "reviewedStudioBase": "c063838774cfac1370f31172cd0780a0dd8888b0"
+  },
+  "export": {
+    "name": "FangYuan_V01.glb",
+    "sha256": "6ee011985aeca69776af3b253fe7347783625088a711ab0b0097f71beb63481f",
+    "bytes": 36033236,
+    "sourceBodyPose": 42,
+    "nodes": 21,
+    "primitiveInstances": 23,
+    "triangles": 309312,
+    "verifiedTriangleCorners": 927936,
+    "existingEmbeddedTexturesUnchanged": 13,
+    "authorFittingKeySamples": 1601,
+    "authorTurnInterpolationSamples": 448,
+    "validator": {
+      "errors": 0,
+      "warnings": 0,
+      "infos": 21
+    },
+    "boots": {
+      "evaluatedTriangles": 69632,
+      "materialRegions": 3,
+      "lod": "native render subdivision 2; not a real-time low LOD"
+    },
+    "rawReexportCaveat": "One same-source Blender run produced two different bytes at the boot tangent X for vertex 7856 (-0.7863000035 vs -0.7861999869); the frozen source and candidate are unchanged. The three constant boot materials do not use normal/clearcoat/anisotropy texture paths; the validator labels three tangent pointers unused. Geometry, UV and animation comparisons are separate. Exact recovery is an explicit guarded step, not a claim of deterministic raw Blender re-export."
+  },
+  "clips": [
+    {
+      "name": "Gaze_U01_Bilateral",
+      "nativeFrames": [
+        42,
+        92
+      ],
+      "fps": 24,
+      "durationSeconds": 2.0833333333333335,
+      "channels": 4,
+      "targets": "Left/right optical inner and outer layers; neutral → held gaze → averted → exact neutral.",
+      "exampleNativeFrames": {
+        "held": 56,
+        "averted": 75,
+        "returned": 92
+      }
+    },
+    {
+      "name": "FY_M01_LidAction",
+      "nativeFrames": [
+        1,
+        41
+      ],
+      "fps": 24,
+      "relativeMorph": "LidSeal_M01 relative to LidRest_M01",
+      "movedLidPoints": 532,
+      "channels": 2,
+      "note": "The second track preserves inherited passive brow response; gaze is not combined with this independently sampled clip."
+    }
+  ],
+  "verification": {
+    "path": "Actual existing developer Art Studio Import action, verified browser binary against parser. No stock Export.",
+    "renderedPrimitiveInstances": 23,
+    "renderedTriangles": 309312,
+    "actualMixerReadbacks": 38,
+    "independentNonRenderedMixerTimepoints": 589,
+    "nativeEyeLayerFrames": 201,
+    "nativeLidFrames": 161,
+    "independentMaxEyeLayerCornerErrorMm": 0.000243,
+    "independentMaxLidErrorMm": 0.000427,
+    "actualVertexProbe": {
+      "rounds": 18,
+      "distinctAnimationFrames": 10,
+      "objectTimes": 56,
+      "vertexTimes": 142072,
+      "eyeCornerMaxMm": 0.000121,
+      "headCornerMaxMm": 0.000413
+    },
+    "cleanDefaultPerspectivePngsByteIdentical": 15,
+    "nativePngs": 30,
+    "neutralRgb": "f92 return pixel-identical at matched camera",
+    "negativeControls": "Isolated single-eye and single-shell omission both detected (2.25–2.55 mm on missing side); surviving side still met the independent check.",
+    "pageAndGLErrors": 0,
+    "exportButtonUsed": false
+  },
+  "images": [
+    {
+      "camera": "18° supplemental orthographic in the actual inspection room",
+      "condition": "Matched renderer, camera, light, asset and body pose; change is time in the gaze clip, not new anatomy. Supplemental view is not the built-in perspective repeat.",
+      "frames": [
+        56,
+        75
+      ],
+      "originalPngSha256": [
+        "5ac5d3e20561d564e3e15e1bfa476e51ad7f69ceb0d71397fc565124527f94d8",
+        "1376081da6e1369c0916382dafe319992c52abb59ce5568fd4aeb98217e63af3"
+      ]
+    }
+  ],
+  "opticalWip": {
+    "frontOuterShellSampleCounts": [
+      175,
+      397
+    ],
+    "portLumaDelta": [
+      -92.61,
+      -91.14
+    ],
+    "nativeSamePoseLumaDelta": [
+      -6.65,
+      -4.36
+    ],
+    "outerShellStaticTextureMedianYPrime": [
+      28.05,
+      27.24
+    ],
+    "correspondingInnerTextureYPrime": [
+      136.71,
+      134.03
+    ],
+    "portRenderYPrime": [
+      25.92,
+      24.92
+    ],
+    "eightPixelMaxLumaJumpMedian": {
+      "portable": [
+        101,
+        113
+      ],
+      "native": [
+        13,
+        42
+      ]
+    },
+    "interpretation": "The old neutral baked dark region becomes visible when the shell rotates. Native Cycles includes ordinary lid shading, not the same moving hard edge. Do not treat the entire observed shadow as newly created.",
+    "offAxis": "+51° nose-side pink selected samples across three poses belong to skin (4318/4318); a separate temporal line on f75 maps to the optical shell (465/465; 460 hidden in neutral).",
+    "future": "Separate anchored occlusion from rotating optical color on a separate reversible candidate; never brighten the entire iris to hide it."
+  },
+  "notRunOrNotClaimed": [
+    "New anatomy or face shape, resolved eye shading or art approval",
+    "Dynamic refraction/lighting parity, native boot bump parity",
+    "Full rig, locomotion or gameplay player/NPC insertion",
+    "Windows/target GPU validation or FPS",
+    "Any actual user save modification"
+  ]
+}
