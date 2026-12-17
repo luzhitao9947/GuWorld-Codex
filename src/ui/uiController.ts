@@ -47,6 +47,8 @@ export interface UiHooks {
   onUseHotbarSlot: (slotIndex: number) => void;
   onUseKillerMove: () => void;
   getSelectedKillerId: () => string | null;
+  getMoonBank: () => number | null;
+  onInterruptAim: () => void;
   setSelectedKillerId: (id: string | null) => void;
   getMetrics: () => FrameMetrics;
 }
@@ -239,6 +241,7 @@ export class UiController {
   // ------------------------------------------------------------------ Overlay (Loading / Title / Creation / Dead)
 
   private renderOverlay(): void {
+    this.hooks.onInterruptAim();
     if (this.mode === 'playing') {
       this.overlayEl.innerHTML = '';
       return;
@@ -451,6 +454,16 @@ export class UiController {
     const locked = lockTargetId ? e.combat.get(lockTargetId) : null;
     const toastShow = this.toastText && performance.now() < this.toastUntil;
 
+    // Bank is a pre-cast choice, not the orientation of a blade already in flight.
+    // Down the flight path, positive roll lowers the right tip: clockwise in CSS.
+    const bank = this.hooks.getMoonBank();
+    const bankHint = bank === null ? '' : `
+      <div class="moon-bank">
+        <i aria-hidden="true" style="transform:rotate(${bank}deg)"></i>
+        <strong>下次月刃 · ${bank === 0 ? '横斩' : Math.abs(bank) === 90 ? '竖斩' : '斜斩'} ${bank > 0 ? '+' : ''}${bank}°</strong>
+        按住右键＋滚轮调角
+      </div>`;
+
     // 4-slot hotbar
     const slotsHtml = [0, 1, 2, 3]
       .map((idx) => {
@@ -525,7 +538,7 @@ export class UiController {
 
       ${
         prompt && !this.isBlockingInput
-          ? `<div class="hud-prompt" id="hud-interact-btn">[E] ${esc(prompt.label)}</div>`
+          ? `<div class="hud-prompt${bank === null ? '' : ' with-moon'}" id="hud-interact-btn">[E] ${esc(prompt.label)}</div>`
           : ''
       }
 
@@ -553,6 +566,7 @@ export class UiController {
       </div>
 
       <div class="hud-hotbar">
+        ${bankHint}
         ${slotsHtml}
         <div class="slot" data-killer="1" style="border-color:rgba(210,177,110,0.45)">
           <div class="slot-key"><span>Q</span><span>杀招</span></div>
@@ -591,6 +605,7 @@ export class UiController {
   // ------------------------------------------------------------------ Modals (Dialogue, Starter, Door, Tabbed Panels)
 
   private renderModal(): void {
+    this.hooks.onInterruptAim();
     this.apertureView?.setActive(false);
     this.codexView?.setActive(false);
 

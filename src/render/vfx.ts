@@ -6,7 +6,7 @@
 //     vines (青藤缠绕蛊), vitality-leaf rising life motes, killer-move shockwaves & Qinggong dodge dust
 
 import * as THREE from 'three';
-import type { CombatEvent, Projectile } from '../engine/combat';
+import { boundedMoonBank, type CombatEvent, type Projectile } from '../engine/combat';
 import { walkSurfaceAt as heightAt } from '../engine/terrain';
 import { registerEmitter } from './lightPool';
 import { softSprite, type TextureLibrary } from './textures';
@@ -18,7 +18,7 @@ interface TransientFx {
   update: (t: number, dt: number) => void;
 }
 
-/** How far the Moon Blade pitches its nose up as it flies (radians). */
+/** Legacy optical styling for Moon Glow, NPC and combination casts only. */
 const MOON_TILT = 1.02;
 const SHOULDER_ARC = THREE.MathUtils.degToRad(35);
 const SHOULDER_COS = Math.cos(SHOULDER_ARC);
@@ -114,9 +114,9 @@ function makeBladeGeometry(edge: boolean): THREE.BufferGeometry {
   return geo;
 }
 
-function moonBladeMaterial(edge: boolean, mist: boolean): THREE.ShaderMaterial {
+function moonBladeMaterial(edge: boolean, mist: boolean, handCut = false): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
-    uniforms: { uStrength: { value: edge ? 1.16 : 1 }, uMist: { value: mist ? 1 : 0 } },
+    uniforms: { uStrength: { value: edge ? 1.16 : 1 }, uMist: { value: mist ? 1 : 0 }, uHandCut: { value: handCut ? 1 : 0 } },
     transparent: true,
     depthWrite: false,
     blending: mist ? THREE.AdditiveBlending : THREE.NormalBlending,
@@ -135,6 +135,7 @@ function moonBladeMaterial(edge: boolean, mist: boolean): THREE.ShaderMaterial {
     fragmentShader: /* glsl */ `
       uniform float uStrength;
       uniform float uMist;
+      uniform float uHandCut;
       varying vec2 vBlade;
       varying vec3 vNormal;
       varying vec3 vToEye;
@@ -151,6 +152,22 @@ function moonBladeMaterial(edge: boolean, mist: boolean): THREE.ShaderMaterial {
         float spine = smoothstep(0.68, 0.96, across);
         float vein = 1.0 - smoothstep(0.012, 0.085, abs(across - 0.41 - 0.04 * sin(10.0 * along)));
         float glancing = 1.0 - clamp(abs(dot(normalize(vNormal), normalize(vToEye))), 0.0, 1.0);
+        if (uHandCut > 0.5) {
+          // A narrow silver bevel and a quieter blue body, anchored to the same two
+          // faces. A sidelong view gets a glint, not a second screen-facing crescent.
+          float sweep = exp(-15.0 * (along - 0.68) * (along - 0.68));
+          // A thinner inner rim, a more translucent tip and a slightly denser
+          // centre keep distant architecture from reading as a seam in the cut.
+          float rimInner = 1.0 - smoothstep(0.035, 0.18, across);
+          float rimOuter = smoothstep(0.75, 0.97, across);
+          float bevel = rimInner * (0.70 + 0.30 * sweep) + rimOuter * (0.35 + 0.36 * sweep);
+          vec3 body = mix(vec3(0.085, 0.21, 0.335), vec3(0.40, 0.64, 0.80),
+            0.18 + 0.27 * sweep + 0.18 * vein + 0.19 * glancing);
+          vec3 pearl = vec3(0.90, 1.06, 1.19) + 0.20 * glancing;
+          float opacity = (0.61 + 0.26 * bevel + 0.065 * glancing) * (0.62 + 0.38 * span);
+          gl_FragColor = vec4(mix(body, pearl, bevel), opacity);
+          return;
+        }
         vec3 jade = mix(vec3(0.16, 0.30, 0.43), vec3(0.38, 0.61, 0.76), 0.50 * vein + 0.30 * (1.0 - across));
         vec3 silver = vec3(1.24, 1.48, 1.65);
         vec3 colour = mix(jade + 0.18 * glancing, silver, clamp(edge + 0.32 * spine, 0.0, 1.0));
@@ -180,13 +197,17 @@ function makeWakeGeometry(across: number, len: number): THREE.BufferGeometry {
 
 export class VfxRig {
   readonly group = new THREE.Group();
-  private readonly projectiles = new Map<number, THREE.Group>();
+  // A new game may reuse a numeric id. A bank belongs only to the original projectile.
+  private readonly projectiles = new Map<Projectile, THREE.Group>();
   private readonly transients: TransientFx[] = [];
   private readonly bladeGeoNorm = makeBladeGeometry(false);
   private readonly bladeGeoEdge = makeBladeGeometry(true);
+  // Defer the extra material (and its UUID) until the first direct cut. Loading
+  // the world and warming the old shader must not perturb existing cloth phases.
+  private handCutMaterial?: THREE.ShaderMaterial;
   private readonly bladeMaterial = [moonBladeMaterial(false, false), moonBladeMaterial(true, false)];
   private readonly bladeMist = [moonBladeMaterial(false, true), moonBladeMaterial(true, true)];
-  /** Each wake is two crossed ribbons, so it reads from behind the blade as from its side */
+  /** The physical cut uses only the wide sheet, laid flat in the blade plane. */
   private readonly wakeNorm = [makeWakeGeometry(0.72, 2.0), makeWakeGeometry(0.24, 2.0).rotateX(-Math.PI * 0.5)];
   private readonly wakeEdge = [makeWakeGeometry(0.94, 2.65), makeWakeGeometry(0.32, 2.65).rotateX(-Math.PI * 0.5)];
   private readonly glowTex: THREE.Texture;
@@ -224,27 +245,34 @@ export class VfxRig {
   }
 
   syncProjectiles(live: readonly Projectile[], dt: number): void {
-    const seen = new Set<number>();
+    const seen = new Set(live);
     for (const p of live) {
-      seen.add(p.id);
-      let mesh = this.projectiles.get(p.id);
+      const handCut = p.moonBankDeg !== undefined;
+      let mesh = this.projectiles.get(p);
       if (!mesh) {
-        mesh = this.createMoonBladeMesh(p.edge);
-        this.projectiles.set(p.id, mesh);
+        mesh = this.createMoonBladeMesh(p.edge, true, handCut);
+        this.projectiles.set(p, mesh);
         this.group.add(mesh);
+        if (handCut) {
+          // XZ is the blade, +X the actual flight vector. Bank around that local
+          // axis before yaw, once. Neither a camera orbit nor a later cast can steer it.
+          mesh.rotation.set(THREE.MathUtils.degToRad(boundedMoonBank(p.moonBankDeg)),
+            Math.atan2(p.dirX, p.dirZ) - Math.PI * 0.5, 0, 'YXZ');
+        }
       }
       const y = heightAt(p.x, p.z) + 1.18;
       // Combat already spawns the projectile 0.7 m in front of the caster. Keep the visible blade on it.
       mesh.position.set(p.x, y, p.z);
-      // Local +X is the way it flies. The moon rolls gently about that line as it goes, and sways a little.
-      mesh.rotation.y = Math.atan2(p.dirX, p.dirZ) - Math.PI * 0.5;
-      mesh.rotation.x = Math.sin(p.life * 8) * 0.08;
-      mesh.rotation.z = Math.sin(p.life * 6 + 1.1) * 0.025;
+      if (!handCut) {
+        mesh.rotation.y = Math.atan2(p.dirX, p.dirZ) - Math.PI * 0.5;
+        mesh.rotation.x = Math.sin(p.life * 8) * 0.08;
+        mesh.rotation.z = Math.sin(p.life * 6 + 1.1) * 0.025;
+      }
     }
-    for (const [id, mesh] of this.projectiles.entries()) {
-      if (!seen.has(id)) {
+    for (const [projectile, mesh] of this.projectiles) {
+      if (!seen.has(projectile)) {
         this.releaseEffect(mesh);
-        this.projectiles.delete(id);
+        this.projectiles.delete(projectile);
       }
     }
   }
@@ -260,30 +288,39 @@ export class VfxRig {
     }
   }
 
-  private createMoonBladeMesh(edge: boolean, illuminated = true): THREE.Group {
+  private createMoonBladeMesh(edge: boolean, illuminated = true, handCut = false): THREE.Group {
     const g = new THREE.Group();
     // Yaw, then roll about the line of flight, then sway: the roll has to happen before the yaw is applied
     g.rotation.order = 'YXZ';
     const geometry = edge ? this.bladeGeoEdge : this.bladeGeoNorm;
     const style = edge ? 1 : 0;
-    const core = new THREE.Mesh(geometry, this.bladeMaterial[style]);
+    const finish = handCut
+      ? (this.handCutMaterial ??= moonBladeMaterial(false, false, true))
+      : this.bladeMaterial[style];
+    const core = new THREE.Mesh(geometry, finish);
     const halo = new THREE.Mesh(geometry, this.bladeMist[style]);
-    halo.scale.set(1.12, 2, 1.10);
-    fitMoonProfile(core, g, edge);
-    fitMoonProfile(halo, g, edge);
+    if (handCut) {
+      // Fixed in world space. At 0.70 scale the outer tips reach 0.5463 m;
+      // even the veil stays inside the existing 0.55 m gameplay radius.
+      core.scale.set(0.70, 0.49, 0.70);
+      halo.scale.set(0.7035, 0.56, 0.7035);
+    } else {
+      halo.scale.set(1.12, 2, 1.10);
+      fitMoonProfile(core, g, edge);
+      fitMoonProfile(halo, g, edge);
+    }
     core.renderOrder = 2;
     // A small volume of spill light stays close to the blade.
     const bloom = new THREE.Sprite(
-      new THREE.SpriteMaterial({ map: this.glowTex, color: edge ? 0xd7ecf5 : 0xb6d9ec, transparent: true, opacity: 0.075, blending: THREE.AdditiveBlending, depthWrite: false }),
+      new THREE.SpriteMaterial({ map: this.glowTex, color: edge ? 0xd7ecf5 : 0xb6d9ec, transparent: true, opacity: handCut ? 0.035 : 0.075, blending: THREE.AdditiveBlending, depthWrite: false }),
     );
-    bloom.scale.setScalar(0.85);
-    // The moon flies nose-up, its face turned back toward whoever loosed it: from a camera over the shoulder it
-    // reads as a whole crescent, not a line
+    bloom.scale.setScalar(handCut ? 0.42 : 0.85);
     const moon = new THREE.Group();
-    moon.rotation.z = MOON_TILT;
+    if (!handCut) moon.rotation.z = MOON_TILT;
     moon.add(core, halo, bloom);
 
-    const wakes = (edge ? this.wakeEdge : this.wakeNorm).map(
+    const wakeSheets = handCut ? [this.wakeNorm[0]] : edge ? this.wakeEdge : this.wakeNorm;
+    const wakes = wakeSheets.map(
       (geo, index) =>
         new THREE.Mesh(
           geo,
@@ -291,14 +328,20 @@ export class VfxRig {
             map: this.wakeTex,
             color: edge ? 0xd3e9f5 : 0xb9d4ec,
             transparent: true,
-            opacity: index === 0 ? 0.38 : 0.12,
+            opacity: handCut ? 0.30 : index === 0 ? 0.38 : 0.12,
             side: THREE.DoubleSide,
             blending: THREE.AdditiveBlending,
             depthWrite: false,
           }),
         ),
     );
-    for (const wake of wakes) wake.position.x = 0.12;
+    for (const wake of wakes) {
+      if (handCut) {
+        wake.rotation.x = Math.PI * 0.5; // XY ribbon → XZ cutting plane
+        wake.scale.set(0.605, 0.70, 1);
+        wake.position.x = -0.14;
+      } else wake.position.x = 0.12;
+    }
 
     g.add(moon, ...wakes);
     if (illuminated) {
@@ -707,6 +750,7 @@ export class VfxRig {
     this.group.remove(obj);
     const sharedGeometry = [this.bladeGeoNorm, this.bladeGeoEdge, ...this.wakeNorm, ...this.wakeEdge];
     const sharedMaterial: THREE.Material[] = [...this.bladeMaterial, ...this.bladeMist];
+    if (this.handCutMaterial) sharedMaterial.push(this.handCutMaterial);
     const geometries = new Set<THREE.BufferGeometry>();
     const materials = new Set<THREE.Material>();
     obj.traverse((node) => {

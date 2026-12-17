@@ -54,6 +54,8 @@ export interface PendingAction {
   aimZ: number;
   label: string;
   killer: PendingKiller | null;
+  /** World-space bank of the next direct Moonlight cast, sampled with its aim point. */
+  moonBankDeg?: number;
 }
 
 export interface PendingKiller {
@@ -79,6 +81,8 @@ export interface Projectile {
   pierce: boolean;
   edge: boolean;
   hit: Set<string>;
+  /** Cosmetic bank about the flight direction; absent on NPC, Moon Glow and killer casts. */
+  readonly moonBankDeg?: number;
 }
 
 export type CombatEvent =
@@ -273,6 +277,11 @@ export function canStrike(a: Combatant, d: Combatant): boolean {
 
 const PLAYER = 'player';
 
+/** Missing (old saves) and non-finite input are a level cut, not an invalid transform. */
+export function boundedMoonBank(degrees = 0): number {
+  return Number.isFinite(degrees) ? clamp(degrees, -90, 90) : 0;
+}
+
 export function dist2(ax: number, az: number, bx: number, bz: number): number {
   const dx = ax - bx;
   const dz = az - bz;
@@ -415,7 +424,7 @@ export class CombatSystem {
   }
 
   /** Begin driving a Gu. Essence is spent up front; the effect resolves when the windup ends. */
-  tryActivate(id: string, guInstanceId: string, aimX: number, aimZ: number): { ok: boolean; reason: string } {
+  tryActivate(id: string, guInstanceId: string, aimX: number, aimZ: number, moonBankDeg = 0): { ok: boolean; reason: string } {
     const c = this.combatants.get(id);
     if (!c) return { ok: false, reason: '目标不存在' };
     if (!this.canAct(c)) return { ok: false, reason: c.state === 'dead' ? '已倒下' : isBound(c) ? '被束缚' : '动作未收' };
@@ -427,6 +436,7 @@ export class CombatSystem {
     const def = getGu(this.gu.get(guInstanceId)!.definitionId);
     const windup = def.effect.kind === 'earthSense' ? 0.15 : def.effect.kind === 'moonBlade' ? 0.24 : 0.3;
     c.pending = { type: 'gu', guInstanceId, aimX, aimZ, label: `gu:${def.effect.kind}`, killer: null };
+    if (id === PLAYER && def.id === 'moonlight_gu') c.pending.moonBankDeg = boundedMoonBank(moonBankDeg);
     this.setState(c, 'windup', windup);
     c.guCooldowns[guInstanceId] = windup + 0.75;
     this.face(id, aimX, aimZ);
@@ -675,7 +685,7 @@ export class CombatSystem {
     return f;
   }
 
-  private spawnProjectile(c: Combatant, defId: string, inst: GuInstance, aimX: number, aimZ: number, damageMul: number, pierce: boolean): void {
+  private spawnProjectile(c: Combatant, defId: string, inst: GuInstance, aimX: number, aimZ: number, damageMul: number, pierce: boolean, moonBankDeg?: number): void {
     const eff = getGu(defId).effect;
     if (eff.kind !== 'moonBlade') return;
     const len = Math.max(0.001, dist2(c.x, c.z, aimX, aimZ));
@@ -696,6 +706,7 @@ export class CombatSystem {
       pierce: pierce || eff.pierce,
       edge: defId === 'moonglow_gu',
       hit: new Set<string>(),
+      ...(moonBankDeg === undefined ? {} : { moonBankDeg }),
     });
     this.emit({ type: 'moonBlade', x: c.x, z: c.z, dirX, dirZ, source: c.id, edge: defId === 'moonglow_gu' });
   }
@@ -734,7 +745,7 @@ export class CombatSystem {
     return { x: c.x + ((aimX - c.x) / d) * maxRange, z: c.z + ((aimZ - c.z) / d) * maxRange };
   }
 
-  private resolveGu(c: Combatant, instId: string, aimX: number, aimZ: number): void {
+  private resolveGu(c: Combatant, instId: string, aimX: number, aimZ: number, moonBankDeg?: number): void {
     const inst = this.gu.get(instId);
     if (!inst || !inst.alive) return;
     const def = getGu(inst.definitionId);
@@ -742,7 +753,8 @@ export class CombatSystem {
     this.gu.applyActivationWear(inst);
     switch (eff.kind) {
       case 'moonBlade':
-        this.spawnProjectile(c, def.id, inst, aimX, aimZ, 1, false);
+        this.spawnProjectile(c, def.id, inst, aimX, aimZ, 1, false,
+          c.id === PLAYER && def.id === 'moonlight_gu' ? boundedMoonBank(moonBankDeg) : undefined);
         break;
       case 'defense':
         if (eff.strengthBonus > 0) this.addEffect(c, 'strength', eff.durationSeconds, eff.strengthBonus);
@@ -850,7 +862,7 @@ export class CombatSystem {
         this.resolveMelee(c);
         return c.attackActive;
       case 'gu':
-        if (p.guInstanceId) this.resolveGu(c, p.guInstanceId, p.aimX, p.aimZ);
+        if (p.guInstanceId) this.resolveGu(c, p.guInstanceId, p.aimX, p.aimZ, p.moonBankDeg);
         return 0.1;
       case 'killer':
         if (p.killer) this.resolveKiller(c, p.killer, p.aimX, p.aimZ);

@@ -499,6 +499,43 @@ html, body, #app {
   pointer-events: auto;
 }
 
+.moon-bank {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  font-size: 11px;
+  color: #c9c4b3;
+  background: linear-gradient(90deg, transparent, var(--ink-bg) 8%, var(--ink-bg) 92%, transparent);
+}
+
+.moon-bank i {
+  width: 15px;
+  height: 2px;
+  background: #bde8fa;
+  border-radius: 50%;
+}
+
+.moon-bank strong {
+  color: #bde8fa;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-prompt.with-moon { bottom: 120px; }
+
+/* Keep the existing help clear of both the angle readout and the log. */
+.hud-hotbar:has(.moon-bank) + .hud-controls-hint {
+  max-width: min(300px, 50vw - 196px);
+  bottom: 146px;
+}
+
 .slot {
   width: 68px;
   height: 68px;

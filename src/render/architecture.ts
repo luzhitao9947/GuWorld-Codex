@@ -13,6 +13,7 @@
 
 import * as THREE from 'three';
 import { dryingYard } from './dryingYard';
+import { gateCrossing, gateFoot, gateLodge, gatePales, gatePaperHalo, gateRoof, gateSconce } from './watchGate';
 import { dressHouse, settlementPalette, type Settlement } from './settlementCraft';
 import { settlementRoof } from './settlementRoof';
 import { keyStoneFoot, seatSpringBed } from './springBed';
@@ -908,26 +909,25 @@ function buildClanGate(
 
   for (const sx of [-1, 1]) {
     const tx = sx * 4.5;
-    const base = new THREE.Mesh(new THREE.BoxGeometry(3.7, 3.9, 3.7), mats.stoneWall);
+    const base = new THREE.Mesh(gateFoot(mats.stoneWall, sx), mats.stoneWall);
     base.position.set(tx, 1.75, 0);
     base.castShadow = true;
     base.receiveShadow = true;
     g.add(base);
 
-    const upper = new THREE.Mesh(new THREE.BoxGeometry(3.3, 2.45, 3.3), mats.darkWood);
+    const upper = new THREE.Mesh(gateLodge(mats.darkWood, sx), mats.darkWood);
     upper.position.set(tx, 4.85, 0);
     upper.castShadow = true;
     g.add(upper);
 
-    const roof = makeCurvedRoof(5.0, 5.0, 1.75, mats);
+    const roof = gateRoof(mats, false);
     roof.position.set(tx, 5.95, 0);
     g.add(roof);
 
     // Burning pitch torches mounted on both faces of the gate bastions (illuminates night Wolf Tide!)
     for (const sz of [-1, 1]) {
-      const holder = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.05, 0.95, 6), mats.iron);
+      const holder = new THREE.Mesh(gateSconce(mats.iron, sx, sz), mats.iron);
       holder.position.set(sx * 2.55, 2.55, sz * 1.98);
-      holder.rotation.x = sz * 0.32;
       g.add(holder);
 
       const flame = makeAnimatedFlame(mats.flameMat, 0.72);
@@ -952,13 +952,13 @@ function buildClanGate(
     g.add(tl);
   }
 
-  const lintel = new THREE.Mesh(new THREE.BoxGeometry(6.4, 1.38, 2.6), mats.darkWood);
+  const lintel = new THREE.Mesh(gateCrossing(mats.darkWood), mats.darkWood);
   lintel.position.set(0, 4.48, 0);
   lintel.castShadow = true;
   g.add(lintel);
-  const gateRoof = makeCurvedRoof(8.0, 4.4, 1.7, mats);
-  gateRoof.position.set(0, 5.14, 0);
-  g.add(gateRoof);
+  const saddle = gateRoof(mats, true);
+  saddle.position.set(0, 5.14, 0);
+  g.add(saddle);
 
   const plaqueTex = signBoard(texLib, '古月寨', false);
   const plaque = new THREE.Mesh(
@@ -971,13 +971,14 @@ function buildClanGate(
   for (const sx of [-2.4, 2.4]) {
     const l = makeLantern(mats);
     l.position.set(sx, 4.18, 1.52);
+    gatePaperHalo(l, mats.lanternHaloMat);
     l.userData.phase = sx * 1.3;
     lanterns.push(l);
     g.add(l);
   }
 
-  // Sharpened log palisade wings with horizontal cross-rail timbers
-  const logGeo = new THREE.CylinderGeometry(0.14, 0.19, 3.55, 6);
+  // The original palisade footprint, with irregular sharpened crowns.
+  const logGeo = gatePales();
   for (const side of [-1, 1]) {
     for (let k = 0; k < 22; k++) {
       const px = side * (6.6 + k * 0.72);
@@ -985,6 +986,8 @@ function buildClanGate(
       const worldY = heightAt(lm.x + px, lm.z + pz) - baseY;
       const log = new THREE.Mesh(logGeo, mats.mossWood);
       log.position.set(px, worldY + 1.5, pz);
+      log.rotation.y = 0.47 * k * side;
+      log.scale.y = 1 - 0.011 * ((k * 5 + side + 1) % 7);
       log.castShadow = true;
       log.receiveShadow = true;
       g.add(log);

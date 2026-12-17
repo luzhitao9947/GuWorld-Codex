@@ -20,6 +20,7 @@ import { artPerformance } from './render/artPerformance';
 import { watchSpeaker } from './render/gateWatch';
 import { WorldScene } from './render/worldScene';
 import { scheduleInkMapPrime } from './ui/inkMap';
+import { MoonAim } from './ui/moonAim';
 import { UiController, type InteractPrompt, type PanelTab } from './ui/uiController';
 
 /** The hour the title picture is lit by: late afternoon, sun low in the south-west behind the village gate. */
@@ -36,6 +37,7 @@ class GuWorldApp {
   // Input state
   private readonly keys = new Set<string>();
   private rmbDown = false;
+  private readonly moonAim = new MoonAim();
   private lastMouseX = 0;
   private lastMouseY = 0;
   private lockTargetId: string | null = null;
@@ -88,6 +90,8 @@ class GuWorldApp {
       onUseHotbarSlot: (idx) => this.activateHotbarSlot(idx),
       onUseKillerMove: () => this.activateKillerMove(),
       getSelectedKillerId: () => this.selectedKillerId,
+      getMoonBank: () => this.equippedMoonBank(),
+      onInterruptAim: () => this.endRightDrag(),
       setSelectedKillerId: (id) => {
         this.selectedKillerId = id;
       },
@@ -125,6 +129,8 @@ class GuWorldApp {
     this.world.clearEntities();
     this.world.titleFocus = null;
     this.lockTargetId = null;
+    this.moonAim.bankDeg = 0;
+    this.endRightDrag();
     this.selectedKillerId = null;
     this.world.camYaw = 0;
     this.world.camPitch = 0.34;
@@ -157,12 +163,28 @@ class GuWorldApp {
     this.world.clearEntities();
     this.world.titleFocus = null;
     this.lockTargetId = null;
+    this.moonAim.bankDeg = 0;
+    this.endRightDrag();
     this.ui.enterPlay();
     scheduleInkMapPrime();
     return { ok: true, reason: '' };
   }
 
   // ------------------------------------------------------------------ Input binding
+
+  private equippedMoonBank(): number | null {
+    const e = this.engine;
+    const equipped = e.player.hotbar.some((id, index) => {
+      const gu = id && index < 4 ? e.gu.get(id) : null;
+      return gu?.alive && gu.definitionId === 'moonlight_gu' && gu.ownerId === PLAYER_ID && gu.refinedProgress >= 100;
+    });
+    return equipped ? this.moonAim.bankDeg : null;
+  }
+
+  private endRightDrag(): void {
+    this.rmbDown = false;
+    this.moonAim.endGesture();
+  }
 
   private bindInput(canvas: HTMLCanvasElement): void {
     window.addEventListener('keydown', (e) => {
@@ -238,6 +260,7 @@ class GuWorldApp {
       this.sound.unlock();
       if (this.ui.isBlockingInput) return;
       if (e.button === 2) {
+        this.moonAim.endGesture();
         this.rmbDown = true;
         this.lastMouseX = e.clientX;
         this.lastMouseY = e.clientY;
@@ -257,16 +280,22 @@ class GuWorldApp {
     });
 
     window.addEventListener('mouseup', (e) => {
-      if (e.button === 2) this.rmbDown = false;
+      if (e.button === 2) this.endRightDrag();
     });
+    window.addEventListener('blur', () => this.endRightDrag());
 
     canvas.addEventListener(
       'wheel',
       (e) => {
         if (this.ui.isBlockingInput) return;
+        if (this.rmbDown && this.equippedMoonBank() !== null) {
+          e.preventDefault();
+          this.moonAim.wheel(e);
+          return;
+        }
         this.world.camDist = Math.max(3.6, Math.min(12.5, this.world.camDist + e.deltaY * 0.004));
       },
-      { passive: true },
+      { passive: false },
     );
   }
 
@@ -314,7 +343,7 @@ class GuWorldApp {
       return;
     }
     const aim = this.aimPoint();
-    const res = this.engine.combat.tryActivate(PLAYER_ID, instId, aim.x, aim.z);
+    const res = this.engine.combat.tryActivate(PLAYER_ID, instId, aim.x, aim.z, this.moonAim.bankDeg);
     if (!res.ok) this.ui.toast(res.reason);
   }
 

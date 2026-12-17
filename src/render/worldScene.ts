@@ -33,6 +33,7 @@ import { buildTerrain, type TerrainRig } from './terrainMesh';
 import { TextureLibrary } from './textures';
 import { buildVegetation, type VegetationRig } from './vegetation';
 import { VfxRig } from './vfx';
+import { mountBaiSpindrift } from './baiSpindrift';
 import { WaterRig, type WaterSkyState } from './water';
 import { WorldWorkerPool, getActiveWorldWorkerCount } from './workerPool';
 
@@ -327,6 +328,7 @@ export class WorldScene {
   readonly vfx: VfxRig;
   private terrainRig!: TerrainRig;
   private water!: WaterRig;
+  private spindriftMounted = false;
   private veg!: VegetationRig;
   private arch!: ArchitectureRig;
   private grassField!: GrassField;
@@ -758,6 +760,12 @@ export class WorldScene {
     artPerformance?.mark('beforeEntities');
     const playerSpeed = this.syncEntities(engine, dt, lockTargetId, events);
     artPerformance?.mark('entities');
+    // Allocate the optional spray after the starting cast. Three allocates UUIDs
+    // from the same random stream as the initial costume flutter phases.
+    if (!this.titleFocus && !this.spindriftMounted) {
+      mountBaiSpindrift(this.water.group);
+      this.spindriftMounted = true;
+    }
 
     const p = engine.player;
     const focusX = this.titleFocus ? this.titleFocus.x : p.pos.x;
