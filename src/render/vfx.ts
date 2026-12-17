@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { boundedMoonBank, type CombatEvent, type Projectile } from '../engine/combat';
 import { walkSurfaceAt as heightAt } from '../engine/terrain';
 import { registerEmitter } from './lightPool';
+import { makeMoonAfterlight, MOON_STATIONS, syncMoonAfterlight } from './moonAfterlight';
 import { softSprite, type TextureLibrary } from './textures';
 
 interface TransientFx {
@@ -73,7 +74,7 @@ function makeBladeGeometry(edge: boolean): THREE.BufferGeometry {
   const steps = 48;
   const maxA = Math.PI * 0.56;
   const centre = outerR * (1 + Math.cos(maxA)) * 0.5;
-  const bands = [0, 0.09, 0.30, 0.58, 0.86, 1];
+  const bands = MOON_STATIONS;
   const positions: number[] = [];
   const uv: number[] = [];
   const indices: number[] = [];
@@ -200,6 +201,7 @@ export class VfxRig {
   // A new game may reuse a numeric id. A bank belongs only to the original projectile.
   private readonly projectiles = new Map<Projectile, THREE.Group>();
   private readonly transients: TransientFx[] = [];
+  private readonly afterlights = new WeakMap<THREE.Group, ReturnType<typeof makeMoonAfterlight>>();
   private readonly bladeGeoNorm = makeBladeGeometry(false);
   private readonly bladeGeoEdge = makeBladeGeometry(true);
   // Defer the extra material (and its UUID) until the first direct cut. Loading
@@ -207,7 +209,7 @@ export class VfxRig {
   private handCutMaterial?: THREE.ShaderMaterial;
   private readonly bladeMaterial = [moonBladeMaterial(false, false), moonBladeMaterial(true, false)];
   private readonly bladeMist = [moonBladeMaterial(false, true), moonBladeMaterial(true, true)];
-  /** The physical cut uses only the wide sheet, laid flat in the blade plane. */
+  /** Crossed ribbons are retained only for legacy casts. */
   private readonly wakeNorm = [makeWakeGeometry(0.72, 2.0), makeWakeGeometry(0.24, 2.0).rotateX(-Math.PI * 0.5)];
   private readonly wakeEdge = [makeWakeGeometry(0.94, 2.65), makeWakeGeometry(0.32, 2.65).rotateX(-Math.PI * 0.5)];
   private readonly glowTex: THREE.Texture;
@@ -263,6 +265,8 @@ export class VfxRig {
       const y = heightAt(p.x, p.z) + 1.18;
       // Combat already spawns the projectile 0.7 m in front of the caster. Keep the visible blade on it.
       mesh.position.set(p.x, y, p.z);
+      const wake = this.afterlights.get(mesh);
+      if (wake) syncMoonAfterlight(wake, p, y);
       if (!handCut) {
         mesh.rotation.y = Math.atan2(p.dirX, p.dirZ) - Math.PI * 0.5;
         mesh.rotation.x = Math.sin(p.life * 8) * 0.08;
@@ -319,31 +323,27 @@ export class VfxRig {
     if (!handCut) moon.rotation.z = MOON_TILT;
     moon.add(core, halo, bloom);
 
-    const wakeSheets = handCut ? [this.wakeNorm[0]] : edge ? this.wakeEdge : this.wakeNorm;
-    const wakes = wakeSheets.map(
-      (geo, index) =>
-        new THREE.Mesh(
-          geo,
-          new THREE.MeshBasicMaterial({
-            map: this.wakeTex,
-            color: edge ? 0xd3e9f5 : 0xb9d4ec,
-            transparent: true,
-            opacity: handCut ? 0.30 : index === 0 ? 0.38 : 0.12,
-            side: THREE.DoubleSide,
-            blending: THREE.AdditiveBlending,
-            depthWrite: false,
-          }),
-        ),
-    );
-    for (const wake of wakes) {
-      if (handCut) {
-        wake.rotation.x = Math.PI * 0.5; // XY ribbon → XZ cutting plane
-        wake.scale.set(0.605, 0.70, 1);
-        wake.position.x = -0.14;
-      } else wake.position.x = 0.12;
+    g.add(moon);
+    if (handCut) {
+      const wake = makeMoonAfterlight(this.bladeGeoNorm);
+      this.afterlights.set(g, wake);
+      g.add(wake);
+    } else {
+      const wakeSheets = edge ? this.wakeEdge : this.wakeNorm;
+      wakeSheets.forEach((geo, index) => {
+        const wake = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+          map: this.wakeTex,
+          color: edge ? 0xd3e9f5 : 0xb9d4ec,
+          transparent: true,
+          opacity: index === 0 ? 0.38 : 0.12,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+        }));
+        wake.position.x = 0.12;
+        g.add(wake);
+      });
     }
-
-    g.add(moon, ...wakes);
     if (illuminated) {
       const light = new THREE.PointLight(edge ? 0xc6dfee : 0xa1c8e0, edge ? 2.0 : 1.3, 5, 2);
       registerEmitter(light);
