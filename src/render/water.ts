@@ -12,6 +12,7 @@ import { Rng } from '../engine/rng';
 import { LANDMARKS, STREAM_POINTS, heightAt, streamSurfaceAt } from '../engine/terrain';
 import { buildStoneLantern } from './architecture';
 import { keyStoneFoot } from './springBed';
+import { BAI_RIVER_BANK, BAI_RIVER_REACH, BAI_RIVER_REFLECTION } from './baiRiver';
 import { createGlowPoints } from './glowPoints';
 import { markOverlay } from './layers';
 import { softSprite, waterNormal, type TextureLibrary } from './textures';
@@ -33,6 +34,7 @@ void main() {
 `;
 
 const WATER_FRAG = /* glsl */ `
+${BAI_RIVER_REFLECTION}
 uniform sampler2D uNormalMap;
 uniform float uTime;
 uniform vec3 uSunDir;
@@ -90,6 +92,17 @@ void main() {
   vec3 H = normalize(normalize(uSunDir) + V);
   float NoH = max(dot(n, H), 0.0);
   col += uSunColor * (pow(NoH, 420.0) * 2.6 + pow(NoH, 64.0) * 0.16);
+  // Only the open Bai reach gets the broken reflection. Keep the old foam
+  // composition and transparency outside and inside it. Explicit derivatives
+  // let the conditional sampler behave at the start/end of the reach.
+  vec2 baiXZ = vWorldPos.xz;
+  vec2 baiDx = dFdx(baiXZ), baiDy = dFdy(baiXZ);
+  float baiAmount = baiReachMask(vUv.y, bankDist);
+  if (baiAmount > 0.0) {
+    vec3 bai = baiReflectRiver(baiXZ, baiDx, baiDy, V, uDay,
+                              uZenith, uHorizon, uCanopy, uSunDir, uTime * (uFlowSpeed / 0.72));
+    col = mix(col, bai, baiAmount);
+  }
   col = mix(col, vec3(0.82, 0.88, 0.88) * mix(0.35, 1.0, uDay), clamp(brokenFoam, 0.0, 0.8));
 
 
@@ -472,6 +485,9 @@ export class WaterRig {
     streamGeo.setIndex(indices);
 
     this.streamUniforms = {
+      uBaiSlopeMap: { value: normalMap },
+      uBaiReach: { value: new THREE.Vector4(...BAI_RIVER_REACH) },
+      uBaiBank: { value: new THREE.Vector2(...BAI_RIVER_BANK) },
       uNormalMap: { value: normalMap },
       uTime: { value: 0 },
       uSunDir: { value: new THREE.Vector3(0.4, 0.7, -0.4) },
@@ -563,6 +579,9 @@ export class WaterRig {
     basinWall.position.y = -0.5;
     basinWall.receiveShadow = true;
     springGrp.add(basinWall);
+    // Reuse this existing immutable slope texture. Do not touch the
+    // spring uniforms or texture parameters, even when Bai is out of view.
+    this.streamUniforms.uBaiSlopeMap.value = basinWall.material.normalMap ?? normalMap;
 
     // Dark recessed stone basin floor beneath the glowing jade water
     const basinFloor = new THREE.Mesh(
