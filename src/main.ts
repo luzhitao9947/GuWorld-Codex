@@ -26,6 +26,10 @@ import { UiController, type InteractPrompt, type PanelTab } from './ui/uiControl
 /** The hour the title picture is lit by: late afternoon, sun low in the south-west behind the village gate. */
 const TITLE_HOUR = 17.45;
 
+type Orbit = Pick<WorldScene, 'camYaw' | 'camPitch' | 'camDist'>;
+// Keep the normal new-player framing below the 12.5 m wheel cap.
+const NEW_GAME_ORBIT: Readonly<Orbit> = { camYaw: 0, camPitch: 0.34, camDist: 6.2 };
+
 const SAVE_KEY = 'guworld_save_v1';
 
 class GuWorldApp {
@@ -49,6 +53,7 @@ class GuWorldApp {
   private debugMove: { x: number; z: number } | null = null;
   private autosaveAcc = 0;
   private titleOrbit = 0;
+  private orbitBeforeTitle: Orbit | null = null;
   private currentPrompt: InteractPrompt | null = null;
   private lastTime = performance.now();
 
@@ -127,13 +132,11 @@ class GuWorldApp {
     });
     this.ui.setEngine(this.engine);
     this.world.clearEntities();
-    this.world.titleFocus = null;
+    this.restorePlayerOrbit('new');
     this.lockTargetId = null;
     this.moonAim.bankDeg = 0;
     this.endRightDrag();
     this.selectedKillerId = null;
-    this.world.camYaw = 0;
-    this.world.camPitch = 0.34;
     this.ui.enterPlay();
     this.saveLocal();
     scheduleInkMapPrime();
@@ -161,13 +164,22 @@ class GuWorldApp {
     this.world.reconcileStairRestore(this.engine);
     this.ui.setEngine(this.engine);
     this.world.clearEntities();
-    this.world.titleFocus = null;
+    this.restorePlayerOrbit('continue');
     this.lockTargetId = null;
     this.moonAim.bankDeg = 0;
     this.endRightDrag();
     this.ui.enterPlay();
     scheduleInkMapPrime();
     return { ok: true, reason: '' };
+  }
+
+  private restorePlayerOrbit(entry: 'new' | 'continue'): void {
+    const orbit = entry === 'new' ? NEW_GAME_ORBIT : this.orbitBeforeTitle;
+    this.orbitBeforeTitle = null;
+    this.world.titleFocus = null;
+    // Saves contain no camera fields. Continue keeps this session's last
+    // playable orbit; loading directly in play leaves the current one untouched.
+    if (orbit) Object.assign(this.world, orbit);
   }
 
   // ------------------------------------------------------------------ Input binding
@@ -631,6 +643,13 @@ class GuWorldApp {
       // held: this light is the picture, and the title may stand for as long as the player likes
       this.engine.clock.hour = TITLE_HOUR;
       this.titleOrbit += rawDt * 0.07;
+      // Keep the title's 15 m animation separate from the playable orbit.
+      // Snapshot only once across loading/title/creation and their navigation.
+      this.orbitBeforeTitle ??= {
+        camYaw: this.world.camYaw,
+        camPitch: this.world.camPitch,
+        camDist: this.world.camDist,
+      };
       this.world.titleFocus = { x: -17.5, z: -5 };
       this.world.camYaw = 2.45 + Math.sin(this.titleOrbit) * 0.08;
       this.world.camPitch = 0.1;
