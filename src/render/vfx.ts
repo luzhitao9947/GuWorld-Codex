@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { boundedMoonBank, type CombatEvent, type Projectile } from '../engine/combat';
 import { walkSurfaceAt as heightAt } from '../engine/terrain';
 import { registerEmitter } from './lightPool';
-import { makeMoonAfterlight, MOON_STATIONS, syncMoonAfterlight } from './moonAfterlight';
+import { makeMoonAfterlight, makeMoonRiftGeometry, MOON_STATIONS, syncMoonAfterlight } from './moonAfterlight';
 import { softSprite, type TextureLibrary } from './textures';
 
 interface TransientFx {
@@ -204,6 +204,7 @@ export class VfxRig {
   private readonly afterlights = new WeakMap<THREE.Group, ReturnType<typeof makeMoonAfterlight>>();
   private readonly bladeGeoNorm = makeBladeGeometry(false);
   private readonly bladeGeoEdge = makeBladeGeometry(true);
+  private moonRiftGeometry?: THREE.BufferGeometry;
   // Defer the extra material (and its UUID) until the first direct cut. Loading
   // the world and warming the old shader must not perturb existing cloth phases.
   private handCutMaterial?: THREE.ShaderMaterial;
@@ -306,8 +307,10 @@ export class VfxRig {
     if (handCut) {
       // Fixed in world space. At 0.70 scale the outer tips reach 0.5463 m;
       // even the veil stays inside the existing 0.55 m gameplay radius.
-      core.scale.set(0.70, 0.49, 0.70);
-      halo.scale.set(0.7035, 0.56, 0.7035);
+      // Flip the visible depth alone. The actual flight basis and bank stay on g.
+      // Three flips front-face winding with the negative world determinant.
+      core.scale.set(-0.70, 0.49, 0.70);
+      halo.scale.set(-0.7035, 0.56, 0.7035);
     } else {
       halo.scale.set(1.12, 2, 1.10);
       fitMoonProfile(core, g, edge);
@@ -325,7 +328,8 @@ export class VfxRig {
 
     g.add(moon);
     if (handCut) {
-      const wake = makeMoonAfterlight(this.bladeGeoNorm);
+      const strip = this.moonRiftGeometry ??= makeMoonRiftGeometry(this.bladeGeoNorm);
+      const wake = makeMoonAfterlight(strip);
       this.afterlights.set(g, wake);
       g.add(wake);
     } else {
@@ -749,6 +753,7 @@ export class VfxRig {
   private releaseEffect(obj: THREE.Object3D): void {
     this.group.remove(obj);
     const sharedGeometry = [this.bladeGeoNorm, this.bladeGeoEdge, ...this.wakeNorm, ...this.wakeEdge];
+    if (this.moonRiftGeometry) sharedGeometry.push(this.moonRiftGeometry);
     const sharedMaterial: THREE.Material[] = [...this.bladeMaterial, ...this.bladeMist];
     if (this.handCutMaterial) sharedMaterial.push(this.handCutMaterial);
     const geometries = new Set<THREE.BufferGeometry>();

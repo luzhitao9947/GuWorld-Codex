@@ -175,7 +175,8 @@ describe('Moonlight | a physical sheet, not a camera-facing lens', () => {
         const right = forward.clone().cross(new THREE.Vector3(0, 1, 0));
         const across = right.clone().applyAxisAngle(forward, THREE.MathUtils.degToRad(bank));
         const normal = new THREE.Vector3(0, 1, 0).applyAxisAngle(forward, THREE.MathUtils.degToRad(bank));
-        expect(new THREE.Vector3(1, 0, 0).transformDirection(core.matrixWorld).distanceTo(forward)).toBeLessThan(1e-7);
+        expect(new THREE.Vector3(1, 0, 0).transformDirection(g.matrixWorld).distanceTo(forward)).toBeLessThan(1e-7);
+        expect(new THREE.Vector3(-1, 0, 0).transformDirection(core.matrixWorld).distanceTo(forward)).toBeLessThan(1e-7);
         expect(new THREE.Vector3(0, 0, 1).transformDirection(core.matrixWorld).distanceTo(across)).toBeLessThan(1e-7);
         expect(new THREE.Vector3(0, 1, 0).transformDirection(wake.matrixWorld).distanceTo(across)).toBeLessThan(1e-7);
         expect(new THREE.Vector3(0, 1, 0).transformDirection(halo.matrixWorld).distanceTo(normal)).toBeLessThan(1e-7);
